@@ -7,7 +7,7 @@ site_description = "Free study guides for economics, math and management."
 site_url = "https://barr-studiesguelph.github.io/study-guides/"
 repo_url = "https://github.com/barr-studiesguelph/study-guides"
 repo_name = "study-guides"
-copyright = "Study Hub"
+copyright = 'Study Hub · <a href="https://docs.google.com/forms/d/e/1FAIpQLSeo9opbeghVZQBGIgcvZvCzqKQ3hyMv2AI00okYSayICoDnlw/viewform" target="_blank" rel="noopener">Share feedback</a>'
 
 # No "nav" list here on purpose: the menu builds itself from the
 # folders in docs/. Drop a new .md file into docs/economics/ and it
@@ -18,6 +18,7 @@ extra_javascript = [
   "javascripts/katex.js",
   "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js",
   "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js",
+  "javascripts/feedback.js",
 ]
 extra_css = [
   "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css",

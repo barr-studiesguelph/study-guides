@@ -46,3 +46,5 @@ Free, exam-focused study guides for courses I've taken. Each guide covers the ke
 
 !!! warning "Check against your course"
     These guides support your studying but don't replace your lectures, readings or textbook. If something here conflicts with what your professor taught, go with your professor, and [let me know](about.md#spot-a-mistake) so I can fix it.
+
+Finding these useful? [Tell me in four quick questions](https://docs.google.com/forms/d/e/1FAIpQLSeo9opbeghVZQBGIgcvZvCzqKQ3hyMv2AI00okYSayICoDnlw/viewform){ target=_blank }. It's anonymous and takes under a minute.

@@ -14,7 +14,7 @@ This site isn't affiliated with my school or any professor. The guides don't rep
 
 ## Spot a mistake?
 
-Found an error, or want a guide on a topic that isn't here yet? Open an issue on the [GitHub repository](https://github.com/barr-studiesguelph/study-guides/issues) and I'll take a look.
+Found an error, or want a guide on a topic that isn't here yet? Mention it in the [feedback survey](https://docs.google.com/forms/d/e/1FAIpQLSeo9opbeghVZQBGIgcvZvCzqKQ3hyMv2AI00okYSayICoDnlw/viewform){ target=_blank } (anonymous, four quick questions), or open an issue on the [GitHub repository](https://github.com/barr-studiesguelph/study-guides/issues).
 
 ## How it's built
 
