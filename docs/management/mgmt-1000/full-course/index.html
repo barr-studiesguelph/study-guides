@@ -206,7 +206,7 @@ details.hint div{font-family:var(--mono);font-size:12.5px;margin-top:4px}
 </style>
 
 <header class="top wrap">
-  <a href="../../" style="display:inline-block;margin-bottom:14px;font-size:14px;color:var(--muted)">&larr; Study Hub: Management</a>
+  <p style="margin:0 0 14px;font-size:14px;color:var(--muted)"><a href="../../" style="color:inherit">&larr; Hakan Barr’s Study Hub · Management</a> &nbsp;·&nbsp; <a href="#" class="sh-reset" data-prefix="mgmtfull:" style="color:inherit">Reset my progress</a></p>
   <div class="eyebrow">MGMT 1000 · Introduction to Management · Chapters 1–11</div>
   <h1><span class="mark">MGMT 1000</span> Full Course</h1>
   <p class="lede">Every chapter in one place: summaries, flashcards, practice tests, a full-course final exam, and financial-statement case study practice, built from the University of Guelph open textbook by Rodenburg, Conway &amp; Dajka.</p>
@@ -1385,4 +1385,12 @@ const hash=(location.hash||"").replace("#","");
 setTab(TABS.includes(hash)?hash:store.get("tab","summaries"),false);
 </script>
 
+
+<script>
+/* Study Hub: clear this study set's saved progress on this device */
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".sh-reset");if(!a)return;e.preventDefault();
+if(!window.confirm("Clear your answers and progress in this study set on this device?"))return;
+try{var k=a.getAttribute("data-key"),p=a.getAttribute("data-prefix");for(var i=localStorage.length-1;i>=0;i--){var n=localStorage.key(i);if((k&&n===k)||(p&&n.indexOf(p)===0))localStorage.removeItem(n);}}catch(x){}
+location.reload();});
+</script>
 </body></html>

@@ -6,7 +6,9 @@ title: Management
 
 ## MGMT 1000: Introduction to Management
 
-Each study set has chapter summaries with a key-terms sidebar, flashcards and randomized practice tests. Your progress saves in your browser.
+Each study set has chapter summaries with a key-terms sidebar, flashcards and randomized practice tests.
+
+Your progress saves only in your own browser, so nobody else can see it or change it. On a shared computer, use **Reset my progress** in the study set when you're done.
 
 | Study set | What's inside |
 |---|---|

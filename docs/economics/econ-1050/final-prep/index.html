@@ -881,7 +881,7 @@ window.T2 = [
  ]}
 ];
 
-window.GUIDE={"key": "econ1050-final-v1", "title": "ECON*1050 Final Prep", "sub": "Adaptive study guide", "name": "Final exam", "pitch": "Everything on the final: the whole second half plus the midterm topics, weighted 70/30 like the exam. A short check-in shows what you already know, then the guide reshapes itself around the rest.", "topics": ["firm", "cost", "pc", "mono", "disc", "moncomp", "olig", "ext", "pub", "labour", "ppf", "ca", "sd", "elas", "surp", "ctrl", "tax", "trade", "util"], "diag": ["firm.0", "cost.0", "pc.0", "mono.0", "disc.0", "moncomp.0", "olig.0", "ext.0", "pub.0", "labour.0", "sd.0", "elas.0", "tax.0", "trade.0"], "split": true, "bigName": "The big picture", "other": {"name": "Midterm guide", "url": "../midterm-prep/"}};
+window.GUIDE={"key": "econ1050-final-v1", "title": "ECON*1050 Final Prep", "sub": "Adaptive study guide", "name": "Final exam", "pitch": "Everything for the final: the whole second half plus a review of the midterm topics. A short check-in shows what you already know, then the guide reshapes itself around the rest.", "topics": ["firm", "cost", "pc", "mono", "disc", "moncomp", "olig", "ext", "pub", "labour", "ppf", "ca", "sd", "elas", "surp", "ctrl", "tax", "trade", "util"], "diag": ["firm.0", "cost.0", "pc.0", "mono.0", "disc.0", "moncomp.0", "olig.0", "ext.0", "pub.0", "labour.0", "sd.0", "elas.0", "tax.0", "trade.0"], "split": true, "bigName": "The big picture", "other": {"name": "Midterm guide", "url": "../midterm-prep/"}};
 </script>
 <script>
 // Interactive graph labs. Each LABS[name](host, opts) builds a self-contained widget.
@@ -1467,7 +1467,7 @@ function qWidget(host,qid,ctx){
 const app=document.getElementById("app");
 const V={v:S.diag.done||S.diag.skipped?"plan":"start",t:null,run:null};
 const top=el("header","top");const topIn=el("div","top-in");top.appendChild(topIn);
-topIn.appendChild(el("div","brand","<a class='muted' style='font-size:.85rem;flex-basis:100%' href='../../'>← Study Hub: Economics</a><b>"+esc(G.title)+"</b><span>"+esc(G.sub)+"</span>"+(G.other?"<a class='muted' style='font-size:.85rem' href='"+G.other.url+"'>"+esc(G.other.name)+" →</a>":"")));
+topIn.appendChild(el("div","brand","<a class='muted' style='font-size:.85rem;flex-basis:100%' href='../../'>← Hakan Barr’s Study Hub · Economics</a><b>"+esc(G.title)+"</b><span>"+esc(G.sub)+"</span>"+(G.other?"<a class='muted' style='font-size:.85rem' href='"+G.other.url+"'>"+esc(G.other.name)+" →</a>":"")));
 const tabs=el("nav","tabs");topIn.appendChild(tabs);
 const TABS=[["start","Check-in"],["plan","My plan"],["learn","Lessons"],["practice","Practice tests"],["sheet","Cheat sheet"]];
 TABS.forEach(([k,l])=>{const b=el("button","",l);b.type="button";b.dataset.k=k;b.onclick=()=>go(k);tabs.appendChild(b)});
@@ -1595,7 +1595,7 @@ function bigPicture(L){
     const tb=el("div","card stab");tb.innerHTML="<h3 style='margin-bottom:8px'>The four market structures at a glance</h3><table><tr><th>Structure</th><th>Firms</th><th>Product</th><th>Entry</th><th>Firm's demand</th><th>Long-run profit</th><th>Price vs MC</th></tr>"+
       [["Perfect competition","Many","Identical","Free","Horizontal: P = MR","Zero (P = min ATC)","P = MC: efficient"],["Monopolistic competition","Many","Differentiated","Free","Slopes down","Zero (P = ATC, excess capacity)","P > MC"],["Oligopoly","Few","Same or different","High barriers","Depends on rivals (game theory)","Can be positive","P > MC"],["Monopoly","One","No close substitutes","Blocked","Market demand","Can be positive","P > MC: DWL"]].map(r=>"<tr>"+r.map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("")+"</table>";L.appendChild(tb);
     L.insertAdjacentHTML("beforeend","<div class='card'><h3>Beyond one firm</h3><ul class='clean' style='margin-top:8px'><li><b>Externalities</b> and <b>public goods</b>: the market graph again, with a social curve added. Efficient is always marginal social benefit = marginal social cost.</li><li><b>Labour markets</b>: supply and demand for workers. Monopsony is the mirror image of monopoly (MCL above supply, like MR below demand).</li></ul></div>");
-    L.insertAdjacentHTML("beforeend","<div class='lhead'><div class='eyebrow'>Midterm review</div><h2>And the first half is one graph too</h2></div><p class='lede'>Every midterm topic is something done to one supply-and-demand graph. About 30% of the final comes from here.</p>");
+    L.insertAdjacentHTML("beforeend","<div class='lhead'><div class='eyebrow'>Midterm review</div><h2>And the first half is one graph too</h2></div><p class='lede'>Every midterm topic is something done to one supply-and-demand graph, so this review brings the first half back quickly.</p>");
     LABS.market(L,{});
   }else{
     L.insertAdjacentHTML("beforeend","<div class='lhead'><div class='eyebrow'>Start here</div><h1>The one graph</h1></div><p class='lede'>Almost every midterm question is something done to one supply-and-demand graph: shift a curve, put a cap on the price, add a tax, or open the border. Click through the tabs. Blue area = consumer surplus, orange = producer surplus, red = deadweight loss.</p>");
@@ -1623,7 +1623,7 @@ function newRun(id,name,qs){S.runs[id]={name,qs,ans:{},pos:0,lv0:lvSnap(),fin:fa
 function runScore(r){return r.qs.filter(q=>r.ans[q]===Q(q).a).length}
 function vPractice(){
   const col=el("div","col");main.appendChild(col);
-  col.insertAdjacentHTML("beforeend","<div><div class='eyebrow'>Practice tests</div><h1>Test like it's the real thing</h1><p class='lede' style='margin-top:6px'>"+(G.split?"Every test here is about 70% final material and 30% midterm material, the same mix as the final.":"Every question is in the style of past ECON*1050 midterms.")+" You see the answer and explanation right after each question.</p></div>");
+  col.insertAdjacentHTML("beforeend","<div><div class='eyebrow'>Practice tests</div><h1>Test like it's the real thing</h1><p class='lede' style='margin-top:6px'>"+(G.split?"Every test here is mostly second-half material, with some midterm review mixed in.":"Every question is in the style of past ECON*1050 midterms.")+" You see the answer and explanation right after each question.</p></div>");
   const cards=el("div","tcards");col.appendChild(cards);
   const weak=ordered().filter(t=>["focus","new"].includes(lvl(t))).slice(0,3).map(t=>ALL[t].t);
   const sm=S.runs.smart;const sc=el("div","tcard feat");cards.appendChild(sc);

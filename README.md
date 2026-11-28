@@ -1,68 +1,36 @@
 # Study Hub
 
-Free study guides for economics, math and management, built with [Zensical](https://zensical.org) and hosted on GitHub Pages.
-
----
+Free, interactive study guides for University of Guelph courses, made by **Hakan Barr**.
 
 **Live site:** https://barr-studiesguelph.github.io/study-guides/
 
-## How publishing works
+| Course | Study sets |
+|---|---|
+| ECON*1050 Introductory Microeconomics | Midterm Prep, Final Prep (adaptive lessons, interactive graphs, practice exams), One-Graph Microeconomics |
+| CALC1200 Calculus I | Chapters 4–6 and Chapters 7–9 study paths |
+| MGMT 1000 Introduction to Management | Chapters 1–6, Chapters 7–11 and a full-course set (summaries, flashcards, practice tests, case study) |
 
-Every time a file in this repository changes, the workflow in `.github/workflows/deploy.yml` rebuilds the site with Zensical and publishes it to GitHub Pages. It takes about a minute; progress shows in the **Actions** tab.
+Not affiliated with the University of Guelph. The study sets are study aids, not official course material.
 
-To change the site name, colours or footer, edit `zensical.toml`. To change the About page, edit `docs/about.md`.
+## How it works
 
-## Adding a new guide
+- The site is built with [Zensical](https://zensical.org) and hosted on GitHub Pages. The workflow in `.github/workflows/deploy.yml` rebuilds and publishes it on every change to `main`.
+- Each study set is a self-contained HTML page under `docs/<subject>/<course>/<set>/index.html`. The subject pages (`docs/<subject>/index.md`) link to them.
+- Study sets save progress only in the visitor's browser (`localStorage`), each under its own key. Nothing is sent to a server, so one visitor's use never affects another's.
+- An optional, anonymous Google Forms survey is linked from the footer, the home page and the About page, with a one-time reminder on a visitor's fourth page view (`docs/javascripts/feedback.js`).
 
-1. Use the prompt in `GUIDE_PROMPT.md` to have Claude write the guide.
-2. **Review it.** Check definitions, formulas and every answer against your notes.
-3. On GitHub, open the subject folder, for example `docs/economics`.
-4. Click **Add file → Create new file**. Name it like `market-structures.md`, paste in the guide, and click **Commit changes**.
-5. Optional: add a link to it in that subject's `index.md` list.
+## Adding a study set
 
-That's it. The menu updates on its own and the site republishes in about a minute.
+1. Create a folder for it, for example `docs/management/mgmt-1000/chapters-12-14/`, and save the study set there as `index.html`.
+2. Add a link back to the subject page at the top of the set, plus a **Reset my progress** link (see an existing set for the pattern), and give it a storage key no other set uses.
+3. Add a row for it to the subject's `index.md`.
+4. Commit. The site republishes in about a minute.
 
-## Adding an interactive study tool (flashcards, tests)
-
-For a Claude-made interactive study tool like MGMT 1000, the tool keeps its own design and features:
-
-1. Create a folder for the course inside the subject, for example `docs/management/mgmt-1010/`.
-2. Save the tool's HTML in that folder as `index.html`.
-3. Add a line linking to it in the subject's `index.md`, for example `- [MGMT 1010: Course name](mgmt-1010/index.html): what it covers`.
-
-**New subject?** Create a new folder in `docs` (for example `docs/accounting/`) with an `index.md` inside it, the same way the existing subjects work.
-
-## Preview on your own computer (optional)
-
-If you'd rather see changes before publishing, install Python, then:
+## Preview locally
 
 ```bash
 pip install zensical
 zensical serve
 ```
 
-Open http://localhost:8000 in your browser. The preview updates as you edit files.
-
-## Folder layout
-
-```
-study-guides/
-├── zensical.toml            ← site name, colours, features
-├── GUIDE_PROMPT.md          ← prompt for making new guides with Claude
-├── .github/workflows/
-│   └── deploy.yml           ← publishes the site on every change
-└── docs/                    ← everything that appears on the site
-    ├── index.md             ← home page
-    ├── about.md
-    ├── economics/
-    ├── CALC1200/
-    ├── management/
-    ├── javascripts/katex.js ← makes math formulas render
-    └── stylesheets/extra.css
-```
-
-## Ideas for later
-
-- **Custom domain** (about $15–20/year): buy one, then add it under **Settings → Pages → Custom domain**.
-- **Visitor stats** for your resume: GoatCounter (free for non-commercial use), Plausible or Cloudflare Web Analytics.
-- **Request form:** link a Google Form on the About page so classmates can ask for topics.
+Then open http://localhost:8000.

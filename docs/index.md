@@ -7,7 +7,7 @@ hide:
 
 # Study Hub
 
-Free, exam-focused study guides for courses I've taken. Each guide covers the key ideas, worked examples and practice questions with hidden answers so you can test yourself.
+Free, interactive study guides by **Hakan Barr** for courses I've taken. Each study set mixes short explanations with practice questions that explain why an answer is right or wrong, so you can test yourself before the exam.
 
 <div class="grid cards" markdown>
 
@@ -23,7 +23,7 @@ Free, exam-focused study guides for courses I've taken. Each guide covers the ke
 
     ---
 
-    Calculus I study path: concept checks, practice and exam-level problems.
+    Chapters 4–6 and 7–9 study paths: templates, concept checks, practice and exam-level problems.
 
     [:octicons-arrow-right-24: Browse CALC1200](CALC1200/index.md)
 
@@ -39,10 +39,10 @@ Free, exam-focused study guides for courses I've taken. Each guide covers the ke
 
 ## How to use these guides
 
-1. **Read the summary first.** Each guide opens with what you need to know.
-2. **Work the examples yourself** before looking at the steps.
-3. **Try the practice questions.** Click a question to reveal the answer only after you've tried it.
-4. **Use search** (top of the page) to jump straight to a term or formula.
+1. **Pick your course**, then a study set.
+2. **Start where the set tells you to.** Some open with a short check-in or a summary; others go section by section.
+3. **Answer before you look.** Wrong answers explain what went wrong, so the practice questions are where most of the learning happens.
+4. **Come back anytime.** Your progress saves only in your own browser, so nobody else can see it or change it. On a shared computer, use **Reset my progress** in the study set when you're done.
 
 !!! warning "Check against your course"
     These guides support your studying but don't replace your lectures, readings or textbook. If something here conflicts with what your professor taught, go with your professor, and [let me know](about.md#spot-a-mistake) so I can fix it.
