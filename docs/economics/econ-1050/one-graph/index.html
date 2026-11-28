@@ -1,0 +1,875 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>One-Graph Microeconomics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: one reading column (~68ch) with figures breaking out to 1040px. Colour = economic role, the same on every graph:
+   blue = demand / marginal benefit, orange = supply / marginal cost, green = government revenue, yellow = deadweight loss. */
+:root{
+  --bg:#f3f6fa; --panel:#ffffff; --ink:#142030; --muted:#56657a; --line:#d3dbe6; --grid:#e4eaf2; --chip:#e8eef6;
+  --demand:#1d5cbf; --supply:#c64f1d; --cs:rgba(29,92,191,.16); --ps:rgba(198,79,29,.16);
+  --dwl:#d9a514; --dwl-fill:rgba(233,184,36,.45); --gov:#1d8a59; --gov-fill:rgba(29,138,89,.22);
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d131b; --panel:#141c27; --ink:#e6ecf4; --muted:#9caabd; --line:#2a3646; --grid:#1c2633; --chip:#1d2836;
+  --demand:#6ea6ff; --supply:#ff8b58; --cs:rgba(110,166,255,.2); --ps:rgba(255,139,88,.2);
+  --dwl:#f2c94c; --dwl-fill:rgba(242,201,76,.38); --gov:#4ccb90; --gov-fill:rgba(76,203,144,.24); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d131b; --panel:#141c27; --ink:#e6ecf4; --muted:#9caabd; --line:#2a3646; --grid:#1c2633; --chip:#1d2836;
+  --demand:#6ea6ff; --supply:#ff8b58; --cs:rgba(110,166,255,.2); --ps:rgba(255,139,88,.2);
+  --dwl:#f2c94c; --dwl-fill:rgba(242,201,76,.38); --gov:#4ccb90; --gov-fill:rgba(76,203,144,.24); color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+main > *, .sec > *, .lab > *{min-width:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,60px);font-weight:800;letter-spacing:-.02em;max-width:17ch}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:700}
+p{margin:0;max-width:68ch}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+a{color:var(--demand)}
+:focus-visible{outline:2px solid var(--demand);outline-offset:2px}
+
+/* hero */
+.hero{margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:56px max(16px,env(safe-area-inset-left,0px)) 40px;
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;gap:18px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:19px;max-width:62ch}
+.keys{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--f-display);font-size:14px;font-weight:500;margin-top:6px}
+.key{display:inline-flex;align-items:center;gap:8px}
+.sw{display:inline-block;width:18px;height:12px;border-radius:2px}
+.sw-d{height:4px;background:var(--demand)} .sw-s{height:4px;background:var(--supply)}
+.sw-cs{background:var(--cs);border:1px solid var(--demand)} .sw-ps{background:var(--ps);border:1px solid var(--supply)}
+.sw-gov{background:var(--gov-fill);border:1px solid var(--gov)} .sw-dwl{background:var(--dwl-fill);border:1px solid var(--dwl)}
+
+/* sections */
+main{display:grid;gap:72px;padding-block:40px 64px}
+.sec{display:grid;gap:18px;scroll-margin-top:16px}
+.sec > p + p{margin-top:-4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure{margin:0}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;max-width:72ch}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.duo > *, .trio > *{min-width:0}
+@media (max-width:760px){.duo,.trio{grid-template-columns:1fr} body{font-size:16px}}
+.cap-h{font-family:var(--f-display);font-weight:700;font-size:15px;margin-bottom:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--f-display);font-size:13px;margin-top:8px;color:var(--muted)}
+.links{display:grid;gap:10px;padding-left:0;margin:0;list-style:none;max-width:72ch}
+.links li{padding-left:22px;position:relative}
+.links li::before{content:"→";position:absolute;left:0;color:var(--muted);font-family:var(--f-mono)}
+.aside{border-left:3px solid var(--line);padding:4px 0 4px 16px;color:var(--muted);font-size:15.5px;max-width:72ch}
+.aside b{color:var(--ink)}
+
+/* svg */
+.plot{width:100%;height:auto;display:block;overflow:visible}
+.plot .grid line{stroke:var(--grid);stroke-width:1}
+.plot .axis{stroke:var(--muted);stroke-width:1.2}
+.tick{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.axlabel{font-family:var(--f-mono);font-size:11px;font-weight:600;fill:var(--muted);letter-spacing:.04em}
+.note{font-family:var(--f-display);font-size:12.5px;font-weight:700;fill:var(--ink)}
+.note-s{font-family:var(--f-display);font-size:11.5px;font-weight:500;fill:var(--muted)}
+.lbl-d{font-family:var(--f-display);font-weight:800;font-size:13px;fill:var(--demand)}
+.lbl-s{font-family:var(--f-display);font-weight:800;font-size:13px;fill:var(--supply)}
+.lbl-g{font-family:var(--f-display);font-weight:700;font-size:12px;fill:var(--gov)}
+.lbl-k{font-family:var(--f-display);font-weight:700;font-size:12px;fill:var(--ink)}
+.a-cs{fill:var(--cs)} .a-ps{fill:var(--ps)}
+.a-gov{fill:var(--gov-fill);stroke:var(--gov);stroke-width:1}
+.a-dwl{fill:var(--dwl-fill);stroke:var(--dwl);stroke-width:1.2}
+.a-gain{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-dasharray:4 3}
+.a-rev{fill:var(--chip);stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.l-d{stroke:var(--demand);stroke-width:3;fill:none;stroke-linecap:round}
+.l-s{stroke:var(--supply);stroke-width:3;fill:none;stroke-linecap:round}
+.l-s2{stroke:var(--supply);stroke-width:2;fill:none;stroke-dasharray:7 5}
+.l-d2{stroke:var(--demand);stroke-width:2;fill:none;stroke-dasharray:7 5}
+.l-ink{stroke:var(--ink);stroke-width:3;fill:none;stroke-linejoin:round}
+.l-pol{stroke:var(--ink);stroke-width:1.6;fill:none}
+.l-guide{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4;fill:none}
+.l-brk{stroke:var(--ink);stroke-width:1.4;fill:none}
+.arr{stroke:var(--ink);stroke-width:2;fill:none}
+.ah{fill:var(--ink)}
+.dot{fill:var(--ink)} .dot-open{fill:var(--panel);stroke:var(--ink);stroke-width:2}
+.bar-mb{fill:var(--demand)} .bar-mc{fill:var(--supply)} .faded{opacity:.25}
+
+/* concept map */
+.map-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.map-scroll svg{min-width:680px;width:100%;height:auto;display:block}
+.n rect{fill:var(--panel);stroke-width:2}
+.n-s rect{stroke:var(--supply)} .n-d rect{stroke:var(--demand)} .n-c rect{stroke:var(--ink)} .n-p rect{stroke:var(--muted)}
+.n-e rect{stroke:var(--ink);stroke-dasharray:6 4}
+.n a, a.n{cursor:pointer}
+a.n:hover rect, a.n:focus rect{fill:var(--chip)}
+.nt{font-family:var(--f-display);font-weight:700;font-size:15px;fill:var(--ink)}
+.ns{font-family:var(--f-body);font-size:12.5px;fill:var(--muted)}
+.mh{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.12em}
+.mh-s{fill:var(--supply)} .mh-d{fill:var(--demand)}
+.m-arr{stroke:var(--muted);stroke-width:1.8;fill:none}
+.m-dash{stroke:var(--muted);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.m-ah{fill:var(--muted)}
+.m-side{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+
+/* lab */
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font-family:var(--f-display);font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  padding:8px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.lab-grid{grid-template-columns:1fr}}
+.ctrls{display:grid;gap:12px}
+.ctrl{display:grid;gap:2px}
+.ctrl label{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-display);font-weight:700;font-size:14px}
+.ctrl output{font-family:var(--f-mono);font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.ctrl small{color:var(--muted);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.readout{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:0;font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.readout dt{color:var(--muted);display:flex;align-items:center;gap:8px}
+.readout dd{margin:0;font-family:var(--f-mono);font-weight:600;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.readout .tot{color:var(--ink);font-weight:600}
+.sbar-wrap{display:grid;gap:4px}
+.sbar{position:relative;display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.sbar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:11.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;transition:flex-basis .15s}
+.seg-cs{background:var(--cs)} .seg-ps{background:var(--ps)} .seg-gov{background:var(--gov-fill)} .seg-dwl{background:var(--dwl-fill)}
+.sbar i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.sbar-cap{font-size:13px;color:var(--muted)}
+.lab-note{font-size:15.5px;background:var(--bg);border-radius:8px;padding:12px 14px;max-width:none}
+.lab-hint{font-size:14px;color:var(--muted);max-width:none}
+.lab-hint b{color:var(--ink)}
+.el-read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.el-read div{background:var(--bg);border-radius:8px;padding:8px 10px}
+.el-read span{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.el-read b{font-family:var(--f-mono);font-size:18px;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.el-read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.verdict{font-size:15.5px;font-weight:600;max-width:none}
+
+/* strips */
+.strips{display:grid;gap:16px}
+.strip-h{font-family:var(--f-display);font-weight:700;font-size:15px;margin-bottom:6px;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.strip-h code{color:var(--muted);font-weight:400}
+.bands{display:flex;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.band{padding:8px 10px;font-family:var(--f-display);font-weight:700;font-size:13.5px;line-height:1.3;border-right:1px solid var(--line);min-width:0}
+.band:last-child{border-right:0}
+.band small{display:block;font-family:var(--f-body);font-weight:400;font-size:13px;color:var(--muted);margin-top:3px}
+.t1{background:var(--panel)} .t2{background:var(--chip)} .t-d{background:var(--cs)} .t-s{background:var(--ps)} .t-y{background:var(--dwl-fill)}
+@media (max-width:640px){.bands{flex-direction:column}.band{border-right:0;border-bottom:1px solid var(--line);flex:auto!important}.band:last-child{border-bottom:0}}
+
+/* formulas */
+.formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fx{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start}
+.fx h3{font-size:15px}
+.fx .eq{font-family:var(--f-mono);font-size:13.5px;font-weight:600;background:var(--bg);border-radius:6px;padding:8px 10px;overflow-wrap:anywhere}
+.fx p{font-size:14.5px;color:var(--muted)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.card p{font-size:15px}
+.card .q{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+
+/* table */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--f-mono);font-size:13.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td b{font-family:var(--f-display)}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="../../" style="font-family:var(--f-display);font-size:14px;color:var(--muted);justify-self:start">&larr; Study Hub: Economics</a>
+    <div class="eyebrow">ECON*1050 · Introductory Microeconomics · Midterm guide</div>
+    <h1>Every question on this midterm is about one graph.</h1>
+    <p class="lede">Supply comes from opportunity cost. Demand comes from marginal utility. Where they cross is efficient, the areas between them are surplus, and every policy, tax and trade question is that same graph with one thing changed. Here is the whole chain, with pieces you can move.</p>
+    <div class="keys" aria-label="Colour key used on every graph">
+      <span class="key"><i class="sw sw-d"></i>Demand = marginal benefit</span>
+      <span class="key"><i class="sw sw-s"></i>Supply = marginal cost</span>
+      <span class="key"><i class="sw sw-cs"></i>Consumer surplus</span>
+      <span class="key"><i class="sw sw-ps"></i>Producer surplus</span>
+      <span class="key"><i class="sw sw-gov"></i>Government revenue</span>
+      <span class="key"><i class="sw sw-dwl"></i>Deadweight loss</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="sec" id="map">
+  <div class="eyebrow">The whole course on one page</div>
+  <h2>How the pieces connect</h2>
+  <p>Read it top to bottom. The left column builds the supply curve, the right column builds the demand curve, and everything below the crossing point is the same graph with one thing changed. Tap a box to jump to it.</p>
+  <figure class="panel">
+    <div class="map-scroll">
+    <svg viewBox="0 0 900 600" role="img" aria-label="Concept map: opportunity cost leads to the PPF and marginal cost, which is supply; utility leads to marginal utility and marginal benefit, which is demand; they meet at equilibrium where MB equals MC; surplus areas follow; then trade, price controls, and taxes and quotas; elasticity modifies them.">
+      <defs><marker id="mah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-ah"/></marker></defs>
+      <text x="230" y="24" text-anchor="middle" class="mh mh-s">THE COST SIDE</text>
+      <text x="670" y="24" text-anchor="middle" class="mh mh-d">THE BENEFIT SIDE</text>
+
+      <path d="M230,100 V126" class="m-arr" marker-end="url(#mah)"/>
+      <path d="M230,190 V216" class="m-arr" marker-end="url(#mah)"/>
+      <path d="M670,100 V126" class="m-arr" marker-end="url(#mah)"/>
+      <path d="M670,190 V216" class="m-arr" marker-end="url(#mah)"/>
+      <path d="M230,280 C230,305 390,298 390,316" class="m-arr" marker-end="url(#mah)"/>
+      <path d="M670,280 C670,305 510,298 510,316" class="m-arr" marker-end="url(#mah)"/>
+      <path d="M450,380 V406" class="m-arr" marker-end="url(#mah)"/>
+      <path d="M380,470 C380,495 190,490 190,516" class="m-arr" marker-end="url(#mah)"/>
+      <path d="M450,470 V516" class="m-arr" marker-end="url(#mah)"/>
+      <path d="M520,470 C520,495 740,490 740,516" class="m-arr" marker-end="url(#mah)"/>
+      <path d="M650,400 C632,404 628,432 614,438" class="m-dash" marker-end="url(#mah)"/>
+      <path d="M800,426 V516" class="m-dash" marker-end="url(#mah)"/>
+      <path d="M80,160 H46 V500 H100 V516" class="m-dash" marker-end="url(#mah)"/>
+      <text x="36" y="330" transform="rotate(-90 36 330)" text-anchor="middle" class="m-side">comparative advantage → gains from trade</text>
+
+      <a class="n n-s" href="#core"><rect x="80" y="40" width="300" height="60" rx="10"/>
+        <text x="230" y="66" text-anchor="middle" class="nt">Scarcity &amp; opportunity cost</text>
+        <text x="230" y="86" text-anchor="middle" class="ns">What you give up for one more unit</text></a>
+      <a class="n n-s" href="#ppf"><rect x="80" y="130" width="300" height="60" rx="10"/>
+        <text x="230" y="156" text-anchor="middle" class="nt">Production possibilities (PPF)</text>
+        <text x="230" y="176" text-anchor="middle" class="ns">Slope = opportunity cost · bows outward</text></a>
+      <a class="n n-s" href="#ppf"><rect x="80" y="220" width="300" height="60" rx="10"/>
+        <text x="230" y="246" text-anchor="middle" class="nt">Marginal cost = supply</text>
+        <text x="230" y="266" text-anchor="middle" class="ns">Each extra unit costs more to make</text></a>
+      <a class="n n-d" href="#utility"><rect x="520" y="40" width="300" height="60" rx="10"/>
+        <text x="670" y="66" text-anchor="middle" class="nt">Utility</text>
+        <text x="670" y="86" text-anchor="middle" class="ns">Satisfaction from consuming</text></a>
+      <a class="n n-d" href="#utility"><rect x="520" y="130" width="300" height="60" rx="10"/>
+        <text x="670" y="156" text-anchor="middle" class="nt">Marginal utility</text>
+        <text x="670" y="176" text-anchor="middle" class="ns">Each extra unit adds less (diminishing)</text></a>
+      <a class="n n-d" href="#utility"><rect x="520" y="220" width="300" height="60" rx="10"/>
+        <text x="670" y="246" text-anchor="middle" class="nt">Marginal benefit = demand</text>
+        <text x="670" y="266" text-anchor="middle" class="ns">The most you'd pay for one more unit</text></a>
+      <a class="n n-c" href="#lab"><rect x="290" y="320" width="320" height="60" rx="10"/>
+        <text x="450" y="346" text-anchor="middle" class="nt">Equilibrium: MB = MC</text>
+        <text x="450" y="366" text-anchor="middle" class="ns">Efficient: total surplus is as big as it gets</text></a>
+      <a class="n n-c" href="#lab"><rect x="290" y="410" width="320" height="60" rx="10"/>
+        <text x="450" y="436" text-anchor="middle" class="nt">Surplus areas</text>
+        <text x="450" y="456" text-anchor="middle" class="ns">CS above the price · PS below · DWL = lost trades</text></a>
+      <a class="n n-e" href="#elasticity"><rect x="650" y="330" width="230" height="96" rx="10"/>
+        <text x="765" y="356" text-anchor="middle" class="nt">Elasticity</text>
+        <text x="765" y="377" text-anchor="middle" class="ns">How much Q responds to P</text>
+        <text x="765" y="395" text-anchor="middle" class="ns">Sets revenue, who pays a tax,</text>
+        <text x="765" y="412" text-anchor="middle" class="ns">and how big the DWL is</text></a>
+      <a class="n n-p" href="#trade"><rect x="30" y="520" width="260" height="60" rx="10"/>
+        <text x="160" y="546" text-anchor="middle" class="nt">Trade</text>
+        <text x="160" y="566" text-anchor="middle" class="ns">World price · tariff · import quota</text></a>
+      <a class="n n-p" href="#lab"><rect x="320" y="520" width="260" height="60" rx="10"/>
+        <text x="450" y="546" text-anchor="middle" class="nt">Price controls</text>
+        <text x="450" y="566" text-anchor="middle" class="ns">Ceiling · floor · minimum wage</text></a>
+      <a class="n n-p" href="#lab"><rect x="610" y="520" width="260" height="60" rx="10"/>
+        <text x="740" y="546" text-anchor="middle" class="nt">Taxes &amp; quotas</text>
+        <text x="740" y="566" text-anchor="middle" class="ns">A wedge between buyer and seller</text></a>
+    </svg>
+    </div>
+  </figure>
+</section>
+
+<section class="sec" id="core">
+  <div class="eyebrow">Step 1 · The core idea</div>
+  <h2>One more unit: is it worth what it costs?</h2>
+  <p>Every decision in the course is this question. Keep going while the benefit of one more unit beats its cost, and stop when it flips. Below, each unit has a marginal benefit (blue) and a marginal cost (orange).</p>
+  <figure class="panel">
+    <div id="fig-stairs"></div>
+    <div class="legend"><span class="key"><i class="sw sw-d" style="height:12px"></i>Marginal benefit of that unit</span><span class="key"><i class="sw sw-s" style="height:12px"></i>Marginal cost of that unit</span></div>
+    <figcaption>Units 1 to 4 are worth more than they cost and add 7 + 5 + 3 + 1 = 16 of surplus. Unit 5 would lose 1, so the best quantity is 4, right where MB meets MC.</figcaption>
+  </figure>
+  <ul class="links">
+    <li>Smooth the blue bars into a line and you have the <b>demand curve</b>.</li>
+    <li>Smooth the orange bars into a line and you have the <b>supply curve</b>.</li>
+    <li>The 16 is the <b>total surplus</b> triangle between them, and stopping at 4 is <b>efficiency</b>.</li>
+    <li>Making unit 5 anyway is a <b>deadweight loss</b>. That is all a DWL ever is.</li>
+  </ul>
+</section>
+
+<section class="sec" id="ppf">
+  <div class="eyebrow">Step 2 · Cost side</div>
+  <h2>The supply curve is hiding inside the PPF</h2>
+  <p>Practice Exam 1, Q8: Nadia can bake 4 cakes or 12 pies a day, Omar 2 cakes or 10 pies. A cake costs Nadia 3 pies and Omar 5 pies. If the bakery wants cakes, the cheaper baker makes them first.</p>
+  <div class="duo">
+    <figure class="panel"><div class="cap-h">The bakery's PPF</div><div id="fig-ppf"></div>
+      <figcaption>The slope of each piece is the opportunity cost of a cake. It gets steeper as you move right, so the frontier bows outward.</figcaption></figure>
+    <figure class="panel"><div class="cap-h">Marginal cost of each cake</div><div id="fig-mc"></div>
+      <figcaption>Read the slopes off one at a time: 3 pies, then 5 pies. That staircase is the supply curve of cakes. With many bakers the steps blur into a smooth upward line.</figcaption></figure>
+  </div>
+  <p>So "the PPF bows out", "opportunity cost rises" and "supply slopes up" are the same fact said three ways. Comparative advantage is just "who has the flatter piece of the PPF", and it's also why trade pays off, which comes back in <a href="#trade">Step 7</a>.</p>
+</section>
+
+<section class="sec" id="utility">
+  <div class="eyebrow">Step 3 · Benefit side</div>
+  <h2>The demand curve is marginal utility</h2>
+  <p>Practice Exam 1, Q75: Dina's total utility from muffins. Each muffin adds less than the one before. That fall in marginal utility is why she'll only buy more if the price drops.</p>
+  <figure class="panel">
+    <div class="cap-h">Total utility (top) and marginal utility (bottom)</div>
+    <div id="fig-tu"></div>
+    <div id="fig-mu"></div>
+    <figcaption>The bottom chart is the slope of the top one. The dashed line through the bars is Dina's demand curve. Add every buyer's quantity at each price (horizontal summation) and you get market demand.</figcaption>
+  </figure>
+  <ul class="links">
+    <li>The utility-maximizing rule, <b>MUx ÷ Px = MUy ÷ Py</b>, is MB = MC again. The cost of one more muffin is the tea you give up.</li>
+    <li>If the price of X rises, MUx ÷ Px drops below the other good's ratio. She buys less X, which raises MUx until the ratios match. That is the law of demand.</li>
+    <li>Market price sits at the <b>last</b> unit's value, not the average. That's the paradox of value, drawn in <a href="#value">Step 8</a>.</li>
+  </ul>
+  <p class="aside"><b>If you like calculus:</b> marginal is the derivative of total (MU = dTU/dQ, MC = dTC/dQ), surplus is the integral between the curves, and elasticity is (dQ/dP)(P/Q). This course uses straight lines, so derivatives become slopes and integrals become triangles.</p>
+</section>
+
+<section class="sec" id="shift">
+  <div class="eyebrow">Step 4 · The most-tested rule</div>
+  <h2>Shift or slide?</h2>
+  <p>A change in the good's <b>own price</b> slides you along the curve: a change in <b>quantity demanded</b> or <b>quantity supplied</b>. <b>Anything else</b> moves the whole curve: a change in <b>demand</b> or <b>supply</b>. About a sixth of the midterm (practice Q15 to Q28) is this rule.</p>
+  <div class="trio">
+    <figure class="panel"><div class="cap-h">Slide: own price changes</div><div id="fig-slide"></div>
+      <figcaption>Price falls from P₁ to P₂, so quantity demanded rises. The curve stays put.</figcaption></figure>
+    <figure class="panel"><div class="cap-h">Shift: something else changes</div><div id="fig-shiftd"></div>
+      <figcaption>Income, tastes, related prices or number of buyers change, so demand itself moves.</figcaption></figure>
+    <figure class="panel"><div class="cap-h">Then the market fixes itself</div><div id="fig-fix"></div>
+      <figcaption>Demand shifts once. At the old price there's a shortage, the price rises, and the rest is slides.</figcaption></figure>
+  </div>
+  <div class="duo">
+    <div class="card"><h3 style="color:var(--demand)">Demand shifters</h3><p>Income (normal vs. inferior goods) · prices of substitutes and complements · tastes · number of buyers · expected future prices</p></div>
+    <div class="card"><h3 style="color:var(--supply)">Supply shifters</h3><p>Input costs · technology · prices of other goods made with the same resources · number of sellers · expectations · nature (weather, disease)</p></div>
+  </div>
+  <p class="aside"><b>Two-market questions</b> (the farmer, the trucking routes, the furniture maker) combine both: the price change in market A is a slide there, and it shifts supply in market B because B's opportunity cost just changed.</p>
+</section>
+
+<section class="sec" id="lab">
+  <div class="eyebrow">Step 5 · The one graph</div>
+  <h2>Every policy is this graph with one thing changed</h2>
+  <p>Pick a policy and drag the sliders. Every number the midterm asks about is one of these areas. The numbers below the sliders are calculated live from the curves.</p>
+  <div class="lab">
+    <div class="tabs" role="group" aria-label="Policy">
+      <button type="button" data-mode="free" aria-pressed="true">Free market</button>
+      <button type="button" data-mode="ceiling" aria-pressed="false">Price ceiling</button>
+      <button type="button" data-mode="floor" aria-pressed="false">Price floor</button>
+      <button type="button" data-mode="quota" aria-pressed="false">Quota</button>
+      <button type="button" data-mode="tax" aria-pressed="false">Tax</button>
+      <button type="button" data-mode="trade" aria-pressed="false">Trade</button>
+    </div>
+    <div class="lab-grid">
+      <div id="lab-plot"></div>
+      <div class="ctrls">
+        <div class="ctrl"><label for="s-b">Demand steepness <output id="o-b"></output></label>
+          <input id="s-b" type="range" min="0.5" max="3" step="0.1" value="1"><small>Steeper = less elastic buyers</small></div>
+        <div class="ctrl"><label for="s-d">Supply steepness <output id="o-d"></output></label>
+          <input id="s-d" type="range" min="0.5" max="3" step="0.1" value="1"><small>Steeper = less elastic sellers</small></div>
+        <div class="ctrl" data-for="ceiling" hidden><label for="s-ceil">Ceiling price <output id="o-ceil"></output></label>
+          <input id="s-ceil" type="range" min="10" max="100" step="1" value="40"></div>
+        <div class="ctrl" data-for="floor" hidden><label for="s-floor">Floor price <output id="o-floor"></output></label>
+          <input id="s-floor" type="range" min="10" max="100" step="1" value="70"></div>
+        <div class="ctrl" data-for="quota" hidden><label for="s-quota">Quota <output id="o-quota"></output></label>
+          <input id="s-quota" type="range" min="0" max="100" step="1" value="30"></div>
+        <div class="ctrl" data-for="tax" hidden><label for="s-tax">Tax per unit <output id="o-tax"></output></label>
+          <input id="s-tax" type="range" min="0" max="80" step="1" value="20"></div>
+        <div class="ctrl" data-for="trade" hidden><label for="s-pw">World price <output id="o-pw"></output></label>
+          <input id="s-pw" type="range" min="0" max="100" step="1" value="35"></div>
+        <div class="ctrl" data-for="trade" hidden><label for="s-tariff">Tariff on imports <output id="o-tariff"></output></label>
+          <input id="s-tariff" type="range" min="0" max="40" step="1" value="0"></div>
+        <small id="lab-el" class="sbar-cap"></small>
+        <dl class="readout" id="readout"></dl>
+        <div class="sbar-wrap"><div class="sbar" id="sbar"></div><div class="sbar-cap" id="sbar-cap">Where the total surplus goes</div></div>
+      </div>
+    </div>
+    <p class="lab-note" id="lab-note"></p>
+    <p class="lab-hint" id="lab-hint"></p>
+  </div>
+  <p><b>Three questions answer almost every policy question.</b> Does it bind (a ceiling below equilibrium, a floor above it, a quota below Qe)? Which areas grow and which shrink? Where is the yellow triangle? It always points at the old equilibrium, because those are the trades that no longer happen.</p>
+  <div class="formulas">
+    <div class="fx"><h3>Consumer surplus</h3><div class="eq">½ × Q × (top of D − price)</div><p>The triangle under demand, above the price buyers pay.</p></div>
+    <div class="fx"><h3>Producer surplus</h3><div class="eq">½ × Q × (price − bottom of S)</div><p>The triangle above supply, below the price sellers keep.</p></div>
+    <div class="fx"><h3>Deadweight loss</h3><div class="eq">½ × (lost Q) × (MB − MC gap)</div><p>For a tax, the gap is the tax itself, so DWL = ½ × ΔQ × tax.</p></div>
+    <div class="fx"><h3>Tax revenue</h3><div class="eq">tax × Q after the tax</div><p>The green rectangle. For a tariff, Q is the imports.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="elasticity">
+  <div class="eyebrow">Step 6 · The dial on everything</div>
+  <h2>Elasticity is just how the curves are shaped</h2>
+  <p>A straight demand line has one slope but a different elasticity at every point, because the P ÷ Q part changes as you slide. Drag along the line and watch total revenue (the rectangle) grow and then shrink.</p>
+  <div class="panel" style="display:grid;gap:12px">
+    <div class="ctrl"><label for="s-el">Point on the demand curve <output id="o-el"></output></label>
+      <input id="s-el" type="range" min="2" max="48" step="1" value="12"></div>
+    <div class="duo">
+      <figure><div class="cap-h">Demand: P = 100 − 2Q</div><div id="el-top"></div></figure>
+      <figure><div class="cap-h">Total revenue = P × Q</div><div id="el-bot"></div></figure>
+    </div>
+    <div class="el-read" id="el-read"></div>
+    <p class="verdict" id="el-verdict"></p>
+  </div>
+  <p>Revenue peaks exactly where elasticity is 1, at the midpoint of the line. Above it demand is elastic, and a price cut raises revenue. Below it demand is inelastic, and a price rise raises revenue. That's practice Q30, Q40 and Q41 in one picture.</p>
+
+  <h3>What the sign and size tell you</h3>
+  <div class="strips">
+    <div><div class="strip-h">Price elasticity of demand <code>|%ΔQ ÷ %ΔP|</code></div>
+      <div class="bands">
+        <div class="band t2" style="flex:1.1">0<small>perfectly inelastic, vertical D</small></div>
+        <div class="band t1" style="flex:2.6">Between 0 and 1: inelastic<small>Necessities, few substitutes, short run. Raise the price and revenue rises.</small></div>
+        <div class="band t-y" style="flex:1">Exactly 1<small>unit elastic, revenue at its peak</small></div>
+        <div class="band t1" style="flex:2.6">Above 1: elastic<small>Many substitutes, luxuries, long run. Cut the price and revenue rises.</small></div>
+        <div class="band t2" style="flex:1.1">∞<small>perfectly elastic, flat D</small></div>
+      </div></div>
+    <div><div class="strip-h">Income elasticity <code>%ΔQ ÷ %Δincome</code></div>
+      <div class="bands">
+        <div class="band t-s" style="flex:1">Below 0: inferior<small>Demand falls as income rises. Sales grow in a recession.</small></div>
+        <div class="band t1" style="flex:1">0 to 1: normal necessity<small>Demand rises a little with income.</small></div>
+        <div class="band t-d" style="flex:1">Above 1: normal luxury<small>Booms in good times, hit hardest in a recession.</small></div>
+      </div></div>
+    <div><div class="strip-h">Cross-price elasticity <code>%ΔQx ÷ %ΔPy</code></div>
+      <div class="bands">
+        <div class="band t-s" style="flex:1">Negative: complements<small>Printers and ink, hot dogs and buns</small></div>
+        <div class="band t1" style="flex:1">Near 0: unrelated<small>Toothpaste and running shoes</small></div>
+        <div class="band t-d" style="flex:1">Positive: substitutes<small>Uber and Lyft, butter and margarine</small></div>
+      </div></div>
+  </div>
+
+  <h3>The formulas are one formula</h3>
+  <div class="formulas">
+    <div class="fx"><h3>Between two points</h3><div class="eq">(ΔQ ÷ Q_avg) ÷ (ΔP ÷ P_avg)</div><p>The midpoint method. Divide by averages so up and down give the same answer.</p></div>
+    <div class="fx"><h3>At one point on a line</h3><div class="eq">(1 ÷ |slope|) × (P ÷ Q)</div><p>The same formula rearranged. At the same P and Q, the flatter curve is more elastic.</p></div>
+    <div class="fx"><h3>Predicting a change</h3><div class="eq">%ΔQ = E × %ΔP</div><p>E = 2.5 and the price rises 12%: quantity falls 30%.</p></div>
+    <div class="fx"><h3>Who pays a tax</h3><div class="eq">buyers' share = Es ÷ (Es + Ed)</div><p>The less elastic side pays more. Try it in the Tax tab above.</p></div>
+  </div>
+  <ul class="links">
+    <li><b>Revenue:</b> raise the price when demand is inelastic, cut it when demand is elastic.</li>
+    <li><b>Taxes and tariffs:</b> the more inelastic side carries more of the burden.</li>
+    <li><b>DWL size:</b> flatter (more elastic) curves mean more lost trades for the same policy.</li>
+    <li><b>Rent control:</b> a small shortage in the short run grows large in the long run as both curves get more elastic.</li>
+    <li><b>Equal elasticities:</b> at the same point, supply and demand have equal elasticity only when their slopes have the same size.</li>
+  </ul>
+</section>
+
+<section class="sec" id="trade">
+  <div class="eyebrow">Step 7 · Trade</div>
+  <h2>Trade is comparative advantage, then the same graph</h2>
+  <p>Practice Exam 1, Q9: Sam gives up 2 rooms painted for each fence he repairs, and Tara gives up 5. Sam should repair fences, and any price between their two opportunity costs leaves both better off.</p>
+  <figure class="panel"><div id="fig-tot"></div>
+    <figcaption>Between people, the deal works at any price between the two opportunity costs. Between countries, the no-trade (autarky) price is the country's own opportunity cost, and the world price plays the role of the deal price.</figcaption></figure>
+  <ul class="links">
+    <li><b>World price below the autarky price:</b> import. Consumers gain more than producers lose.</li>
+    <li><b>World price above the autarky price:</b> export. Producers gain more than consumers lose.</li>
+    <li>Either way, the net gain is the dashed triangle in the <b>Trade</b> tab of the graph above.</li>
+    <li>A <b>tariff</b> is a tax on imports: green rectangle plus two yellow triangles. An <b>import quota</b> of the same size looks identical, except licence holders (often foreign firms) get the rectangle instead of the government.</li>
+    <li>For a small country like Canada, a tariff doesn't change the world price, only the home price.</li>
+  </ul>
+</section>
+
+<section class="sec" id="value">
+  <div class="eyebrow">Step 8 · Paradox of value</div>
+  <h2>Water vs. diamonds is a surplus picture</h2>
+  <p>Price is set by the value of the last unit. Total value is the whole area under demand. Water is cheap because we have so much that the last litre is nearly worthless, yet the surplus we get from water is enormous.</p>
+  <div class="duo">
+    <figure class="panel"><div class="cap-h">Water</div><div id="fig-water"></div>
+      <figcaption>Low price, huge quantity, huge consumer surplus.</figcaption></figure>
+    <figure class="panel"><div class="cap-h">Diamonds</div><div id="fig-diam"></div>
+      <figcaption>High price, tiny quantity, small consumer surplus. Illustrative numbers.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="off">
+  <div class="eyebrow">The few ideas not on the graph</div>
+  <h2>Off the graph</h2>
+  <div class="cards">
+    <div class="card"><h3>Positive vs. normative</h3><p>Could data settle it? Positive. Does it contain a value word like should, fair, pointless or a waste? Normative.</p><span class="q">Practice Q2–3</span></div>
+    <div class="card"><h3>Money</h3><p>Barter needs a double coincidence of wants. Money removes it, which cuts transaction costs.</p><span class="q">Practice Q14</span></div>
+    <div class="card"><h3>Allocation methods</h3><p>Market price, command, majority rule, contest, first-come first-served, lottery, personal characteristics, force. Only market price sends the good to whoever will pay the most.</p><span class="q">Practice Q48</span></div>
+    <div class="card"><h3>Fairness</h3><p>Fair rules judges the process: property rights and voluntary exchange. Fair results judges the outcome: how equal incomes are. The big tradeoff: redistributing for equality shrinks the pie.</p><span class="q">Practice Q49–50</span></div>
+    <div class="card"><h3>Underpricing on purpose</h3><p>Lineups, cheap student seats and free youth tickets create buzz and future customers, a benefit the seller values more than the lost revenue.</p><span class="q">Practice Q45</span></div>
+    <div class="card"><h3>Behavioural economics</h3><p>Bounded rationality: limited information or brainpower. Bounded willpower: knows better, does it anyway. Bounded self-interest: cares about others. Endowment effect: values things more once they own them.</p><span class="q">Practice Q79</span></div>
+  </div>
+</section>
+
+<section class="sec" id="playbook">
+  <div class="eyebrow">Exam playbook</div>
+  <h2>Which move each question needs</h2>
+  <p>The three practice exams follow last year's question order. Last year's number is the practice number plus 6, because the six CPE questions came first.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Topic</th><th>Practice Q</th><th>Last year's Q</th><th>The move</th></tr></thead>
+    <tbody>
+      <tr><td><b>Marginal thinking, positive vs. normative</b></td><td class="n">1–3</td><td class="n">7–9</td><td>Compare one more unit's benefit with its cost. Any value word makes it normative.</td></tr>
+      <tr><td><b>Opportunity cost, comparative advantage</b></td><td class="n">4–6, 8–10</td><td class="n">10–12, 14–16</td><td>OC of A = units of B given up ÷ units of A. The lower OC has the comparative advantage. Deal prices sit between the two OCs.</td></tr>
+      <tr><td><b>PPF, growth, efficiency</b></td><td class="n">7, 11–13</td><td class="n">13, 17–19</td><td>On the line is efficient, inside is waste, outside is unattainable. Growth shifts it; using idle resources doesn't.</td></tr>
+      <tr><td><b>Money</b></td><td class="n">14</td><td class="n">20</td><td>Double coincidence of wants.</td></tr>
+      <tr><td><b>Shifts, slides, shortages</b></td><td class="n">15–28</td><td class="n">21–34</td><td>Own price slides; anything else shifts. After the first shift, everything else is slides.</td></tr>
+      <tr><td><b>Price elasticity math</b></td><td class="n">29–33, 39–41</td><td class="n">35–39, 45–47</td><td>(ΔQ ÷ Q_avg) ÷ (ΔP ÷ P_avg), or (1 ÷ slope) × (P ÷ Q). Upper half of a line is elastic.</td></tr>
+      <tr><td><b>Other elasticities, determinants</b></td><td class="n">34–38, 42</td><td class="n">40–44, 48</td><td>Read the sign: income + normal, − inferior; cross + substitutes, − complements.</td></tr>
+      <tr><td><b>Surplus, DWL, efficiency</b></td><td class="n">43–47</td><td class="n">49–53</td><td>Triangles: ½ × base × height. Market demand adds quantities across buyers.</td></tr>
+      <tr><td><b>Allocation and fairness</b></td><td class="n">48–51</td><td class="n">54–57</td><td>Only market price allocates to the highest value. Price gouging rations and pulls in supply.</td></tr>
+      <tr><td><b>Price controls</b></td><td class="n">52–54, 57, 61–62</td><td class="n">58–60, 63, 67–68</td><td>Check if it binds first. Shortages grow as the curves get more elastic. Only more supply lowers rent and raises vacancy.</td></tr>
+      <tr><td><b>Taxes and quotas</b></td><td class="n">55–56, 58–60</td><td class="n">61–62, 64–66</td><td>Wedge = tax. The inelastic side pays more. A quota acts like a tax with no government revenue.</td></tr>
+      <tr><td><b>International trade</b></td><td class="n">63–74</td><td class="n">69–80</td><td>Compare the world and autarky prices, then read Qd and Qs at the world price. Tariff = tax on imports.</td></tr>
+      <tr><td><b>Utility and behaviour</b></td><td class="n">75–84</td><td class="n">81–90</td><td>Buy whatever gives the most MU per dollar until the money runs out. Equilibrium when MU ÷ P is equal.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</main>
+<footer><div class="wrap">Question numbers refer to the ECON*1050 midterm practice exams. Graphs use straight-line curves, as the course does.</div></footer>
+
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id);
+function E(tag,attrs,parent){const e=document.createElementNS(NS,tag);if(attrs){for(const k in attrs)e.setAttribute(k,attrs[k]);}if(parent)parent.appendChild(e);return e;}
+function T(parent,x,y,s,attrs){const t=E('text',Object.assign({x:x,y:y},attrs||{}),parent);t.textContent=s;return t;}
+let uid=0;
+function plot(host,o){
+  const W=o.W||440,H=o.H||300,m=Object.assign({l:46,r:18,t:26,b:38},o.m||{});
+  const svg=E('svg',{viewBox:'0 0 '+W+' '+H,class:'plot',role:'img','aria-label':o.label||''},host);
+  const X=q=>m.l+q/o.xMax*(W-m.l-m.r), Y=p=>H-m.b-p/o.yMax*(H-m.t-m.b);
+  const defs=E('defs',{},svg);
+  const cid='clip'+(++uid);
+  const cp=E('clipPath',{id:cid},defs);
+  E('rect',{x:X(0),y:Y(o.yMax),width:X(o.xMax)-X(0),height:Y(0)-Y(o.yMax)},cp);
+  const g=E('g',{class:'grid'},svg);
+  (o.yTicks||[]).forEach(v=>{E('line',{x1:X(0),x2:X(o.xMax),y1:Y(v),y2:Y(v)},g);T(svg,X(0)-7,Y(v)+4,(o.yFmt||String)(v),{class:'tick','text-anchor':'end'});});
+  (o.xTicks||[]).forEach(v=>{E('line',{x1:X(v),x2:X(v),y1:Y(0),y2:Y(o.yMax)},g);T(svg,X(v),Y(0)+17,(o.xFmt||String)(v),{class:'tick','text-anchor':'middle'});});
+  const layer=E('g',{'clip-path':'url(#'+cid+')'},svg);
+  E('line',{x1:X(0),y1:Y(0),x2:X(o.xMax),y2:Y(0),class:'axis'},svg);
+  E('line',{x1:X(0),y1:Y(0),x2:X(0),y2:Y(o.yMax),class:'axis'},svg);
+  if(o.xLabel)T(svg,X(o.xMax),H-4,o.xLabel,{class:'axlabel','text-anchor':'end'});
+  if(o.yLabel)T(svg,m.l,13,o.yLabel,{class:'axlabel','text-anchor':'start'});
+  const top=E('g',{},svg);
+  const P={svg,X,Y,layer,top,defs,W,H,m};
+  P.line=(g,q1,p1,q2,p2,cls)=>E('line',{x1:X(q1),y1:Y(p1),x2:X(q2),y2:Y(p2),class:cls},g);
+  P.poly=(g,pts,cls)=>E('polygon',{points:pts.map(t=>X(t[0])+','+Y(t[1])).join(' '),class:cls},g);
+  P.path=(g,pts,cls)=>E('polyline',{points:pts.map(t=>X(t[0])+','+Y(t[1])).join(' '),class:cls},g);
+  P.dot=(g,q,p,cls)=>E('circle',{cx:X(q),cy:Y(p),r:4.5,class:cls||'dot'},g);
+  P.marker=()=>{const id='mk'+(++uid);const mk=E('marker',{id,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'},defs);E('path',{d:'M0,0 L10,5 L0,10 z',class:'ah'},mk);return 'url(#'+id+')';};
+  return P;
+}
+function clear(g){while(g.firstChild)g.removeChild(g.firstChild);}
+function shoelace(pts){let s=0;for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];s+=a[0]*b[1]-b[0]*a[1];}return Math.abs(s)/2;}
+const money=v=>'$'+Math.round(v).toLocaleString('en-CA');
+const num=v=>{const r=Math.round(v*10)/10;return (Math.abs(r-Math.round(r))<1e-9?Math.round(r):r.toFixed(1)).toString();};
+function arrowPx(P,g,x1,y1,x2,y2,mk){return E('line',{x1,y1,x2,y2,class:'arr','marker-end':mk},g);}
+
+/* Step 1: staircase */
+(function(){
+  const MB=[9,8,7,6,5,4,3,2], MC=[2,3,4,5,6,7,8,9];
+  const P=plot($('fig-stairs'),{W:620,H:290,xMax:8,yMax:10,yTicks:[0,2,4,6,8,10],yFmt:v=>'$'+v,xLabel:'unit number',yLabel:'$ PER UNIT',label:'Marginal benefit falls and marginal cost rises with each unit; they cross between units 4 and 5.'});
+  const slot=P.X(1)-P.X(0), w=(slot-14)/2;
+  MB.forEach((v,i)=>{
+    const done=i<4, x0=P.X(i)+7;
+    E('rect',{x:x0,y:P.Y(v),width:w,height:P.Y(0)-P.Y(v),class:'bar-mb'+(done?'':' faded')},P.layer);
+    E('rect',{x:x0+w,y:P.Y(MC[i]),width:w,height:P.Y(0)-P.Y(MC[i]),class:'bar-mc'+(done?'':' faded')},P.layer);
+    T(P.top,P.X(i+.5),P.Y(0)+17,String(i+1),{class:'tick','text-anchor':'middle'});
+    const diff=v-MC[i];
+    T(P.top,P.X(i+.5),P.Y(Math.max(v,MC[i]))-7,(diff>0?'+':'−')+Math.abs(diff),{class:done?'note':'note-s','text-anchor':'middle'});
+  });
+  P.line(P.top,4,0,4,10,'l-guide');
+  T(P.top,P.X(4)+8,P.Y(9.7),'From here on, MC > MB',{class:'note'});
+  T(P.top,P.X(4)+8,P.Y(9.7)+16,'Each unit loses money',{class:'note-s'});
+  T(P.top,P.X(4)-8,P.Y(9.7),'Worth doing',{class:'note','text-anchor':'end'});
+})();
+
+/* Step 2: PPF and MC */
+(function(){
+  const A=plot($('fig-ppf'),{W:400,H:300,xMax:7,yMax:24,xTicks:[0,1,2,3,4,5,6],yTicks:[0,5,10,15,20],xLabel:'cakes',yLabel:'PIES',label:'Kinked PPF from 22 pies to 6 cakes, kink at 4 cakes and 10 pies.'});
+  A.poly(A.layer,[[0,0],[0,22],[4,10],[6,0]],'a-cs');
+  A.path(A.layer,[[0,22],[4,10],[6,0]],'l-ink');
+  A.line(A.layer,4,0,4,10,'l-guide'); A.line(A.layer,0,10,4,10,'l-guide');
+  [[0,22],[4,10],[6,0]].forEach(p=>A.dot(A.top,p[0],p[1]));
+  T(A.top,A.X(1.9),A.Y(19.4),"Nadia's cakes: 3 pies each",{class:'note'});
+  T(A.top,A.X(1.9),A.Y(19.4)+15,'slope −3',{class:'note-s'});
+  T(A.top,A.X(3.9),A.Y(4),"Omar's cakes:",{class:'note','text-anchor':'end'});
+  T(A.top,A.X(3.9),A.Y(4)+15,'5 pies each, slope −5',{class:'note-s','text-anchor':'end'});
+  T(A.top,A.X(4)+8,A.Y(10)-6,'kink: each fully specialized',{class:'note-s'});
+
+  const B=plot($('fig-mc'),{W:400,H:300,xMax:7,yMax:6,xTicks:[0,1,2,3,4,5,6],yTicks:[0,1,2,3,4,5,6],xLabel:'cakes',yLabel:'PIES GIVEN UP',label:'Marginal cost of cakes is 3 pies for the first 4 cakes, then 5 pies.'});
+  E('path',{d:'M'+B.X(0)+','+B.Y(3)+' H'+B.X(4)+' V'+B.Y(5)+' H'+B.X(6),class:'l-s'},B.layer);
+  B.line(B.layer,4,0,4,3,'l-guide');
+  T(B.top,B.X(2),B.Y(3)-9,'Nadia: 3 pies',{class:'note','text-anchor':'middle'});
+  T(B.top,B.X(5),B.Y(5)-9,'Omar: 5 pies',{class:'note','text-anchor':'middle'});
+  T(B.top,B.X(6)+6,B.Y(5)+4,'S',{class:'lbl-s'});
+  T(B.top,B.X(0.2),B.Y(1.3),'Supply of cakes = marginal cost',{class:'note-s'});
+})();
+
+/* Step 3: TU and MU */
+(function(){
+  const TU=[0,18,33,45,54,60], MU=[18,15,12,9,6];
+  const A=plot($('fig-tu'),{W:620,H:220,xMax:5.5,yMax:70,xTicks:[0,1,2,3,4,5],yTicks:[0,20,40,60],yLabel:'TOTAL UTILITY',label:'Total utility rises 18, 33, 45, 54, 60 and flattens.',m:{b:30}});
+  A.path(A.layer,TU.map((v,i)=>[i,v]),'l-d');
+  TU.forEach((v,i)=>{A.dot(A.top,i,v); if(i>0)T(A.top,A.X(i)+8,A.Y(v)+14,'+'+MU[i-1],{class:'note'});});
+  T(A.top,A.X(5.4),A.Y(60)-10,'flattening',{class:'note-s','text-anchor':'end'});
+  const B=plot($('fig-mu'),{W:620,H:220,xMax:5.5,yMax:20,xTicks:[0,1,2,3,4,5],yTicks:[0,5,10,15,20],xLabel:'muffins',yLabel:'MARGINAL UTILITY',label:'Marginal utility bars 18, 15, 12, 9, 6 decline, forming the demand curve.'});
+  MU.forEach((v,i)=>{
+    E('rect',{x:B.X(i)+6,y:B.Y(v),width:B.X(1)-B.X(0)-12,height:B.Y(0)-B.Y(v),class:'bar-mb',opacity:'.85'},B.layer);
+    T(B.top,B.X(i+.5),B.Y(v)-7,String(v),{class:'note','text-anchor':'middle'});
+  });
+  B.path(B.top,MU.map((v,i)=>[i+.5,v]),'l-d2');
+  T(B.top,B.X(4.9),B.Y(9),'D',{class:'lbl-d'});
+})();
+
+/* Step 4: shift panels */
+(function(){
+  const o={W:300,H:250,xMax:100,yMax:100,xLabel:'Q',yLabel:'P',m:{l:30,r:16,t:22,b:28}};
+  const A=plot($('fig-slide'),Object.assign({label:'Movement along a demand curve'},o)), mk=A.marker();
+  A.line(A.layer,0,90,90,0,'l-d');
+  A.line(A.layer,0,60,30,60,'l-guide');A.line(A.layer,30,0,30,60,'l-guide');
+  A.line(A.layer,0,30,60,30,'l-guide');A.line(A.layer,60,0,60,30,'l-guide');
+  A.dot(A.top,30,60);A.dot(A.top,60,30);
+  T(A.top,A.X(0)-5,A.Y(60)+4,'P₁',{class:'note','text-anchor':'end'});
+  T(A.top,A.X(0)-5,A.Y(30)+4,'P₂',{class:'note','text-anchor':'end'});
+  arrowPx(A,A.top,A.X(34)+8,A.Y(56)-8,A.X(56)+8,A.Y(34)-8,mk);
+  T(A.top,A.X(50)+12,A.Y(52),'Qd ↑',{class:'note'});
+  T(A.top,A.X(88),A.Y(2)-6,'D',{class:'lbl-d','text-anchor':'end'});
+
+  const B=plot($('fig-shiftd'),Object.assign({label:'Shift of the whole demand curve to the right'},o)), mk2=B.marker();
+  B.line(B.layer,0,70,70,0,'l-d2');
+  B.line(B.layer,0,95,95,0,'l-d');
+  [[20,30],[45,10]].forEach(t=>arrowPx(B,B.top,B.X(t[0]+3),B.Y(70-t[0]-3)+0,B.X(t[0]+21),B.Y(70-t[0]-3),mk2));
+  T(B.top,B.X(66),B.Y(4)-6,'D₁',{class:'lbl-d','text-anchor':'end'});
+  T(B.top,B.X(94),B.Y(3)-6,'D₂',{class:'lbl-d','text-anchor':'end'});
+  T(B.top,B.X(40),B.Y(78),'demand ↑',{class:'note'});
+
+  const C=plot($('fig-fix'),Object.assign({label:'Demand shifts right, a shortage appears at the old price, price rises.'},o,{yMax:110})), mk3=C.marker();
+  C.line(C.layer,0,10,100,110,'l-s');
+  C.line(C.layer,0,90,90,0,'l-d2');
+  C.line(C.layer,0,110,100,10,'l-d');
+  C.line(C.layer,0,50,60,50,'l-guide');
+  const y=C.Y(50)+12;
+  E('path',{d:'M'+C.X(40)+','+(y-5)+' V'+y+' H'+C.X(60)+' V'+(y-5),class:'l-brk'},C.top);
+  T(C.top,C.X(50),y+14,'shortage',{class:'note','text-anchor':'middle'});
+  C.dot(C.top,40,50,'dot-open');C.dot(C.top,50,60);
+  arrowPx(C,C.top,C.X(41)-9,C.Y(51)-5,C.X(48)-9,C.Y(58)-5,mk3);
+  arrowPx(C,C.top,C.X(59)+7,C.Y(51)-7,C.X(52)+7,C.Y(58)-7,mk3);
+  T(C.top,C.X(40)-12,C.Y(60),'Qs ↑',{class:'note','text-anchor':'end'});
+  T(C.top,C.X(60)+12,C.Y(62),'Qd ↓',{class:'note'});
+  T(C.top,C.X(0)-5,C.Y(50)+4,'old P',{class:'note-s','text-anchor':'end'});
+  T(C.top,C.X(97),C.Y(108),'S',{class:'lbl-s','text-anchor':'end'});
+  T(C.top,C.X(86),C.Y(2)-6,'D₁',{class:'lbl-d','text-anchor':'end'});
+  T(C.top,C.X(99),C.Y(14)-4,'D₂',{class:'lbl-d','text-anchor':'end'});
+})();
+
+/* Step 5: the lab */
+(function(){
+  const a=100,c=10;
+  const st={mode:'free',b:1,d:1,ceil:40,floor:70,quota:30,tax:20,pw:35,tariff:0};
+  const P=plot($('lab-plot'),{W:560,H:430,xMax:100,yMax:110,xTicks:[0,20,40,60,80,100],yTicks:[0,20,40,60,80,100],yFmt:v=>'$'+v,xLabel:'quantity',yLabel:'PRICE',label:'Interactive supply and demand graph'});
+  const sliders={b:'s-b',d:'s-d',ceil:'s-ceil',floor:'s-floor',quota:'s-quota',tax:'s-tax',pw:'s-pw',tariff:'s-tariff'};
+  const fo={b:v=>v.toFixed(1),d:v=>v.toFixed(1),ceil:v=>'$'+v,floor:v=>'$'+v,quota:v=>v+' units',tax:v=>'$'+v,pw:v=>'$'+v,tariff:v=>'$'+v};
+  for(const k in sliders){const s=$(sliders[k]);st[k]=parseFloat(s.value);s.addEventListener('input',()=>{st[k]=parseFloat(s.value);render();});}
+  const tabs=document.querySelectorAll('.tabs button');
+  tabs.forEach(btn=>btn.addEventListener('click',()=>{st.mode=btn.dataset.mode;render();}));
+  const hints={
+    free:'<b>Try:</b> change both steepness sliders. The equilibrium moves, but with no policy there is never a deadweight loss.',
+    ceiling:'<b>Try:</b> make supply flatter (more elastic). The shortage and the DWL both grow. That is why rent control hurts more in the long run.',
+    floor:'<b>Try:</b> think of this as the labour market with a minimum wage. The excess supply is unemployment.',
+    quota:'<b>Try:</b> this is supply management (dairy, eggs). Make demand steep and producers end up with more surplus than before.',
+    tax:'<b>Try:</b> make demand steep and supply flat, and buyers pay almost all of the tax. Flip them and sellers pay it.',
+    trade:'<b>Try:</b> add a tariff and watch the green rectangle and two yellow triangles appear. Push the world price above the no-trade price to become an exporter.'
+  };
+  function render(){
+    tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===st.mode)));
+    document.querySelectorAll('[data-for]').forEach(el=>{el.hidden=!el.dataset.for.split(' ').includes(st.mode);});
+    for(const k in sliders){const o=$('o-'+k);if(o)o.textContent=fo[k](st[k]);}
+    clear(P.layer);clear(P.top);
+    const b=st.b,d=st.d, Qe=(a-c)/(b+d), Pe=a-b*Qe;
+    const Dp=q=>a-b*q, Sp=q=>c+d*q, Dq=p=>Math.max(0,(a-p)/b), Sq=p=>Math.max(0,(p-c)/d);
+    const CSe=0.5*Qe*(a-Pe), PSe=0.5*Qe*(Pe-c), TSe=CSe+PSe;
+    let cs=[[0,a],[Qe,Pe],[0,Pe]], ps=[[0,Pe],[Qe,Pe],[0,c]], gov=[], dwl=[], gain=null;
+    let hl=[], vl=[], br=[], extraS=null, binding=false, note='', rows=null, outs=[[Qe,Pe]];
+    let pb=Pe, psl=Pe, qt=Qe;
+    const r$=v=>money(v);
+    switch(st.mode){
+      case 'free':
+        note='Buyers and sellers trade until MB = MC: '+num(Qe)+' units at '+r$(Pe)+'. Total surplus ('+r$(TSe)+') is as large as it can be, so there is no deadweight loss.';
+        break;
+      case 'ceiling':{
+        const p=st.ceil; hl.push({p,label:'ceiling '+r$(p)});
+        if(p>=Pe){note='A ceiling of '+r$(p)+' is at or above the equilibrium price ('+r$(Pe)+'), so it does not bind and nothing changes. Drag it below '+r$(Pe)+'.';break;}
+        binding=true; const qs=Sq(p), qd=Dq(p); qt=qs; pb=psl=p;
+        cs=[[0,a],[qt,Dp(qt)],[qt,p],[0,p]]; ps=[[0,p],[qt,p],[qt,Sp(qt)],[0,c]];
+        dwl=[[[qt,Dp(qt)],[Qe,Pe],[qt,Sp(qt)]]]; br.push({p,q1:qs,q2:qd,label:'shortage '+num(qd-qs)}); outs=[[qs,p]];
+        note='The ceiling is below the equilibrium price of '+r$(Pe)+', so it binds. Sellers offer only '+num(qs)+' units but buyers want '+num(qd)+': a shortage of '+num(qd-qs)+'. The trades between '+num(qs)+' and '+num(Qe)+' units are lost, and that is the DWL.';
+        break;}
+      case 'floor':{
+        const p=st.floor; hl.push({p,label:'floor '+r$(p)});
+        if(p<=Pe){note='A floor of '+r$(p)+' is at or below the equilibrium price ('+r$(Pe)+'), so it does not bind. Drag it above '+r$(Pe)+'.';break;}
+        binding=true; const qd=Dq(p), qs=Sq(p); qt=qd; pb=psl=p;
+        cs=[[0,a],[qt,p],[0,p]]; ps=[[0,p],[qt,p],[qt,Sp(qt)],[0,c]];
+        dwl=[[[qt,p],[Qe,Pe],[qt,Sp(qt)]]]; br.push({p,q1:qd,q2:qs,label:'excess supply '+num(qs-qd)}); outs=[[qd,p]];
+        note='The floor is above the equilibrium price, so it binds. Buyers want only '+num(qd)+' units but sellers offer '+num(qs)+': an excess supply of '+num(qs-qd)+'. Only '+num(qd)+' units actually sell.';
+        break;}
+      case 'quota':{
+        const q=st.quota; vl.push({q,label:'quota '+q});
+        if(q>=Qe){note='A quota of '+q+' units is at or above the equilibrium quantity ('+num(Qe)+'), so it does not bind. Drag it below '+num(Qe)+'.';break;}
+        binding=true; qt=q; pb=psl=Dp(q);
+        cs=[[0,a],[q,pb],[0,pb]]; ps=[[0,pb],[q,pb],[q,Sp(q)],[0,c]];
+        dwl=[[[q,pb],[Qe,Pe],[q,Sp(q)]]]; hl.push({p:pb,label:'price '+r$(pb)}); outs=[[q,pb]];
+        const dPS=shoelace(ps)-PSe;
+        note='Only '+q+' units can be sold, so buyers bid the price up to '+r$(pb)+'. Consumers lose surplus, producers '+(dPS>=0?'gain ':'lose ')+r$(Math.abs(dPS))+', and the missing trades are the DWL.';
+        break;}
+      case 'tax':{
+        const t=st.tax; binding=t>0; qt=Math.max(0,(a-c-t)/(b+d)); pb=Dp(qt); psl=pb-t;
+        cs=[[0,a],[qt,pb],[0,pb]]; gov=[[[0,pb],[qt,pb],[qt,psl],[0,psl]]]; ps=[[0,psl],[qt,psl],[0,c]];
+        dwl=[[[qt,pb],[Qe,Pe],[qt,psl]]]; extraS=t; outs=[[qt,pb],[qt,psl]];
+        if(t>0){hl.push({p:pb,label:'buyers pay '+r$(pb)});hl.push({p:psl,label:'sellers keep '+r$(psl),below:true});}
+        const share=t>0?Math.round((pb-Pe)/t*100):0;
+        note=t>0?('The '+r$(t)+' tax opens a wedge: buyers pay '+r$(pb)+' and sellers keep '+r$(psl)+'. Buyers carry '+share+'% of the tax and sellers '+(100-share)+'%, because demand is '+(b>d?'steeper (less elastic) than supply.':b<d?'flatter (more elastic) than supply.':'exactly as steep as supply.')+' Quantity falls from '+num(Qe)+' to '+num(qt)+'.'):'Set a tax above $0 to see the wedge.';
+        break;}
+      case 'trade':{
+        const pw=st.pw, tf=st.tariff;
+        if(pw>=Pe){
+          const p=pw, qd=Dq(p), qs=Sq(p); pb=psl=p;
+          cs=[[0,a],[qd,p],[0,p]]; ps=[[0,p],[qs,p],[0,c]]; gain=[[qd,p],[Qe,Pe],[qs,p]];
+          hl.push({p,label:'world price '+r$(p)}); br.push({p,q1:qd,q2:qs,label:'exports '+num(qs-qd)}); outs=[[qd,p],[qs,p]];
+          const g=shoelace(gain);
+          rows=[['Home price',r$(p)],['Bought at home',num(qd)],['Made at home',num(qs)],['Exports',num(qs-qd)]];
+          note='The world price is above the no-trade price of '+r$(Pe)+', so the country exports '+num(qs-qd)+' units. Producers gain more than consumers lose, and total surplus rises by '+r$(g)+' (the dashed triangle).'+(tf>0?' A tariff only applies to imports, so it does nothing here.':'');
+        } else {
+          let p=pw+tf, prohib=false; if(p>=Pe){p=Pe;prohib=true;}
+          const qd=Dq(p), qs=Sq(p), qd0=Dq(pw), qs0=Sq(pw); pb=psl=p;
+          cs=[[0,a],[qd,p],[0,p]]; ps=[[0,p],[qs,p],[0,c]];
+          hl.push({p:pw,label:'world price '+r$(pw),below:tf>0});
+          if(tf>0&&!prohib){
+            hl.push({p,label:'world price + tariff'});
+            gov=[[[qs,p],[qd,p],[qd,pw],[qs,pw]]];
+            dwl=[[[qs0,pw],[qs,p],[qs,pw]],[[qd,p],[qd0,pw],[qd,pw]]];
+          }
+          if(tf>0&&prohib){dwl=[[[qs0,pw],[Qe,Pe],[qd0,pw]]];}
+          if(!prohib){gain=[[qs,p],[Qe,Pe],[qd,p]]; br.push({p,q1:qs,q2:qd,label:'imports '+num(qd-qs)});}
+          outs=[[qd,p],[qs,p]];
+          rows=[['Home price',r$(p)],['Bought at home',num(qd)],['Made at home',num(qs)],['Imports',num(qd-qs)]];
+          const g=gain?shoelace(gain):0;
+          if(prohib) note='The tariff pushes the home price all the way up to the no-trade price, so imports stop completely. All the gains from trade are lost (yellow).';
+          else if(tf>0) note='The '+r$(tf)+' tariff raises the home price to '+r$(p)+'. Imports fall from '+num(qd0-qs0)+' to '+num(qd-qs)+', the government collects '+r$(tf*(qd-qs))+' (green), and the two yellow triangles are the DWL compared with free trade.';
+          else note='The world price ('+r$(pw)+') is below the no-trade price of '+r$(Pe)+', so the country imports '+num(qd-qs)+' units. Consumers gain more than producers lose, and total surplus rises by '+r$(g)+' (the dashed triangle).';
+        }
+        break;}
+    }
+    // areas
+    P.poly(P.layer,cs,'a-cs'); P.poly(P.layer,ps,'a-ps');
+    gov.forEach(g=>P.poly(P.layer,g,'a-gov'));
+    dwl.forEach(g=>P.poly(P.layer,g,'a-dwl'));
+    if(gain)P.poly(P.layer,gain,'a-gain');
+    // curves
+    P.line(P.layer,0,a,a/b,0,'l-d');
+    P.line(P.layer,0,c,(200-c)/d,200,'l-s');
+    if(extraS)P.line(P.layer,0,c+extraS,(200-c-extraS)/d,200,'l-s2');
+    // policy lines
+    hl.forEach(h=>{P.line(P.layer,0,h.p,100,h.p,'l-pol');T(P.top,P.X(100)-4,P.Y(h.p)+(h.below?15:-6),h.label,{class:'lbl-k','text-anchor':'end'});});
+    vl.forEach(v=>{P.line(P.layer,v.q,0,v.q,110,'l-pol');T(P.top,P.X(v.q)+5,P.Y(104),v.label,{class:'lbl-k'});});
+    br.forEach(k=>{
+      const x1=P.X(Math.min(k.q1,100)),x2=P.X(Math.min(k.q2,100)),y=P.Y(k.p)+12;
+      if(Math.abs(x2-x1)<2)return;
+      E('path',{d:'M'+x1+','+(y-5)+' V'+y+' H'+x2+' V'+(y-5),class:'l-brk'},P.top);
+      T(P.top,Math.max(P.X(0)+40,Math.min((x1+x2)/2,P.X(100)-40)),y+15,k.label,{class:'lbl-k','text-anchor':'middle'});
+    });
+    // labels for curves
+    const qdE=Math.min(a/b,100);
+    if(a/b<=100)T(P.top,P.X(qdE)-4,P.Y(0)-8,'D = MB',{class:'lbl-d','text-anchor':'end'});
+    else T(P.top,P.X(100)-4,P.Y(Dp(100))-8,'D = MB',{class:'lbl-d','text-anchor':'end'});
+    const qsE=Math.min((110-c)/d,100);
+    T(P.top,P.X(qsE)-8,P.Y(c+d*qsE)+18,'S = MC',{class:'lbl-s','text-anchor':'end'});
+    if(extraS){const q2=Math.min((110-c-extraS)/d,100);if(q2>4)T(P.top,P.X(q2)-8,P.Y(c+extraS+d*q2)+18,'S + tax',{class:'lbl-s','text-anchor':'end'});}
+    // points
+    const changed=binding||st.mode==='trade';
+    P.dot(P.top,Qe,Pe,changed?'dot-open':'dot');
+    if(changed)outs.forEach(o=>{if(o[0]<=100&&o[1]<=110)P.dot(P.top,o[0],o[1]);});
+    if(changed)T(P.top,P.X(Qe)+8,P.Y(Pe)-8,'old equilibrium',{class:'note-s'});
+    else{P.line(P.layer,0,Pe,Qe,Pe,'l-guide');P.line(P.layer,Qe,0,Qe,Pe,'l-guide');}
+    // numbers
+    const CS=shoelace(cs), PS=shoelace(ps), GOV=gov.reduce((s,g)=>s+shoelace(g),0), DWL=dwl.reduce((s,g)=>s+shoelace(g),0), TS=CS+PS+GOV;
+    $('lab-el').textContent='Elasticity at equilibrium: demand '+(Pe/(b*Qe)).toFixed(2)+' · supply '+(Pe/(d*Qe)).toFixed(2);
+    const list=(rows||[['Buyers pay',r$(pb)],['Sellers keep',r$(psl)],['Quantity traded',num(qt)]]).concat([
+      ['<i class="sw sw-cs"></i>Consumer surplus',r$(CS)],['<i class="sw sw-ps"></i>Producer surplus',r$(PS)],
+      ['<i class="sw sw-gov"></i>'+(st.mode==='trade'?'Tariff revenue':'Government revenue'),r$(GOV)],
+      ['<i class="sw sw-dwl"></i>Deadweight loss',r$(DWL)],
+      ['<span class="tot">Total surplus</span>','<span class="tot">'+r$(TS)+(Math.abs(TS-TSe)>0.5?' ('+(TS>TSe?'+':'−')+r$(Math.abs(TS-TSe)).slice(0)+')':'')+'</span>']]);
+    $('readout').innerHTML=list.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('');
+    const segs=[[CS,'seg-cs','CS'],[PS,'seg-ps','PS'],[GOV,'seg-gov','Gov'],[DWL,'seg-dwl','DWL']];
+    const tot=CS+PS+GOV+DWL||1;
+    let html=segs.filter(s=>s[0]>0.5).map(s=>{const pct=s[0]/tot*100;return '<span class="'+s[1]+'" style="flex-basis:'+pct+'%">'+(pct>11?s[2]:'')+'</span>';}).join('');
+    if(st.mode==='trade'&&TS+DWL>TSe+0.5)html+='<i style="left:'+(TSe/tot*100)+'%"></i>';
+    $('sbar').innerHTML=html;
+    $('sbar-cap').textContent=st.mode==='trade'?'Where the surplus goes (black tick = total with no trade; total change shown vs. no trade)':'Where the total surplus goes (total change shown vs. no policy)';
+    $('lab-note').textContent=note;
+    $('lab-hint').innerHTML=hints[st.mode];
+  }
+  render();
+})();
+
+/* Step 6: elasticity slider */
+(function(){
+  const A=plot($('el-top'),{W:420,H:260,xMax:50,yMax:100,xTicks:[0,10,20,30,40,50],yTicks:[0,25,50,75,100],yFmt:v=>'$'+v,xLabel:'quantity',yLabel:'PRICE',label:'Linear demand with a revenue rectangle'});
+  const B=plot($('el-bot'),{W:420,H:260,xMax:50,yMax:1400,xTicks:[0,10,20,30,40,50],yTicks:[0,250,500,750,1000,1250],yFmt:v=>'$'+v.toLocaleString('en-CA'),xLabel:'quantity',yLabel:'REVENUE',m:{l:56},label:'Total revenue hill peaking at 25 units'});
+  const rectG=E('g',{},A.layer);
+  A.line(A.layer,0,100,50,0,'l-d');
+  A.line(A.layer,25,0,25,50,'l-guide');
+  T(A.top,A.X(13),A.Y(88),'elastic (E > 1)',{class:'note'});
+  T(A.top,A.X(27),A.Y(56),'unit elastic',{class:'note-s'});
+  T(A.top,A.X(36),A.Y(36),'inelastic (E < 1)',{class:'note'});
+  const pts=[];for(let q=0;q<=50;q+=1)pts.push([q,q*(100-2*q)]);
+  B.path(B.layer,pts,'l-ink');
+  B.line(B.layer,25,0,25,1250,'l-guide');
+  T(B.top,B.X(25),B.Y(1250)-8,'peak: E = 1',{class:'note','text-anchor':'middle'});
+  const dynA=E('g',{},A.top), dynB=E('g',{},B.top);
+  const s=$('s-el');
+  function upd(){
+    const q=parseFloat(s.value), p=100-2*q, e=p/(2*q), tr=p*q;
+    clear(rectG);clear(dynA);clear(dynB);
+    A.poly(rectG,[[0,0],[q,0],[q,p],[0,p]],'a-rev');
+    A.dot(dynA,q,p);
+    B.dot(dynB,q,tr);
+    B.line(dynB,q,0,q,tr,'l-guide');
+    $('o-el').textContent=q+' units at $'+p;
+    $('el-read').innerHTML='<div><span>Quantity</span><b>'+q+'</b></div><div><span>Price</span><b>$'+p+'</b></div><div><span>Elasticity</span><b>'+e.toFixed(2)+'</b></div><div><span>Revenue</span><b>'+money(tr)+'</b></div>';
+    $('el-verdict').textContent=e>1.001?'Elastic here. A price cut moves you right and up the revenue hill, so revenue rises.':e<0.999?'Inelastic here. A price rise moves you left and up the revenue hill, so revenue rises.':'Unit elastic. Revenue is at its maximum, and any price change lowers it.';
+  }
+  s.addEventListener('input',upd);upd();
+})();
+
+/* Step 7: terms of trade */
+(function(){
+  const P=plot($('fig-tot'),{W:680,H:150,xMax:7,yMax:10,xTicks:[0,1,2,3,4,5,6,7],xLabel:'price of one fence (rooms painted)',m:{l:20,r:20,t:10,b:40},label:'Number line: Sam needs at least 2 rooms per fence, Tara pays at most 5; any price from 2 to 5 works.'});
+  P.poly(P.layer,[[2,0],[5,0],[5,6],[2,6]],'a-gov');
+  P.line(P.layer,2,0,2,9,'l-s');
+  P.line(P.layer,5,0,5,9,'l-d');
+  T(P.top,P.X(3.5),P.Y(3.3),'Both gain at any price in here',{class:'lbl-g','text-anchor':'middle'});
+  T(P.top,P.X(2)-8,P.Y(8.2),'Sam: 2 rooms',{class:'note','text-anchor':'end'});
+  T(P.top,P.X(2)-8,P.Y(8.2)+15,'his lowest price',{class:'note-s','text-anchor':'end'});
+  T(P.top,P.X(5)+8,P.Y(8.2),'Tara: 5 rooms',{class:'note'});
+  T(P.top,P.X(5)+8,P.Y(8.2)+15,'her highest price',{class:'note-s'});
+})();
+
+/* Step 8: water vs diamonds */
+(function(){
+  const o={W:320,H:250,xMax:100,yMax:100,xLabel:'quantity',yLabel:'PRICE',m:{l:30,r:14,t:22,b:28}};
+  const A=plot($('fig-water'),Object.assign({label:'Water: low price and huge consumer surplus'},o));
+  const qw=(100-4)/1.15;
+  A.poly(A.layer,[[0,100],[qw,4],[0,4]],'a-cs');
+  A.line(A.layer,0,100,100/1.15,0,'l-d');
+  A.line(A.layer,0,4,100,4,'l-s');
+  A.dot(A.top,qw,4);
+  T(A.top,A.X(10),A.Y(40),'consumer surplus',{class:'note'});
+  T(A.top,A.X(10),A.Y(40)+15,'≈ $4,000',{class:'note'});
+  T(A.top,A.X(98),A.Y(4)-6,'price $4',{class:'lbl-k','text-anchor':'end'});
+  const B=plot($('fig-diam'),Object.assign({label:'Diamonds: high price and small consumer surplus'},o));
+  B.poly(B.layer,[[0,100],[7.5,70],[0,70]],'a-cs');
+  B.line(B.layer,0,100,25,0,'l-d');
+  B.line(B.layer,0,40,15,100,'l-s');
+  B.line(B.layer,7.5,70,100,70,'l-guide');
+  B.dot(B.top,7.5,70);
+  T(B.top,B.X(98),B.Y(70)-6,'price $70',{class:'lbl-k','text-anchor':'end'});
+  T(B.top,B.X(14),B.Y(86),'CS ≈ $110',{class:'note'});
+  T(B.top,B.X(15)+6,B.Y(96),'S',{class:'lbl-s'});
+  T(B.top,B.X(25)+4,B.Y(4),'D',{class:'lbl-d'});
+  T(A.top,A.X(100/1.15)-4,A.Y(0)-8,'D',{class:'lbl-d','text-anchor':'end'});
+})();
+})();
+</script>
+
+</body></html>

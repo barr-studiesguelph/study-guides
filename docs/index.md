@@ -15,7 +15,7 @@ Free, exam-focused study guides for courses I've taken. Each guide covers the ke
 
     ---
 
-    Study guides for economics courses.
+    ECON*1050 midterm and final prep with interactive graphs, plus the one-graph guide.
 
     [:octicons-arrow-right-24: Browse economics](economics/index.md)
 

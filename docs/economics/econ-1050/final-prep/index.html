@@ -1,0 +1,1698 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ECON*1050 Final Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: sticky tab bar over a single reading column (920px); lessons get a topic rail on wide screens.
+   Ground is graph paper; curves use the textbook's demand-blue / supply-orange convention. */
+:root{
+  --bg:#f3f6f5; --paper:#ffffff; --ink:#15201d; --muted:#5a6863; --line:#d6dedb; --grid:#e7eeeb;
+  --accent:#0c6b5f; --accent-soft:#dcefeb; --on-accent:#ffffff;
+  --focus:#c8402f; --focus-soft:#fbe5e1; --review:#b07607; --review-soft:#fbf0d6; --strong:#2a8048; --strong-soft:#e0f2e6; --new:#7a8580; --new-soft:#eceff0;
+  --d:#2456c4; --s:#d9701a; --mc:#c22f4d; --atc:#7a47c2; --avc:#21876a; --afc:#8a9490; --mr:#4f86e8;
+  --cs:rgba(36,86,196,.20); --ps:rgba(217,112,26,.22); --dwl:rgba(194,47,77,.34); --rev:rgba(122,71,194,.22); --gain:rgba(42,128,72,.30);
+  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1513; --paper:#151e1b; --ink:#e4ece9; --muted:#97a6a0; --line:#2a3632; --grid:#1d2724;
+  --accent:#3fb8a6; --accent-soft:#16342f; --on-accent:#06201c;
+  --focus:#ff7a66; --focus-soft:#3a1d18; --review:#f0b43c; --review-soft:#33280f; --strong:#5fcf86; --strong-soft:#15301f; --new:#9aa5a0; --new-soft:#222b28;
+  --d:#7aa4ff; --s:#ff9d4d; --mc:#ff6b8a; --atc:#b58cff; --avc:#55cfa5; --afc:#8c9894; --mr:#a7c4ff;
+  --cs:rgba(122,164,255,.22); --ps:rgba(255,157,77,.22); --dwl:rgba(255,107,138,.36); --rev:rgba(181,140,255,.24); --gain:rgba(95,207,134,.30);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1513; --paper:#151e1b; --ink:#e4ece9; --muted:#97a6a0; --line:#2a3632; --grid:#1d2724;
+  --accent:#3fb8a6; --accent-soft:#16342f; --on-accent:#06201c;
+  --focus:#ff7a66; --focus-soft:#3a1d18; --review:#f0b43c; --review-soft:#33280f; --strong:#5fcf86; --strong-soft:#15301f; --new:#9aa5a0; --new-soft:#222b28;
+  --d:#7aa4ff; --s:#ff9d4d; --mc:#ff6b8a; --atc:#b58cff; --avc:#55cfa5; --afc:#8c9894; --mr:#a7c4ff;
+  --cs:rgba(122,164,255,.22); --ps:rgba(255,157,77,.22); --dwl:rgba(255,107,138,.36); --rev:rgba(181,140,255,.24); --gain:rgba(95,207,134,.30);
+  color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,4.6vw,2.5rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.45rem;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.08rem;font-weight:700}
+p{margin:0}
+.num,.kv td,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;padding-block:10px 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:8px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand b{font-family:var(--f-display);font-weight:800;font-size:1.12rem}
+.brand span{color:var(--muted);font-size:.85rem}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:none;padding:8px 12px 10px;border-bottom:3px solid transparent;font-weight:600;color:var(--muted);white-space:nowrap}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--focus);margin-left:6px;vertical-align:middle}
+
+main{max-width:1080px;margin:0 auto;padding-block:22px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.col>*{min-width:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.lede{font-size:1.08rem;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--paper);padding:10px 16px;border-radius:10px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.big{padding:14px 22px;font-size:1.05rem}
+.btn.ghost{background:none}
+.btn.sm{padding:6px 11px;font-size:.88rem}
+.btn:disabled{opacity:.45;cursor:default}
+.linkish{border:0;background:none;color:var(--accent);font-weight:600;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+/* level pills */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;letter-spacing:.02em}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.focus{color:var(--focus);background:var(--focus-soft)}
+.pill.review{color:var(--review);background:var(--review-soft)}
+.pill.strong{color:var(--strong);background:var(--strong-soft)}
+.pill.new{color:var(--new);background:var(--new-soft)}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+
+/* hero / intro */
+.hero{display:grid;gap:14px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.steps3>div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.steps3 b{display:block;font-family:var(--f-display);font-size:1rem;margin-bottom:4px}
+@media (max-width:640px){.steps3{grid-template-columns:1fr}}
+
+/* quiz */
+.prog{height:8px;border-radius:99px;background:var(--grid);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.qtext{font-size:1.12rem;font-weight:600;line-height:1.45}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:11px;padding:12px 14px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .L{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:.85rem;background:var(--grid)}
+.opt.ok{border-color:var(--strong);background:var(--strong-soft)}
+.opt.ok .L{background:var(--strong);color:var(--paper)}
+.opt.bad{border-color:var(--focus);background:var(--focus-soft)}
+.opt.bad .L{background:var(--focus);color:var(--paper)}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.55}
+.unsure{justify-self:start}
+.fb{border-radius:11px;padding:12px 14px;line-height:1.5}
+.fb.ok{background:var(--strong-soft)}
+.fb.bad{background:var(--focus-soft)}
+.fb b{display:block;margin-bottom:2px}
+.remind{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.95rem}
+.qtab{overflow-x:auto}
+.qtab table{border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;min-width:240px}
+.qtab th,.qtab td{border:1px solid var(--line);padding:5px 10px;text-align:center}
+.qtab tr:first-child td{font-weight:700;background:var(--grid)}
+
+/* results chips */
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.chip{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--paper);text-align:left}
+.chip:hover{border-color:var(--accent)}
+.chip b{font-family:var(--f-display);font-size:.98rem;line-height:1.25}
+
+/* plan */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{border-radius:12px;padding:12px 14px;border:1px solid var(--line);background:var(--paper)}
+.stat .n{font-family:var(--f-display);font-size:1.9rem;font-weight:800;line-height:1}
+.stat .k{font-size:.82rem;color:var(--muted);font-weight:600}
+.stat.focus .n{color:var(--focus)} .stat.review .n{color:var(--review)} .stat.strong .n{color:var(--strong)} .stat.new .n{color:var(--new)}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.next{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:var(--accent-soft);border-color:transparent}
+@media (max-width:560px){.next{grid-template-columns:1fr}}
+.plist{display:flex;flex-direction:column;gap:8px}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;width:100%}
+.prow:hover{border-color:var(--accent)}
+.prow .tt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.prow .tt b{font-family:var(--f-display);font-size:1rem}
+.prow .tt small{color:var(--muted);font-size:.84rem}
+.bar{height:6px;border-radius:9px;background:var(--grid);overflow:hidden;width:90px}
+.bar i{display:block;height:100%}
+.done-ck{color:var(--strong);font-weight:800}
+.group-h{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+
+/* learn */
+.learn{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.rail{position:sticky;top:120px;display:flex;flex-direction:column;gap:3px;max-height:calc(100vh - 140px);overflow:auto;padding-right:4px}
+.rail .rh{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.rail button{display:flex;gap:8px;align-items:center;border:0;background:none;text-align:left;padding:7px 10px;border-radius:8px;font-size:.92rem;line-height:1.25}
+.rail button:hover{background:var(--paper)}
+.rail button.on{background:var(--paper);box-shadow:inset 3px 0 0 var(--accent);font-weight:700}
+.rail .d{flex:none;width:9px;height:9px;border-radius:50%}
+.d.focus{background:var(--focus)} .d.review{background:var(--review)} .d.strong{background:var(--strong)} .d.new{background:var(--new)}
+.picker{display:none}
+.picker select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font:inherit;color:var(--ink)}
+@media (max-width:860px){.learn{grid-template-columns:1fr}.rail{display:none}.picker{display:block}}
+.lesson{display:flex;flex-direction:column;gap:18px}
+.lesson>*{min-width:0}
+.lhead{display:flex;flex-direction:column;gap:10px}
+.modebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.9rem}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--bg);flex-wrap:wrap;gap:2px}
+.seg button{border:0;background:none;padding:6px 11px;border-radius:7px;font-weight:600;font-size:.88rem;color:var(--muted)}
+.seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.why-mode{border-radius:12px;padding:12px 14px;font-size:.95rem}
+.why-mode.focus{background:var(--focus-soft)} .why-mode.review{background:var(--review-soft)} .why-mode.strong{background:var(--strong-soft)} .why-mode.new{background:var(--new-soft)}
+.zero{border:2px dashed var(--focus);border-radius:14px;padding:16px 18px;background:var(--paper)}
+.zero h3{color:var(--focus);margin-bottom:6px}
+ul.clean{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:7px}
+.rule{background:var(--ink);color:var(--paper);border-radius:14px;padding:16px 18px}
+.rule .eyebrow{color:inherit;opacity:.7}
+.rule p{font-family:var(--f-display);font-size:1.15rem;font-weight:700;line-height:1.35;margin-top:4px}
+.forms{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.forms code{font-family:var(--f-mono);font-size:.85rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:4px 8px;border-radius:7px}
+.traps li::marker{content:"⚠  ";color:var(--focus)}
+details.more{border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+details.more>summary{cursor:pointer;padding:14px 18px;font-weight:700;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+ ";color:var(--accent)}
+details.more[open]>summary::before{content:"− "}
+details.more>.in{padding:0 18px 18px;display:flex;flex-direction:column;gap:16px}
+.check{display:flex;flex-direction:column;gap:10px}
+.check .eyebrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* labs */
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.lab>*{min-width:0}
+.lab-h{font-family:var(--f-display);font-weight:800;font-size:1.02rem;display:flex;gap:8px;align-items:center}
+.lab-h::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--accent)}
+.ctl{display:flex;flex-direction:column;gap:10px}
+.ctl2{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.sl{display:flex;flex-direction:column;gap:2px;font-size:.88rem;font-weight:600;min-width:180px;flex:1 1 200px}
+.sl b{font-family:var(--f-mono);color:var(--accent)}
+.sl input{width:100%;accent-color:var(--accent)}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:700px){.labgrid{grid-template-columns:1fr}}
+.fig{min-width:0}
+svg.chart{width:100%;height:auto;display:block;touch-action:manipulation}
+.chart .gr{stroke:var(--grid);stroke-width:1}
+.chart .axl{stroke:var(--muted);stroke-width:1.4}
+.chart .tk{fill:var(--muted);font:11px var(--f-mono)}
+.chart .al{fill:var(--muted);font:600 11.5px var(--f-body)}
+.chart .cv{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.chart .cv.d{stroke:var(--d)} .chart .cv.s{stroke:var(--s)} .chart .cv.mc{stroke:var(--mc)} .chart .cv.atc{stroke:var(--atc)} .chart .cv.avc{stroke:var(--avc)}
+.chart .cv.afc{stroke:var(--afc);stroke-dasharray:4 4;stroke-width:2} .chart .cv.mr{stroke:var(--mr);stroke-dasharray:7 5}
+.chart .cv.s2{stroke:var(--s);stroke-dasharray:7 5} .chart .cv.old{stroke:var(--muted);opacity:.45;stroke-width:2;stroke-dasharray:3 4}
+.chart .cv.p{stroke:var(--ink);stroke-width:2} .chart .cv.pd{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:6 4}
+.chart .cv.sup{stroke:var(--mc);stroke-width:9;opacity:.18}
+.chart .cv.q{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:3 3}
+.chart .cv.br{stroke:var(--ink);stroke-width:4}
+.chart .ar{stroke:none}
+.chart .cs{fill:var(--cs)} .chart .ps{fill:var(--ps)} .chart .dwl{fill:var(--dwl)} .chart .rev{fill:var(--rev)} .chart .gain{fill:var(--gain)}
+.chart .profit{fill:var(--gain)} .chart .loss{fill:var(--dwl)} .chart .ts{fill:var(--gain)}
+.chart .gd{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.chart .pt{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.chart .pt.hot{fill:var(--ink)} .chart .pt.ok{fill:var(--strong);stroke:var(--strong)} .chart .pt.bad{fill:var(--focus);stroke:var(--focus)}
+.chart .lb{font:700 12px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.chart .lb.d{fill:var(--d)} .chart .lb.s{fill:var(--s)} .chart .lb.mc{fill:var(--mc)} .chart .lb.atc{fill:var(--atc)} .chart .lb.avc{fill:var(--avc)} .chart .lb.mr{fill:var(--mr)} .chart .lb.afc{fill:var(--afc)}
+.chart .lb.sm{font-size:10.5px;font-weight:600;fill:var(--muted)}
+.chart .bar-a{fill:var(--d);opacity:.55} .chart .bar-b{fill:var(--s);opacity:.6} .chart .bar-c{fill:var(--avc);opacity:.6}
+.msg{border-radius:10px;padding:10px 13px;background:var(--accent-soft);font-size:.95rem;line-height:1.45}
+.msg:empty{display:none}
+.msg.warn{background:var(--focus-soft)} .msg.good{background:var(--strong-soft)}
+.out:empty{display:none}
+table.kv{width:100%;border-collapse:collapse;font-size:.9rem}
+table.kv th{text-align:left;font-weight:600;color:var(--muted);padding:5px 8px 5px 0;border-bottom:1px solid var(--grid);font-family:var(--f-body)}
+table.kv td{text-align:right;padding:5px 0;border-bottom:1px solid var(--grid);font-weight:600}
+table.kv td.up{color:var(--strong)} table.kv td.dn{color:var(--focus)} table.kv td.hi{color:var(--accent)}
+table.kv td small{font-family:var(--f-body);color:var(--muted);font-weight:500;font-size:.78rem;display:block}
+.tasks{font-size:.92rem;border-top:1px solid var(--grid);padding-top:10px}
+.tasks b{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tasks ul{margin:4px 0 0;padding-left:1.1em}
+.inrow{display:flex;flex-wrap:wrap;gap:10px}
+.inrow label{display:flex;flex-direction:column;font-size:.82rem;font-weight:600;color:var(--muted);gap:3px}
+.inrow input{width:88px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 .95rem var(--f-mono)}
+.tw{overflow-x:auto}
+table.grid{border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;width:100%;min-width:300px}
+table.grid th,table.grid td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+table.grid th{background:var(--grid);font-weight:700}
+table.grid td.win{background:var(--strong-soft);font-weight:700;color:var(--strong)}
+table.grid input{width:56px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:600 .92rem var(--f-mono);text-align:center}
+.cellp{display:flex;gap:6px;justify-content:center;align-items:center}
+.cellp input.best{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);background:var(--accent-soft)}
+td.nash{outline:3px solid var(--accent);outline-offset:-3px;background:var(--accent-soft)}
+.nashtag{display:block;font-size:.72rem;font-weight:800;color:var(--accent);letter-spacing:.06em;margin-top:3px}
+.ulist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ucol{display:flex;flex-direction:column;gap:4px}
+.ucol .uh{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700}
+.urow{display:grid;grid-template-columns:28px 1fr auto;gap:6px;align-items:center;font-size:.85rem;padding:4px 6px;border-radius:7px;font-family:var(--f-mono)}
+.urow.got{background:var(--accent-soft)}
+.urow.nx{outline:2px dashed var(--accent)}
+.urow .ub{height:8px;border-radius:5px;background:var(--d);opacity:.6}
+.ucol.b .urow .ub{background:var(--s)}
+
+/* tests */
+.dots{display:flex;flex-wrap:wrap;gap:5px}
+.dots button{width:28px;height:28px;border-radius:7px;border:1px solid var(--line);background:var(--paper);font:600 .75rem var(--f-mono);padding:0}
+.dots button.cur{border:2px solid var(--ink)}
+.dots button.ok{background:var(--strong-soft);border-color:var(--strong);color:var(--strong)}
+.dots button.bad{background:var(--focus-soft);border-color:var(--focus);color:var(--focus)}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tcard{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.tcard.feat{border:2px solid var(--accent)}
+.tcard h3{font-size:1.1rem}
+.tcard .sc{font-family:var(--f-mono);font-weight:700}
+.rtable{width:100%;border-collapse:collapse;font-size:.92rem}
+.rtable th,.rtable td{padding:8px 6px;border-bottom:1px solid var(--grid);text-align:left}
+.rtable td.n{font-family:var(--f-mono);text-align:right}
+.big-score{font-family:var(--f-display);font-size:3rem;font-weight:800;line-height:1}
+
+/* cheat sheet */
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.scard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.scard.focus{border-color:var(--focus);border-width:2px}
+.scard .r{font-weight:700;font-family:var(--f-display);line-height:1.35}
+.scard code{font-family:var(--f-mono);font-size:.8rem;background:var(--grid);padding:2px 6px;border-radius:5px;display:inline-block;margin:2px 4px 2px 0}
+.scard ul{margin:0;padding-left:1.1em;font-size:.9rem}
+
+/* structures table */
+.stab{overflow-x:auto}
+.stab table{border-collapse:collapse;width:100%;min-width:620px;font-size:.9rem}
+.stab th,.stab td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.stab th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.stab td:first-child{font-weight:700;font-family:var(--f-display)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-weight:600;z-index:40;font-size:.92rem;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<div id="app"></div>
+<script>
+// First half of ECON*1050 (midterm material). Question format: [text, [CORRECT, wrong, wrong, wrong], explanation, table?]
+// The correct option is always written first here; the page shuffles options per question.
+window.T1 = [
+{id:"ppf", half:1, t:"Scarcity, opportunity cost & the PPF",
+ s:"You can't have everything. The real cost of a choice is the best thing you gave up.",
+ zero:[
+  "Scarcity: wants are unlimited, resources are not. So everyone has to choose.",
+  "Factors of production are the inputs: land, labour, capital, entrepreneurship. Farmland is land, a trained worker is labour, a fishing boat or a food truck is capital.",
+  "Opportunity cost = the value of the BEST alternative you gave up. Only one alternative, never all of them added up."
+ ],
+ idea:[
+  "The PPF (production possibilities frontier) shows the most a country can make of two goods with the resources it has.",
+  "On the curve = efficient. Inside = resources are wasted or idle. Outside = can't reach it (yet).",
+  "Moving along the curve, more of one good means less of the other. What you give up is the opportunity cost.",
+  "Bowed out (concave) = the opportunity cost RISES as you make more, because resources aren't equally good at everything. Straight line = constant opportunity cost.",
+  "More resources or better technology shift the whole PPF outward (economic growth)."
+ ],
+ lab:[{k:"ppf"}],
+ tasks:["Slide food from 0 up to 9. Watch the cost of the next unit of food grow.","Tap a spot inside the curve, then one outside it."],
+ rule:"OC of X = what you give up of Y ÷ how much X you gain. Bowed-out PPF = rising OC.",
+ f:["OC of 1 more X = ΔY given up ÷ ΔX gained","Opportunity cost = the best alternative only"],
+ traps:["A “free” event still costs your best alternative. Pick the single biggest value; don't add them up.","Inside the PPF is inefficient, not “preferred”.","“Should” or “ought” = normative. Testable facts = positive."],
+ q:[
+  ["Instead of going to a free concert, you could work (earn $40), study (worth $30 to you) or nap (worth $15). What is the opportunity cost of the concert?",["$40","$85","$0, because it's free","$15"],"Opportunity cost is only the best alternative you give up: working for $40. You could only have done one of them, so you don't add them up."],
+  ["A worker trained in video games, 10 hectares of farmland, a fishing trawler and an ice-cream truck are all examples of",["factors of production","consumer goods","capital resources only","services"],"Labour (the worker), land (farmland) and capital (trawler, truck) are all inputs, so they are factors of production."],
+  ["A bowed-out (concave) PPF shows that",["the opportunity cost of a good rises as more of it is made","the opportunity cost stays the same","the economy is inefficient","both goods can always be increased together"],"Bowed out means each extra unit costs more of the other good, because the resources you move over are less suited to it. A straight line would mean a constant cost."],
+  ["A point inside the PPF shows",["unemployed or wasted resources","a combination the economy can't reach","the most efficient combination","a combination everyone prefers"],"Inside the curve you could make more of one good without giving up any of the other, so some resources are idle or misused."],
+  ["Moving along a PPF from 20 to 30 units of food, clothing falls from 50 to 35. The opportunity cost of one unit of food is",["1.5 units of clothing","15 units of clothing","0.67 units of clothing","10 units of food"],"You give up 15 clothing to get 10 food. 15 ÷ 10 = 1.5 clothing per unit of food."],
+  ["Which statement is normative?",["The government should raise the minimum wage.","A higher minimum wage raises teen unemployment.","Rent control reduces the number of apartments.","Gas prices rose 10% last year."],"Normative statements are value judgments, usually with “should” or “ought”. The others can be checked with data, so they are positive."],
+  ["Because resources are scarce, people must",["make choices among alternatives","stop consuming","use resources inefficiently","produce only one good"],"Scarcity forces choices, and every choice has an opportunity cost."],
+  ["Which event shifts a country's PPF outward?",["A new technology that makes workers more productive","Moving from a point inside the PPF to a point on it","Making more of one good and less of the other","A rise in unemployment"],"Only more resources or better technology moves the whole curve out. Getting to the curve, or moving along it, doesn't move the curve."],
+  ["A straight-line PPF means that",["the opportunity cost is the same for every unit","the opportunity cost keeps rising","there is no scarcity","the country should not trade"],"A constant slope means a constant trade-off: every extra unit costs the same amount of the other good."]
+ ]},
+
+{id:"ca", half:1, t:"Comparative advantage & trade",
+ s:"Make what you give up the least to make, then trade for the rest.",
+ zero:[
+  "Absolute advantage = you can make MORE in the same time. It does NOT decide who should make what.",
+  "Comparative advantage = you have the LOWER opportunity cost. That decides who specializes in what.",
+  "Everyone has a comparative advantage in something, even someone who is worse at everything."
+ ],
+ idea:[
+  "Step 1: for each person, find the opportunity cost of each good. With “units per hour” data: OC of X = Y they could make ÷ X they could make.",
+  "Step 2: whoever has the lower OC of a good has the comparative advantage in it.",
+  "Step 3: each person specializes in their comparative-advantage good and trades. Both can end up beyond their own PPF.",
+  "A trade price works for both people only if it sits BETWEEN their two opportunity costs.",
+  "For a country: if its price before trade is lower than the world price, it has a comparative advantage and will export."
+ ],
+ lab:[{k:"ca"}],
+ tasks:["Make Ana better at both goods. Notice Ben still has a comparative advantage in one of them."],
+ rule:"Lowest opportunity cost wins. A fair trade price sits between the two opportunity costs.",
+ f:["Units per hour: OC of X = Y output ÷ X output","Hours per unit: OC of X = hours for X ÷ hours for Y","OC of Y = 1 ÷ OC of X"],
+ traps:["Don't pick who makes MORE. Pick who gives up LESS.","Check if the data is “units per hour” or “hours per unit”. The formulas flip.","Gains from specialization come from comparative advantage, not from working harder."],
+ q:[
+  ["In one hour, Ana makes 6 pizzas or 3 salads. Ben makes 4 pizzas or 4 salads. Who has the comparative advantage in pizza?",["Ana","Ben","Both of them","Neither of them"],"Ana's OC of 1 pizza = 3 ÷ 6 = 0.5 salad. Ben's = 4 ÷ 4 = 1 salad. Ana gives up less, so she has the comparative advantage in pizza. Ben has it in salad."],
+  ["Comparative advantage means producing a good at",["a lower opportunity cost than others","a higher output than others","a lower price than the world price","a higher quality than others"],"It's about opportunity cost, not output. The person who gives up the least has the comparative advantage."],
+  ["Ana makes 6 pizzas or 3 salads per hour; Ben makes 4 pizzas or 4 salads. Which price lets BOTH of them gain from trading pizza for salad?",["0.75 salad per pizza","0.4 salad per pizza","1.2 salads per pizza","2 salads per pizza"],"The price must sit between their opportunity costs of pizza: 0.5 salad (Ana) and 1 salad (Ben). Only 0.75 is between them."],
+  ["Specialization makes resource use more efficient because of",["the principle of comparative advantage","absolute advantage","barter","an increase in total work effort"],"Each person makes what they have the lowest opportunity cost of. Total output goes up with the same resources."],
+  ["In an hour, Kim can type 10 pages or wash 5 cars. Jo can type 4 pages or wash 4 cars. Kim has",["an absolute advantage in both, and a comparative advantage in typing","a comparative advantage in both","a comparative advantage in washing cars","no advantage at all"],"Kim makes more of both (absolute advantage in both). Kim's OC of a page = 5 ÷ 10 = 0.5 car, Jo's = 1 car, so Kim has the comparative advantage in typing. Jo has it in washing cars."],
+  ["Before trade, Canada's price of hardwood is lower than the world price. Canada",["has a comparative advantage in hardwood and will export it","has a comparative disadvantage and will import it","will not trade hardwood","will stop producing hardwood"],"A lower price at home means a lower opportunity cost. Canada can sell at the higher world price, so it exports."],
+  ["It takes Sam 2 hours to make a shirt and 4 hours to make a hat. What is Sam's opportunity cost of one shirt?",["0.5 hat","2 hats","2 hours","4 hats"],"This is hours-per-unit data. The 2 hours spent on a shirt could have made 2 ÷ 4 = 0.5 of a hat."],
+  ["With two goods, if Lee has the lower opportunity cost of making bread, then Lee",["must have the higher opportunity cost of making the other good","has the lower opportunity cost of both goods","has an absolute advantage in bread","should make both goods"],"The two opportunity costs are reciprocals. Lower in one good means higher in the other, so each person has a comparative advantage in exactly one good."],
+  ["Two people can both gain from trade even if one is better at making everything, because",["their opportunity costs are different","the better one does all the work","prices are fixed","absolute advantage decides who trades"],"Different opportunity costs mean each has a comparative advantage in something. Specializing and trading lets both consume more."]
+ ]},
+
+{id:"sd", half:1, t:"Demand & supply shifts",
+ s:"A change in the good's own price slides you ALONG a curve. Anything else SHIFTS the curve.",
+ zero:[
+  "Demand: how much buyers want at each price. Higher price → less quantity demanded.",
+  "Supply: how much sellers offer at each price. Higher price → more quantity supplied.",
+  "Equilibrium is where the two curves cross: no shortage and no surplus."
+ ],
+ idea:[
+  "The good's own price changing = a movement along the curve (a change in quantity demanded or supplied).",
+  "Demand shifters: income (normal goods up, inferior goods down), prices of substitutes and complements, expected future prices, number of buyers, tastes.",
+  "Supply shifters: input prices, technology, prices of related goods in production, expected future prices, number of sellers, weather.",
+  "Demand right → price up, quantity up. Supply right → price down, quantity up.",
+  "Two shifts at once: same direction (both right) → quantity is certain, price is “?”. Opposite directions → price is certain, quantity is “?”."
+ ],
+ lab:[{k:"market",modes:["shift"]}],
+ tasks:["Shift demand right, then supply right. Which one, price or quantity, could have gone either way?","Reset, then shift demand right and supply left."],
+ rule:"Own price = slide along. Anything else = shift. With two shifts, one of price or quantity is always uncertain.",
+ f:["Shortage = Qd − Qs (price below equilibrium)","Surplus = Qs − Qd (price above equilibrium)"],
+ traps:["“Supply increased” means the CURVE shifted right, not a price-driven slide.","If a substitute's price falls, demand for THIS good shifts LEFT.","Inferior good: income up → demand DOWN.","Expected higher price tomorrow → demand up today AND supply down today."],
+ q:[
+  ["Coffee and tea are substitutes. If the price of coffee falls, the demand for tea",["shifts left","shifts right","doesn't shift; quantity demanded of tea falls","doesn't change at all"],"Cheaper coffee pulls buyers away from tea, so tea's whole demand curve shifts left. Tea's own price didn't change, so this is a shift, not a slide."],
+  ["A “change in demand” means",["a shift of the demand curve","a movement along the demand curve","a change in the good's price","a change in quantity supplied"],"Demand is the whole curve. A change in demand moves the curve. A price change only causes a change in quantity demanded."],
+  ["Many coal mines are shut down for environmental reasons. In the coal market,",["supply decreases (shifts left)","supply increases (shifts right)","there is a movement up along the supply curve","demand decreases"],"Fewer mines means less coal offered at every price. That is a leftward shift of supply."],
+  ["A new technology cuts the cost of making phones while incomes rise (phones are a normal good). The equilibrium",["quantity rises; the price could go either way","price rises; quantity could go either way","price and quantity both fall","price falls; quantity could go either way"],"Supply shifts right and demand shifts right. Both push quantity up, so it certainly rises. They push price in opposite directions, so price depends on which shift is bigger."],
+  ["Instant noodles are an inferior good. When students' incomes rise, the demand for noodles",["shifts left","shifts right","doesn't change","becomes vertical"],"Inferior good: more income means people buy less of it. Demand shifts left."],
+  ["Using the table of roses, what is the equilibrium price?",["$30","$20","$40","$50"],"At $30, quantity supplied (400) equals quantity demanded (400).",[["Price","Qs","Qd"],["$10","200","500"],["$20","300","450"],["$30","400","400"],["$40","500","350"],["$50","600","300"]]],
+  ["Using the table of roses, at a price of $20 there is a",["shortage of 150","surplus of 150","shortage of 450","surplus of 300"],"Qd (450) − Qs (300) = 150. The price is below equilibrium, so there's a shortage.",[["Price","Qs","Qd"],["$10","200","500"],["$20","300","450"],["$30","400","400"],["$40","500","350"],["$50","600","300"]]],
+  ["Buyers expect the price of gas to rise next week. Today, the demand for gas",["increases","decreases","doesn't change","becomes perfectly elastic"],"People fill up now before the price goes up, so demand today shifts right."],
+  ["Supply decreases and demand increases at the same time. We know for sure that",["the price rises","quantity rises","quantity falls","the price falls"],"Supply left and demand right both push price up, so price certainly rises. For quantity, supply left lowers it and demand right raises it, so quantity is uncertain."]
+ ]},
+
+{id:"elas", half:1, t:"Elasticity",
+ s:"Elasticity measures how strongly quantity reacts when price changes.",
+ zero:[
+  "Elasticity = % change in quantity ÷ % change in price. Ignore the minus sign.",
+  "More than 1 = elastic (buyers react a lot). Less than 1 = inelastic (they barely react). Exactly 1 = unit elastic.",
+  "Necessities with few substitutes (insulin, gas) are inelastic. Things with lots of substitutes (one brand of water) are elastic."
+ ],
+ idea:[
+  "Midpoint method: divide each change by the AVERAGE of the two values. %ΔQ = ΔQ ÷ average Q, %ΔP = ΔP ÷ average P.",
+  "Total revenue test: price and total revenue move in opposite directions → elastic. Same direction → inelastic. TR doesn't change → unit elastic.",
+  "On a straight demand line, the top half is elastic, the bottom half is inelastic, and the middle is unit elastic. Total revenue is biggest at the middle.",
+  "Supply elasticity works the same way. Elasticity of supply = 0 means a vertical supply curve (a fixed amount).",
+  "Income elasticity: positive = normal good, negative = inferior. Cross elasticity: positive = substitutes, negative = complements."
+ ],
+ lab:[{k:"elas"}],
+ tasks:["Type Rania's cookies: $10 → $4 and 40 → 100 boxes. You should get exactly 1.","Switch to “Slide along a line” and find where total revenue is biggest."],
+ rule:"E = (ΔQ ÷ average Q) ÷ (ΔP ÷ average P). E > 1 means a price cut raises total revenue.",
+ f:["E = (ΔQ / Q_avg) ÷ (ΔP / P_avg)","%ΔQ = E × %ΔP","Income E > 0 normal, < 0 inferior","Cross E > 0 substitutes, < 0 complements"],
+ traps:["Steep doesn't always mean inelastic. Elasticity changes along a straight line. Only vertical (0) and horizontal (infinite) are the same everywhere.","E = 0.5 and price up 10% → quantity down 5%. Multiply, don't divide.","Elasticity measures quantity reacting to price, not price reacting to quantity."],
+ q:[
+  ["The price rises from $8 to $12 and quantity demanded falls from 110 to 90. Using the midpoint method, the price elasticity of demand is",["0.5","2","1","0.2"],"%ΔQ = 20 ÷ 100 (the average of 110 and 90) = 20%. %ΔP = 4 ÷ 10 (the average of 8 and 12) = 40%. 20 ÷ 40 = 0.5, which is inelastic."],
+  ["If the price elasticity of demand is 0.5, a 10% increase in price causes",["a 5% decrease in quantity demanded","a 50% decrease in quantity demanded","a 5% increase in quantity demanded","a 0.5% decrease in quantity demanded"],"%ΔQ = E × %ΔP = 0.5 × 10% = 5%. Price went up, so quantity demanded goes down."],
+  ["Rania sells cookies. At $10 a box she sells 40 boxes; at $4 she sells 100. Her price elasticity of demand is",["1","1.17","0.85","1.7"],"%ΔQ = 60 ÷ 70. %ΔP = 6 ÷ 7 = 60 ÷ 70. Same percentage, so E = 1."],
+  ["Demand is elastic. If the firm cuts its price, total revenue",["rises","falls","stays the same","drops to zero"],"Elastic: quantity rises by a bigger % than price falls, so P × Q goes up. Price and TR move in opposite directions."],
+  ["An elasticity of supply of zero means the supply curve is",["vertical","horizontal","upward sloping","downward sloping"],"Zero elasticity means quantity supplied doesn't respond to price at all, so the curve is a vertical line."],
+  ["The price rises 5% and total revenue doesn't change. Demand is",["unit elastic","perfectly inelastic","elastic","inelastic"],"If TR stays the same, the % fall in quantity exactly matches the % rise in price. E = 1."],
+  ["The cross elasticity of demand between hot dogs and buns is negative. They are",["complements","substitutes","normal goods","inferior goods"],"Negative cross elasticity: when buns get pricier, people buy fewer hot dogs too. Goods used together are complements."],
+  ["On a straight-line demand curve, total revenue is largest",["at the midpoint, where elasticity equals 1","at the very top of the curve","at the very bottom of the curve","everywhere; it's constant"],"Above the midpoint, demand is elastic, so a price cut raises TR. Below it, demand is inelastic, so a price cut lowers TR. The peak is at the midpoint."],
+  ["Which good probably has the most elastic demand?",["One brand of bottled water","Insulin","Gasoline in the short run","Home electricity"],"Lots of close substitutes means buyers switch easily when the price rises, so demand is elastic."]
+ ]},
+
+{id:"surp", half:1, t:"Surplus & efficiency",
+ s:"Surplus is the gain from trading. A market is efficient when total surplus is as big as possible, where MB = MC.",
+ zero:[
+  "Consumer surplus (CS) = what buyers were willing to pay − what they actually paid. It's the triangle under demand and above the price.",
+  "Producer surplus (PS) = the price received − the lowest price sellers would accept. It's the area above supply and below the price.",
+  "The demand curve is marginal benefit (MB). The supply curve is marginal cost (MC)."
+ ],
+ idea:[
+  "Triangle area = ½ × base × height. Rectangle = base × height.",
+  "A competitive market with no outside effects produces where MB = MC. Total surplus is as big as it can be. That is efficient.",
+  "Producing less than that → MB > MC (underproduction). More than that → MC > MB (overproduction).",
+  "Any surplus that disappears is deadweight loss (DWL): the triangle between demand and supply, from the quantity actually traded to the efficient quantity.",
+  "Fairness has two views: “fair rules” (property rights, voluntary trade) and “fair results” (more equal outcomes)."
+ ],
+ lab:[{k:"market",modes:["free"]}],
+ tasks:["Drag the quantity to 30. Read MB and MC. Which is bigger?","Drag it to 70. Now which is bigger?"],
+ rule:"CS: under demand, above price. PS: above supply, below price. DWL: the missing triangle.",
+ f:["Triangle = ½ × base × height","Total surplus = CS + PS (+ government revenue)","Efficient output: MB = MC"],
+ traps:["CS uses the DEMAND curve. PS uses the SUPPLY curve. Don't swap them.","With a price above equilibrium, quantity traded is the SMALLER of Qd and Qs.","Underproduction means MB > MC: people value one more unit more than it costs."],
+ q:[
+  ["Demand: P = 10 − 0.1Q. Supply: P = 0.1Q. Equilibrium is P = $5, Q = 50. Consumer surplus is",["$125","$250","$500","$62.50"],"CS = ½ × 50 × (10 − 5) = $125. The triangle runs from the demand intercept ($10) down to the price ($5), over 50 units."],
+  ["Demand: P = 10 − 0.1Q. Supply: P = 0.1Q. A price floor of $7.50 is set. How many units are traded?",["25","50","75","100"],"At $7.50, buyers want 25 (7.5 = 10 − 0.1Q). Sellers would like to sell 75, but they can only sell what buyers buy: 25."],
+  ["Demand: P = 10 − 0.1Q. Supply: P = 0.1Q. With a price floor of $7.50 (25 units traded), consumer surplus becomes",["$31.25","$62.50","$125","$156.25"],"CS = ½ × 25 × (10 − 7.50) = $31.25."],
+  ["Demand: P = 10 − 0.1Q. Supply: P = 0.1Q. With a price floor of $7.50 (25 units traded), producer surplus becomes",["$156.25","$125","$62.50","$187.50"],"PS is a trapezoid above supply and below $7.50 for 25 units. At Q = 0 the gap is $7.50; at Q = 25 supply is $2.50, so the gap is $5. Area = (7.50 + 5) ÷ 2 × 25 = $156.25."],
+  ["Demand: P = 10 − 0.1Q. Supply: P = 0.1Q. With a price floor of $7.50 (25 units traded instead of 50), the deadweight loss is",["$62.50","$125","$31.25","$0"],"At Q = 25, demand is $7.50 and supply is $2.50, a gap of $5. DWL = ½ × (50 − 25) × 5 = $62.50. (Total surplus fell from $250 to $187.50.)"],
+  ["If output is below the efficient quantity,",["marginal benefit is greater than marginal cost","marginal cost is greater than marginal benefit","total surplus is maximized","consumer surplus is zero"],"Below the efficient quantity, demand (MB) is above supply (MC), so one more unit would add more benefit than cost."],
+  ["The demand curve can also be read as the",["marginal benefit curve","marginal cost curve","producer surplus curve","total revenue curve"],"The height of demand at any quantity is what buyers would pay for that unit: its marginal benefit."],
+  ["Producer surplus is",["the price received minus the minimum price sellers would accept, added up over all units sold","the firm's total revenue","price minus marginal benefit","the area under the demand curve"],"PS is the gap between the price and the supply curve (the seller's minimum price), summed over every unit sold."],
+  ["A market is producing more than the efficient quantity. For the last unit produced,",["marginal cost is greater than marginal benefit","marginal benefit is greater than marginal cost","deadweight loss is zero","consumer surplus is at its maximum"],"Past the efficient quantity, the supply curve (MC) sits above the demand curve (MB). That unit costs more than it's worth, which creates DWL."]
+ ]},
+
+{id:"ctrl", half:1, t:"Price ceilings & floors",
+ s:"A ceiling is a legal maximum price; it only matters below equilibrium. A floor is a legal minimum; it only matters above equilibrium.",
+ zero:[
+  "Price ceiling = the highest price allowed (rent control). Price floor = the lowest price allowed (minimum wage).",
+  "They only do something (they “bind”) if they block the equilibrium: a ceiling BELOW it, a floor ABOVE it."
+ ],
+ idea:[
+  "Binding ceiling → shortage (Qd > Qs). Only Qs gets traded. Expect line-ups, black markets, search costs and lower quality.",
+  "Binding floor → surplus (Qs > Qd). Only Qd gets traded. In a labour market, a minimum wage causes unemployment = labour supplied − labour demanded.",
+  "Both create deadweight loss because fewer units get traded.",
+  "Rent ceiling in the long run: fewer apartments, landlords cut maintenance, people spend more time searching."
+ ],
+ lab:[{k:"market",modes:["ceiling","floor"]}],
+ tasks:["Raise the ceiling above $5. What happens to the shortage?","Switch to the floor and set it at $7.50. Compare the numbers to the questions below."],
+ rule:"The short side wins: the quantity traded is the smaller of Qd and Qs.",
+ f:["Shortage = Qd − Qs","Surplus (or unemployment) = Qs − Qd"],
+ traps:["A ceiling ABOVE equilibrium does nothing. A floor BELOW equilibrium does nothing.","Minimum-wage unemployment = labour supplied − labour demanded at that wage, not just the jobs lost.","Ceiling → shortage. Floor → surplus."],
+ q:[
+  ["The equilibrium rent is $1,000 a month. The city sets a maximum rent of $800. The result is",["a shortage of apartments","a surplus of apartments","no effect","more apartments being built"],"A ceiling below equilibrium binds. At $800, more people want apartments and landlords offer fewer, so there's a shortage."],
+  ["The equilibrium price of a product is $1,000. A price ceiling of $1,200 will",["have no effect, because it isn't binding","cause a shortage","cause a surplus","raise the price to $1,200"],"A ceiling only binds if it's below equilibrium. $1,200 is above $1,000, so the market stays at $1,000."],
+  ["Using the table, what is unemployment (millions of hours) with a minimum wage of $17?",["30","40","10","0"],"At $17, workers supply 60 and firms demand 30. Unemployment = 60 − 30 = 30.",[["Wage","Labour supplied","Labour demanded"],["$17","60","30"],["$16","50","40"],["$15","40","50"],["$14","30","60"],["$13","20","70"]]],
+  ["Using the table, what is unemployment (millions of hours) with a minimum wage of $14?",["0, because $14 is below the equilibrium wage","30","40","10"],"Equilibrium is between $15 and $16. A floor of $14 is below it, so it doesn't bind and there's no extra unemployment.",[["Wage","Labour supplied","Labour demanded"],["$17","60","30"],["$16","50","40"],["$15","40","50"],["$14","30","60"],["$13","20","70"]]],
+  ["Rent control that keeps rent below equilibrium leads, in the long run, to",["fewer and lower-quality rental units","more rental units","lower search costs","a surplus of apartments"],"Landlords earn less, so they build fewer units and spend less on upkeep. The shortage grows over time."],
+  ["In a competitive labour market, a minimum wage above equilibrium means the number of workers hired equals",["the quantity of labour demanded at the minimum wage","the quantity of labour supplied at the minimum wage","the equilibrium quantity","zero"],"Firms decide how many to hire. At the higher wage they demand less labour, and that's how many get jobs."],
+  ["A binding price floor creates",["a surplus and a deadweight loss","a shortage and a deadweight loss","a surplus but no deadweight loss","a bigger total surplus"],"Above equilibrium, sellers offer more than buyers want (a surplus), and fewer units are traded than is efficient (DWL)."],
+  ["At $15 an hour, firms demand 400 hours and workers supply 1,500 hours. How many hours are supplied but not employed?",["1,100","400","1,500","0"],"Unemployment = supplied − demanded = 1,500 − 400 = 1,100."],
+  ["With a binding price ceiling, the quantity actually bought and sold equals",["the quantity supplied at the ceiling","the quantity demanded at the ceiling","the equilibrium quantity","the size of the shortage"],"Sellers only offer Qs at the low price. Buyers want more, but they can only buy what's offered."]
+ ]},
+
+{id:"tax", half:1, t:"Taxes, subsidies & quotas",
+ s:"A tax drives a wedge between what buyers pay and what sellers keep. Whichever side is less elastic pays more of it.",
+ zero:[
+  "A $2 tax on sellers shifts SUPPLY UP by $2: sellers now need $2 more for each unit.",
+  "After the tax, buyers pay more than before and sellers keep less than before. The gap between the two prices is the tax.",
+  "Who really pays doesn't depend on who the law names. It depends on elasticity."
+ ],
+ idea:[
+  "The new quantity is where demand meets “supply + tax”. Buyers pay the demand price at that quantity. Sellers keep that price minus the tax.",
+  "Tax revenue = tax × new quantity (a rectangle). DWL = the triangle between D and S from the new quantity to the old one.",
+  "The more INELASTIC side pays more. Perfectly elastic demand → sellers pay all of it. Perfectly inelastic demand → buyers pay all of it.",
+  "Subsidy: supply shifts DOWN. Buyers pay less, sellers get more, and output goes past the efficient amount → overproduction DWL.",
+  "Production quota: caps output below equilibrium → MB > MC and DWL. The gap between the buyer price and the seller's cost goes to quota holders."
+ ],
+ lab:[{k:"market",modes:["tax","subsidy","quota"]}],
+ tasks:["Make demand very steep. Who pays most of the tax now?","Make supply very steep instead. What changed?"],
+ rule:"Buyers' share = new buyer price − old price. Sellers' share = old price − price sellers keep.",
+ f:["Tax revenue = tax × Q_new","DWL = ½ × tax × (Q_old − Q_new)","Buyers' share + sellers' share = tax"],
+ traps:["A tax on SELLERS shifts supply UP. A tax on BUYERS shifts demand DOWN. The final result is the same.","Revenue uses the NEW quantity, not the old one.","Subsidies and quotas create DWL too: too much or too little output both waste surplus."],
+ q:[
+  ["Before a tax the price is $5. After a $2 tax on sellers, buyers pay $6. How much of the tax do buyers pay?",["$1","$2","$0","$6"],"Buyers now pay $1 more than before ($6 − $5). Sellers keep $6 − $2 = $4, which is $1 less than before. They split the tax $1 / $1."],
+  ["Before a tax: P = $5, Q = 300. With a $2 tax on sellers: buyers pay $5.50, sellers keep $3.50, and Q = 200. Government revenue is",["$400","$600","$100","$300"],"Revenue = tax × new quantity = $2 × 200 = $400."],
+  ["Before a tax: P = $5, Q = 300. With a $2 tax on sellers: buyers pay $5.50, sellers keep $3.50, and Q = 200. The deadweight loss is",["$100","$200","$400","$50"],"DWL = ½ × tax × lost units = ½ × 2 × (300 − 200) = $100."],
+  ["Before a tax: P = $5, Q = 300. With a $2 tax on sellers: buyers pay $5.50, sellers keep $3.50. The buyers' share of the tax is",["$0.50","$1.50","$2.00","$5.50"],"Buyers pay $5.50 − $5.00 = $0.50 more. Sellers carry the other $1.50 ($5.00 − $3.50)."],
+  ["If the demand for a good is perfectly elastic, a tax on the good is paid",["entirely by sellers","entirely by buyers","equally by buyers and sellers","mostly by buyers"],"Perfectly elastic demand is horizontal: buyers won't pay a cent more. So the price stays put and sellers absorb the whole tax."],
+  ["Using the table, a $2 sales tax per unit is imposed. Buyers now pay ___ and ___ units are sold.",["$7; 500","$6; 400","$7; 700","$6.50; 500"],"Find a buyer price and a seller price $2 apart with the same quantity: buyers at $7 want 500, sellers at $5 offer 500.",[["Price","Qd","Qs"],["$3","900","300"],["$4","800","400"],["$5","700","500"],["$6","600","600"],["$7","500","700"],["$8","400","800"],["$9","200","900"]]],
+  ["Soft drinks: before a $0.60 tax, P = $2.00 and Q = 1,000. After it, Q = 800 and buyers pay $2.40. Sellers now receive",["$1.80","$2.00","$2.40","$1.40"],"Sellers keep the buyer price minus the tax: $2.40 − $0.60 = $1.80."],
+  ["In a market with a production quota that holds output below equilibrium,",["marginal benefit is greater than marginal cost","marginal cost is greater than marginal benefit","marginal benefit equals marginal cost","the price falls"],"Output is cut short, so the last unit is still worth more to buyers (MB) than it costs to make (MC). That's underproduction."],
+  ["A subsidy paid to producers leads to",["overproduction and a deadweight loss","underproduction","no change in quantity","a higher price for buyers"],"The subsidy pushes supply down, so more is produced than is efficient. For the extra units, MC > MB, which is a DWL."]
+ ]},
+
+{id:"trade", half:1, t:"International trade & tariffs",
+ s:"World price below ours → we import. World price above ours → we export. The country gains overall either way.",
+ zero:[
+  "Compare the world price to the price we'd have without trade (our domestic equilibrium).",
+  "World price LOWER → we import. Consumers win, producers lose.",
+  "World price HIGHER → we export. Producers win, consumers lose."
+ ],
+ idea:[
+  "At the world price, read Qd and Qs off our own curves. Imports = Qd − Qs. Exports = Qs − Qd.",
+  "Total surplus rises with trade either way. The winners gain more than the losers lose: that's the extra triangle.",
+  "Tariff = a tax on imports. The domestic price rises by the tariff, so imports fall, domestic production rises, the government gets tariff × imports, and two DWL triangles appear.",
+  "Import quota: same price effect, but the gap goes to importers who hold licences instead of the government.",
+  "Who lobbies for protection? Workers and firms in the industry that competes with imports. Removing tariffs (like NAFTA) raises both imports and exports."
+ ],
+ lab:[{k:"market",modes:["world","tariff"]}],
+ tasks:["Set the world price to $3. Read the imports.","Push the world price above $5. Now Canada exports. Who gains?","Switch to Tariff and raise it. Watch the two DWL triangles."],
+ rule:"Imports = Qd − Qs at the world price. A tariff raises the price by the tariff and shrinks imports from both ends.",
+ f:["Imports = Qd − Qs at the world price","Tariff revenue = tariff × new imports","PS after trade (importer) = ½ × Qs × (Pw − supply intercept)"],
+ traps:["A tariff doesn't shift our demand or supply curves. It raises the price we face.","In an importing country, producer surplus after trade is a SMALLER triangle under the world price, not a trapezoid.","Lower tariffs on both sides (NAFTA) raise BOTH imports and exports."],
+ q:[
+  ["Before trade, eggs cost $3 a dozen in Canada. The world price is $1. When Canada opens to trade, Canadian farmers produce ___ eggs and Canada ___ eggs.",["less; imports","more; exports","more; imports","less; exports"],"The world price is lower than ours, so Canada imports. Domestic farmers only produce what pays at $1, which is less than before."],
+  ["Using the table, at what world price would this country export the good?",["Any price above $8","Any price below $8","Only at exactly $8","$4"],"Without trade the price is $8 (Qd = Qs = 85). The country exports only if the world price is above that.",[["Price","Qd","Qs"],["$2","100","70"],["$4","95","75"],["$6","90","80"],["$8","85","85"],["$10","80","90"],["$12","75","95"]]],
+  ["Using the table, widgets sell on the world market for $7. Canada adds a $1 tariff. How many widgets does Canada import?",["16 million","24 million","40 million","28 million"],"With the tariff the price in Canada is $8. Demand is 40 million and Canadian supply is 24 million, so imports = 16 million.",[["Price","Canadian supply (M)","Canadian demand (M)"],["$5","12","52"],["$6","16","48"],["$7","20","44"],["$8","24","40"],["$9","28","36"],["$10","32","32"]]],
+  ["Canadian shirt market: D is P = 44 − 0.5Q and S is P = 12 + 0.5Q (Q in millions). The world price is $20. A $4 tariff",["decreases imports by 16 million","decreases imports by 8 million","increases imports by 4 million","increases imports by 16 million"],"At $20: Qd = 48, Qs = 16, imports = 32. At $24: Qd = 40, Qs = 24, imports = 16. Imports fall by 16 million."],
+  ["Canadian shirt market: D is P = 44 − 0.5Q and S is P = 12 + 0.5Q. The world price is $20. A $4 tariff changes domestic production by",["+8 million","+24 million","+4 million","−8 million"],"Qs at $20 is 16 million and at $24 it's 24 million: an increase of 8 million."],
+  ["A country moves from no trade to importing a good. In that country, the price ___ and producer surplus ___.",["falls; decreases","rises; increases","doesn't change; increases","falls; increases"],"Importing means the world price is below the old domestic price. The price falls, domestic producers sell less at a lower price, and their surplus shrinks."],
+  ["Canadian shirt market: D is P = 44 − 0.5Q and S is P = 12 + 0.5Q. Moving from no trade to free trade at a world price of $20, Canadian producer surplus",["decreases by $192 million","decreases by $256 million","increases by $320 million","decreases by $320 million"],"Before: equilibrium is Q = 32 at $28, so PS = ½ × 32 × (28 − 12) = 256. After: producers make 16 at $20, so PS = ½ × 16 × (20 − 12) = 64. Change = −192."],
+  ["A key difference between a tariff and an import quota is that",["with a tariff the government gets revenue; with a quota, importers with licences get the gap","producer surplus rises with a tariff but falls with a quota","consumers are hurt by tariffs but not by quotas","quotas lower the domestic price"],"Both raise the domestic price and cut imports. With a tariff, the price gap becomes government revenue. With a quota, it goes to whoever holds the import licences."],
+  ["Which group is most likely to lobby for protection from imports?",["Workers in the import-competing industry","Workers in export industries","Consumers of the imported good","Exporting firms"],"Cheaper imports hurt the domestic industry that competes with them, so its workers and owners push for tariffs."]
+ ]},
+
+{id:"util", half:1, t:"Utility & consumer choice",
+ s:"Spend each dollar where it buys the most extra happiness, until MU per dollar is equal for every good.",
+ zero:[
+  "Total utility (TU) = total satisfaction. Marginal utility (MU) = the EXTRA satisfaction from one more unit.",
+  "Diminishing marginal utility: each extra slice of pizza is a little less exciting than the one before.",
+  "MU per dollar = MU ÷ price."
+ ],
+ idea:[
+  "Best choice (utility maximized): spend all your income AND MUx ÷ Px = MUy ÷ Py.",
+  "If MU per dollar is higher for X, buy more X and less Y. As you buy more X, its MU falls until the two match.",
+  "Buying LESS of something RAISES its marginal utility (you move back up the diminishing-MU ladder).",
+  "Paradox of value: water has huge total utility but a low MU (we have lots), so it's cheap. Diamonds have a high MU, so they're expensive. Price follows MU, not TU.",
+  "Relative price of X = Px ÷ Py, how many Y one X costs. At the best choice, Px ÷ Py = MUx ÷ MUy."
+ ],
+ lab:[{k:"util"}],
+ tasks:["Buy one unit at a time, always picking the higher MU per dollar. Where do you end up with $7?","Make cashews cost $2. What changes?"],
+ rule:"MUx ÷ Px = MUy ÷ Py, and spend all your money.",
+ f:["MU = ΔTU ÷ ΔQ","Best choice: MUx/Px = MUy/Py","At the best choice: Px/Py = MUx/MUy","Relative price of X = Px ÷ Py"],
+ traps:["Equal MU is NOT the rule. Equal MU PER DOLLAR is. (Golf at $10 and tennis at $5 with equal MU → shift to tennis.)","If beer costs more than gum at the best choice, the last beer's MU must be HIGHER.","If a table gives TOTAL utility, subtract first to get MU."],
+ q:[
+  ["A consumer spends all her income. Her MU per dollar is 4 for X and 2 for Y. To raise her utility she should",["buy more X and less Y","buy more Y and less X","keep the same choice","buy less of both"],"A dollar moved from Y (2 utils) to X (4 utils) gains 2 utils. Keep shifting until the MU per dollar is equal."],
+  ["Using the table, toffee and cashews both cost $1 and the consumer has $7. To maximize utility, she buys",["3 toffee bars and 4 bags of cashews","4 toffee bars and 3 bags of cashews","2 toffee bars and 5 bags of cashews","5 toffee bars and 2 bags of cashews"],"Spend each dollar on the highest MU: cashew 12, toffee 10, cashew 10, toffee 8, cashew 7, then toffee 5 and cashew 5. That's 7 dollars: 3 toffee and 4 cashews, and the last MU per dollar is 5 for both.",[["Unit","MU toffee","MU cashews"],["1","10","12"],["2","8","10"],["3","5","7"],["4","3","5"],["5","1","2"],["6","0","1"]]],
+  ["Using the table, Henry maximizes utility with 3 bags of popcorn and 3 bottles of pop. What is the price of popcorn ÷ the price of pop?",["4/3","3/4","1","6/5"],"At the best choice, Px ÷ Py = MUx ÷ MUy. The 3rd popcorn has MU 80 and the 3rd pop has MU 60. 80 ÷ 60 = 4/3.",[["Unit","MU popcorn","MU pop"],["1","120","120"],["2","100","70"],["3","80","60"],["4","70","40"]]],
+  ["Golf costs $10 an hour and tennis $5. Cindy gets the same marginal utility from an hour of each. She can raise her total utility by",["playing less golf and more tennis","playing more golf and less tennis","not changing anything","quitting both"],"Equal MU but tennis is half the price, so tennis gives twice the MU per dollar. Shift spending toward tennis."],
+  ["Sergio is maximizing utility. Beer costs more than bubble gum. We know that",["the MU of the last beer is greater than the MU of the last gum","the two marginal utilities are equal","he buys more beer than gum","the MU of the last gum is greater than the MU of the last beer"],"MU ÷ P must be equal. A higher price needs a higher MU to keep the ratio the same."],
+  ["When Kelly cuts the hockey games she attends from 3 a week to 2, her marginal utility from hockey",["increases","decreases","stays the same","becomes zero"],"Diminishing MU works in reverse too: with fewer games, the last game is worth more to her."],
+  ["The paradox of value (cheap water, expensive diamonds) is solved by",["the difference between marginal utility and total utility","the law of diminishing total utility","the fact that utility can't be measured","the cost of mining diamonds"],"Water has a huge total utility but a tiny MU because we have so much of it. Prices follow MU."],
+  ["Movie tickets cost $12 and bus tickets cost $4. The relative price of a bus ticket is",["1/3 of a movie ticket","3 movie tickets","$4","3 bus tickets"],"Relative price of a bus ticket = $4 ÷ $12 = 1/3 of a movie ticket."],
+  ["The condition for maximizing utility with goods X and Y is",["MUx / Px = MUy / Py","MUx = MUy","Px = Py","MUx / Py = MUy / Px"],"Equal marginal utility per dollar spent on each good, with all income spent."]
+ ]}
+];
+
+// Second half of ECON*1050 (final-exam material). Same format as content_mid.js; correct option written first.
+window.T2 = [
+{id:"firm", half:2, t:"Firms & production",
+ s:"Firms aim for maximum profit. In the short run something is fixed, so adding workers eventually runs into diminishing returns.",
+ zero:[
+  "Economic profit = total revenue − ALL opportunity costs: explicit costs you pay plus implicit costs (your own time, your own money tied up in the business).",
+  "Short run: at least one input (usually the plant or equipment) is fixed. Long run: every input can change.",
+  "Labour is the easiest input to change in the short run."
+ ],
+ idea:[
+  "Total product (TP) = total output. Marginal product (MP) = extra output from one more worker. Average product (AP) = TP ÷ workers.",
+  "MP usually rises at first (workers specialize), then falls: diminishing marginal returns.",
+  "If MP is above AP, AP rises. If MP is below AP, AP falls. So MP crosses AP at AP's highest point.",
+  "Business types: proprietorship (one owner, unlimited liability), partnership (two or more owners share decisions and profits, unlimited liability), corporation (owned by shareholders, a separate legal entity, limited liability).",
+  "Technological efficiency = no wasted inputs. Economic efficiency = the lowest-cost way to produce.",
+  "Concentration: the four-firm ratio = % of industry sales by the 4 biggest firms. HHI = sum of squared market shares. High numbers = concentrated market."
+ ],
+ lab:[{k:"prod"}],
+ tasks:["Move from 2 to 3 workers. That's the biggest jump in output.","Find the worker count where MP drops below AP."],
+ rule:"MP = ΔTP ÷ ΔL. AP = TP ÷ L. AP peaks where MP = AP.",
+ f:["MP = ΔTP ÷ ΔL","AP = TP ÷ L","Economic profit = TR − explicit − implicit costs","HHI = sum of (market share %)²"],
+ traps:["An input's opportunity cost is its value in its BEST other use, not its worst.","A corporation does NOT have to pay out all its profits to shareholders.","Diminishing returns means MP falls. TP can still be rising."],
+ q:[
+  ["Using the table, marginal product is highest when the firm goes from",["2 to 3 workers","3 to 4 workers","1 to 2 workers","4 to 5 workers"],"MPs are 10, 20, 60, 42, 18. The jump from 30 to 90 (+60) is the biggest, from 2 to 3 workers.",[["Workers","Total output"],["0","0"],["1","10"],["2","30"],["3","90"],["4","132"],["5","150"]]],
+  ["In the short run, average product is at its maximum when",["average product equals marginal product and MP is falling","marginal product is at its maximum","total product is at its maximum","diminishing returns stop"],"While MP is above AP it pulls AP up. Once MP falls below AP it pulls AP down. The peak is where they are equal."],
+  ["Which factor of production is most likely to be variable in the short run?",["Labour","Land","Capital equipment","Technology"],"Hiring more hours is quick. Land, plant and equipment take time to change."],
+  ["The time period in which a firm can change ALL of its inputs is the",["long run","short run","immediate run","very short run"],"Long run = enough time to change the plant size and everything else."],
+  ["A firm with two or more owners who share decision-making and profits is a",["partnership","corporation","single proprietorship","non-profit organization"],"Several owners sharing control and profits, with unlimited liability, is a partnership."],
+  ["Which statement is NOT true of a corporation?",["It is legally required to pay all profits to shareholders.","It is a legal entity separate from its owners.","It can sue and be sued.","Its owners have limited liability."],"Corporations can keep profits (retained earnings). The other statements are all true."],
+  ["Using the table, average product with 4 workers is",["33","42","30","132"],"AP = TP ÷ L = 132 ÷ 4 = 33.",[["Workers","Total output"],["0","0"],["1","10"],["2","30"],["3","90"],["4","132"],["5","150"]]],
+  ["Four firms each have 25% of a market. The Herfindahl-Hirschman Index (HHI) is",["2,500","100","625","10,000"],"Square each share and add: 4 × 25² = 4 × 625 = 2,500."],
+  ["Standard economic theory assumes that a firm's goal is to",["maximize profit","maximize revenue","become as large as possible","be favoured politically"],"Every firm model in this course starts from profit maximization."]
+ ]},
+
+{id:"cost", half:2, t:"Cost curves",
+ s:"Marginal cost is the boss curve: it cuts through AVC and ATC at their lowest points.",
+ zero:[
+  "Fixed cost (FC) doesn't change with output (rent). Variable cost (VC) does (wages, materials). Total cost TC = FC + VC.",
+  "Averages are totals ÷ Q: AFC = FC ÷ Q, AVC = VC ÷ Q, ATC = TC ÷ Q = AFC + AVC.",
+  "Marginal cost (MC) = the extra cost of one more unit = ΔTC ÷ ΔQ."
+ ],
+ idea:[
+  "AFC falls over the whole range: the same fixed cost gets spread over more and more units.",
+  "MC falls while MP rises, then rises once diminishing returns kick in. MC is the mirror image of MP.",
+  "If MC is below an average, the average falls. If MC is above it, the average rises. So MC crosses AVC and ATC at their minimums.",
+  "The gap between ATC and AVC is AFC. It shrinks as output grows.",
+  "A higher FIXED cost (rent) shifts AFC and ATC up only. A higher VARIABLE cost (wages) shifts AVC, ATC and MC up.",
+  "Long run: the LRAC curve. Falling = economies of scale, flat = constant returns, rising = diseconomies of scale."
+ ],
+ lab:[{k:"firm",modes:["cost"]}],
+ tasks:["Slide Q to 3. MC is below ATC, so ATC is falling.","Tap “Rent up”. Which curves move? Then try “Wages up”."],
+ rule:"MC crosses AVC and ATC at their lowest points. ATC − AVC = AFC.",
+ f:["TC = FC + VC","ATC = AFC + AVC","MC = ΔTC ÷ ΔQ","MC = wage ÷ MP"],
+ traps:["AFC is the one that falls over the WHOLE range, not ATC.","MC is falling when MP is RISING.","Fixed costs never affect MC."],
+ q:[
+  ["Which cost falls over the whole range of output?",["Average fixed cost","Marginal cost","Average variable cost","Total fixed cost"],"AFC = FC ÷ Q. The same fixed amount divided by a bigger Q keeps getting smaller."],
+  ["A firm's short-run marginal cost is falling when",["marginal product is rising","marginal product is falling","total fixed cost is falling","average fixed cost is rising"],"MC = wage ÷ MP. When each worker adds more output, each unit costs less."],
+  ["Marginal cost is below average total cost. As output rises, ATC",["falls","rises","stays the same","becomes equal to AFC"],"An extra unit that costs less than the average pulls the average down."],
+  ["Total cost is $100 at 10 units and $112 at 11 units. The marginal cost of the 11th unit is",["$12","$10.18","$112","$1.12"],"MC = ΔTC ÷ ΔQ = (112 − 100) ÷ 1 = $12."],
+  ["Fixed cost is $50 and output is 10 units. Average fixed cost is",["$5","$50","$500","$0.20"],"AFC = FC ÷ Q = 50 ÷ 10 = $5."],
+  ["At 20 units, ATC is $8 and AVC is $5. Total fixed cost is",["$60","$3","$160","$100"],"AFC = ATC − AVC = $3. FC = AFC × Q = 3 × 20 = $60."],
+  ["A firm's rent goes up. Which curves shift up?",["AFC and ATC only","MC, AVC and ATC","MC only","None of them"],"Rent is a fixed cost. It changes AFC (and so ATC), but not variable cost or marginal cost."],
+  ["The marginal cost curve crosses the AVC curve",["at the minimum of AVC","at the maximum of AVC","where AFC is lowest","never"],"MC below AVC pulls it down, MC above pushes it up, so they meet at AVC's lowest point. Same for ATC."],
+  ["The wage is $10 an hour and the next worker's marginal product is 5 units. The marginal cost of those units is",["$2","$50","$0.50","$15"],"MC = wage ÷ MP = 10 ÷ 5 = $2 per unit."]
+ ]},
+
+{id:"pc", half:2, t:"Perfect competition",
+ s:"A price-taker produces where P = MC. Shut down if P is below min AVC. In the long run, economic profit is zero at min ATC.",
+ zero:[
+  "Many firms, identical products, easy entry and exit. One firm can't change the price: it's a price-taker.",
+  "For a price-taker, MR = P, because every extra unit sells at the market price. Its demand curve is a horizontal line."
+ ],
+ idea:[
+  "Profit-maximizing rule: produce where MR (= P) = MC.",
+  "Profit per unit = P − ATC. Total profit = (P − ATC) × Q.",
+  "P above ATC → profit. P = min ATC → break even (zero economic profit). P between AVC and ATC → loss, but keep producing: you cover variable cost and some fixed cost. P below min AVC → shut down, and the loss = fixed cost.",
+  "So the firm's short-run supply curve is its MC curve above min AVC.",
+  "Long run: profit attracts new firms → market supply shifts right → price falls to min ATC. Losses push firms out → price rises. End point: P = MC = min ATC and zero economic profit."
+ ],
+ lab:[{k:"firm",modes:["pc"]}],
+ tasks:["Set the price to $7. Loss or shut down?","Set it to $4. Now what?","Set $14, then press “Long run”."],
+ rule:"P = MC picks the quantity. Compare P to ATC (profit?) and to AVC (stay open?).",
+ f:["MR = P","Profit = (P − ATC) × Q","Shut down if P < min AVC","Long run: P = MC = min ATC"],
+ traps:["Firms choose OUTPUT, not price.","A loss doesn't mean shut down. Only shut down if P < AVC.","If P = ATC = MC, the firm is at its best output and earns ZERO economic profit, not a loss.","If MC > MR at the current output, reduce output."],
+ q:[
+  ["A competitive firm has P = $10, AVC = $6, ATC = $10 and MC = $8. To maximize profit it should",["increase output","decrease output","shut down","not change its output"],"P ($10) > MC ($8), so one more unit adds more revenue than cost. Expand until P = MC."],
+  ["A competitive newsprint firm sells at $620 a tonne, and the marginal cost of its last tonne is $710. In the short run it should",["reduce output","increase output","definitely shut down","not change anything"],"MC ($710) > MR ($620): the last tonne lost money. Produce less until MC = MR."],
+  ["A perfectly competitive firm's short-run supply curve is",["its MC curve above minimum AVC","its entire MC curve","its ATC curve","the market demand curve"],"At any price the firm produces where P = MC, as long as P covers AVC. Below min AVC it supplies zero."],
+  ["A perfectly competitive firm in the short run produces where P = ATC = MC. The firm is",["at its profit-maximizing output, earning zero economic profit","incurring losses","earning economic profit","obliged to shut down"],"P = MC means it's at the best output. P = ATC means revenue exactly covers all costs: zero economic profit."],
+  ["Price is below AVC at every level of output. The firm should",["shut down; its loss equals total fixed cost","keep producing to help cover fixed cost","raise its price","produce where P = ATC"],"If P < AVC, each unit made adds to the loss. Shutting down limits the loss to fixed cost."],
+  ["The price is $7. At its best output, ATC is $9 and AVC is $6. In the short run the firm",["keeps producing at a loss","shuts down","earns an economic profit","breaks even"],"P ($7) < ATC ($9), so it has a loss. P > AVC ($6), so producing covers variable cost and some fixed cost. Stay open."],
+  ["In long-run equilibrium in perfect competition,",["P = MC = minimum ATC","P > ATC","firms earn economic profit","P = minimum AVC"],"Entry and exit push the price to the bottom of ATC. Firms make zero economic profit there."],
+  ["Firms in a competitive industry are earning economic profits. In the long run,",["new firms enter, the price falls and profits fall to zero","firms leave and the price rises","the price stays the same","the profits continue forever"],"No barriers: profit attracts entry, supply shifts right and the price falls until profit is zero."],
+  ["At its best output, a competitive firm sells 100 units at $12 with ATC of $10. Its economic profit is",["$200","$1,200","$1,000","$22"],"Profit = (P − ATC) × Q = (12 − 10) × 100 = $200."]
+ ]},
+
+{id:"mono", half:2, t:"Monopoly",
+ s:"One seller. Find the quantity where MR = MC, then go UP to the demand curve to find the price.",
+ zero:[
+  "One firm, no close substitutes and barriers to entry (legal rights, owning a key resource, or a natural monopoly).",
+  "The monopoly's demand curve IS the market demand curve, which slopes down. To sell one more unit, it has to cut the price on ALL its units.",
+  "So MR is below the price. For a straight demand line, MR starts at the same point and falls twice as fast."
+ ],
+ idea:[
+  "Step 1: find the quantity where MR = MC.",
+  "Step 2: go up to the demand curve. That height is the price.",
+  "Step 3: profit = (P − ATC) × Q.",
+  "TR is biggest where MR = 0, which is where demand is unit elastic. A monopoly never produces on the inelastic part of demand.",
+  "Compared with perfect competition: higher price, lower quantity, deadweight loss. A monopoly has no supply curve: it picks a point on demand.",
+  "MR from a table: MR = ΔTR ÷ ΔQ, with TR = P × Q."
+ ],
+ lab:[{k:"firm",modes:["mono"]}],
+ tasks:["Start at Q = 3. Is MR above or below MC? Which way should the firm move?","Press “Jump to MR = MC” and read the price off the demand curve."],
+ rule:"MR = MC gives the quantity. Read the price from DEMAND, not from MR or MC.",
+ f:["TR = P × Q","MR = ΔTR ÷ ΔQ","Demand P = a − bQ → MR = a − 2bQ","Profit = (P − ATC) × Q"],
+ traps:["Don't read the price at the MR = MC crossing. Go UP to demand.","MR falls faster than price because the lower price applies to every unit.","A monopoly can't charge “any price”. Demand limits it."],
+ q:[
+  ["A monopoly finds MR = MC at 50 units. At 50 units, demand says buyers will pay $30, MC is $12 and ATC is $20. Its price is",["$30","$12","$20","$18"],"Quantity comes from MR = MC. The price comes from the demand curve at that quantity: $30."],
+  ["A monopoly produces 50 units and charges $30. ATC at 50 units is $20. Its profit is",["$500","$1,500","$900","$1,000"],"Profit = (P − ATC) × Q = (30 − 20) × 50 = $500."],
+  ["Using the table for a single-price monopolist, the marginal revenue of going from 6 to 7 units is",["$0","−$2","$2","$4"],"TR at 6 units = 7 × 6 = $42. TR at 7 units = 6 × 7 = $42. MR = 42 − 42 = $0.",[["Price","Quantity demanded"],["$8","5"],["$7","6"],["$6","7"],["$5","8"],["$4","9"],["$3","10"],["$2","11"]]],
+  ["Using the table for a single-price monopolist, total revenue is at its maximum",["between 6 and 7 units","between 7 and 8 units","between 8 and 9 units","between 5 and 6 units"],"TR: 40, 42, 42, 40, 36, 30, 22. It peaks at $42, at both 6 and 7 units, where MR = 0.",[["Price","Quantity demanded"],["$8","5"],["$7","6"],["$6","7"],["$5","8"],["$4","9"],["$3","10"],["$2","11"]]],
+  ["If a single-price monopolist sets its price where the price elasticity of demand equals 1,",["total revenue is at its maximum","profit is at its maximum","total revenue is falling","marginal revenue is positive"],"Unit elastic = MR is 0 = the top of the TR curve. Profit is maxed at MR = MC, not here (unless MC = 0)."],
+  ["For a single-price monopolist, MR falls faster than price as output rises because",["to sell one more unit, it must lower the price on all units","its costs rise with output","it has no supply curve","profit is maximized where MR = MC"],"The extra unit brings in its price, but every other unit now sells for less too. That loss pulls MR below P."],
+  ["A monopoly's demand curve is P = 100 − 2Q. Its marginal revenue curve is",["MR = 100 − 4Q","MR = 100 − 2Q","MR = 50 − Q","MR = 200 − 2Q"],"For a straight line P = a − bQ, MR = a − 2bQ. Same intercept, double the slope."],
+  ["Compared with perfect competition with the same costs, a monopoly has",["a higher price, lower output and a deadweight loss","a lower price and higher output","the same price and output","a higher price and higher output"],"MR < P, so the monopoly stops at a smaller quantity and charges more. Units that buyers value above MC go unmade."],
+  ["Monopolies don't have supply curves because",["they choose a price–quantity point on the demand curve","they face a given market price","their marginal cost can't be calculated","their output is fixed"],"A supply curve tells you quantity at each given price. A monopoly doesn't take the price as given: it picks one point on demand."]
+ ]},
+
+{id:"disc", half:2, t:"Price discrimination & regulation",
+ s:"Charging different buyers different prices grabs consumer surplus. Regulators can force P = MC or P = ATC on a natural monopoly.",
+ zero:[
+  "Price discrimination = selling the same good at different prices to different buyers (student discounts, airline tickets). It needs market power, a way to tell buyers apart, and no reselling.",
+  "Perfect price discrimination = every buyer pays the most they're willing to pay.",
+  "Natural monopoly = one firm can supply the whole market at a lower ATC than two or more firms could (huge fixed cost, like power lines). ATC keeps falling."
+ ],
+ idea:[
+  "With perfect price discrimination, MR = P for every unit, so the demand curve IS the MR curve. The firm produces where demand meets MC, which is the efficient quantity.",
+  "Consumer surplus becomes zero. It all turns into producer surplus. There's no DWL.",
+  "Total revenue = the whole area under demand up to that quantity.",
+  "With ordinary price discrimination (two groups), the group with MORE elastic demand gets the LOWER price.",
+  "Regulating a natural monopoly: MC pricing (P = MC) gives the efficient quantity, but the firm makes a LOSS because ATC > MC. AC pricing (P = ATC) gives zero economic profit and a small DWL.",
+  "Unregulated: MR = MC → highest price, lowest quantity."
+ ],
+ lab:[{k:"firm",modes:["mono","ppd"]},{k:"natreg"}],
+ tasks:["In the first graph, switch between Monopoly and Price discrimination. Compare the best quantities.","In the second graph, try all three rules. Which one makes the firm lose money?"],
+ rule:"Perfect price discrimination: produce where D = MC, consumer surplus = 0. Natural monopoly: MC pricing = efficient but a loss; AC pricing = break even.",
+ f:["Perfect PD: MR = P, produce where P = MC","MC pricing: P = MC (loss = FC here)","AC pricing: P = ATC (zero profit)"],
+ traps:["Perfect price discrimination is efficient (no DWL) even though buyers get no surplus.","Under MC pricing, the firm needs a subsidy because P = MC < ATC.","Lower price goes to the MORE elastic group."],
+ q:[
+  ["A monopolist that practises perfect price discrimination produces where",["demand meets marginal cost (the efficient quantity)","the single-price MR curve meets MC","demand meets ATC","MR equals zero"],"Each unit sells for exactly what that buyer will pay, so the demand curve is the MR curve. MR = MC becomes D = MC."],
+  ["If a monopolist practises perfect price discrimination, which equation is true?",["MR = P for every unit","MC = ½ MR at the best output","P = AVC at the best output","AR = ATC at the best output"],"Selling one more unit doesn't lower the price of the others, so the extra revenue is just that unit's price."],
+  ["Under perfect price discrimination, consumer surplus is",["zero","the same as with a single price","bigger than under perfect competition","equal to producer surplus"],"Every buyer pays their maximum willingness to pay, so nobody keeps any surplus."],
+  ["Compared with a single-price monopoly, perfect price discrimination",["raises output to the efficient level","lowers output","raises the deadweight loss","lowers the firm's profit"],"The firm keeps selling until price = MC, which is the competitive (efficient) quantity. DWL is gone, and profit is higher."],
+  ["A natural monopoly regulated with marginal cost pricing will",["make an economic loss","earn a large profit","earn zero economic profit","produce less than when unregulated"],"For a natural monopoly ATC is above MC. Setting P = MC means P < ATC, so the firm loses money and needs a subsidy."],
+  ["Average cost pricing for a natural monopoly sets the price equal to",["ATC, so the firm breaks even","MC, so output is efficient","MR, so profit is maximized","AVC"],"P = ATC covers all costs, giving zero economic profit. Output is a bit below the efficient level."],
+  ["A natural monopoly exists when",["one firm can supply the whole market at a lower ATC than two or more firms","the government owns the firm","the firm owns a natural resource","demand is perfectly elastic"],"Huge fixed costs mean ATC keeps falling over the market's range, so one firm is cheapest."],
+  ["Which of these is NOT needed for price discrimination?",["A horizontal demand curve","Being able to tell groups of buyers apart","Buyers can't resell the good","The firm has some market power"],"A horizontal demand curve means the firm is a price-taker, which can't price discriminate. The other three are all needed."],
+  ["A theatre charges seniors $8 and other adults $14 for the same movie. Seniors get the lower price because their demand is",["more elastic","less elastic","perfectly inelastic","the same as other adults'"],"The group that reacts more to price (more elastic) gets the lower price."]
+ ]},
+
+{id:"moncomp", half:2, t:"Monopolistic competition",
+ s:"Many firms with slightly different products. In the short run each acts like a mini-monopoly; in the long run, entry wipes out profit.",
+ zero:[
+  "Many firms each sell a slightly different product (restaurants, clothing brands). Entry and exit are easy.",
+  "Each firm has its own small, downward-sloping demand curve: it can raise its price without losing ALL its customers.",
+  "Firms compete with quality, price and marketing (non-price competition, advertising)."
+ ],
+ idea:[
+  "Short run: same steps as monopoly. MR = MC for the quantity, demand for the price. It can make a profit.",
+  "Profit → new firms enter → each firm's demand shifts LEFT until P = ATC.",
+  "Long run: zero economic profit. The demand curve just touches (is tangent to) ATC, still at MR = MC.",
+  "Excess capacity: the firm produces less than the output at minimum ATC. Markup: P > MC.",
+  "It's less efficient than perfect competition, but buyers get VARIETY. That's the trade-off."
+ ],
+ lab:[{k:"firm",modes:["mc"]}],
+ tasks:["Slide new firms in. Watch demand shift left and profit shrink.","At the long run, read the excess capacity."],
+ rule:"Short run: MR = MC, maybe a profit. Long run: entry until P = ATC (tangent). Excess capacity = Q at min ATC − Q produced.",
+ f:["Profit = (P − ATC) × Q","Excess capacity = Q at min ATC − Q produced","Markup = P − MC"],
+ traps:["Entry shifts EACH firm's demand left, not the industry's.","Monopolistic competition is like monopoly because each firm can raise its price without losing all sales.","The difference from perfect competition is differentiated products. Both have free entry."],
+ q:[
+  ["Firms in a monopolistically competitive industry are earning economic profits. In the long run, the profits disappear because of",["entry of new firms","exit of existing firms","bigger advertising budgets","government regulation"],"No barriers to entry: new firms take customers, each firm's demand shifts left, and profit falls to zero."],
+  ["A monopolistically competitive firm has MR = MC at 100 units. At 100 units, demand price is $20, ATC is $15 and MC is $10. What price does it charge?",["$20","$10","$15","$25"],"Same as monopoly: quantity from MR = MC, price from the demand curve at that quantity."],
+  ["A monopolistically competitive firm produces 100 units at a price of $20 with ATC of $15. Its profit is",["$500","$1,000","$2,000","−$500"],"Profit = (P − ATC) × Q = (20 − 15) × 100 = $500."],
+  ["In long-run equilibrium, a monopolistically competitive firm has",["P = ATC and excess capacity","P = MC = minimum ATC","economic profit","P below ATC"],"Entry continues until demand touches ATC (zero profit). That point is on the falling part of ATC, so output is below min ATC."],
+  ["Excess capacity in monopolistic competition is the difference between",["the output at minimum ATC and the output where MR = MC","price and marginal cost","price and average cost","zero and the tangency output"],"The firm could lower its average cost by producing more, up to min ATC. The gap in quantity is the excess capacity."],
+  ["A monopolistically competitive firm and a monopoly are similar because",["each can raise its price without losing all of its sales","both earn zero profit in the long run","both produce at minimum ATC","both have many small rivals"],"Both face downward-sloping demand curves."],
+  ["One difference between perfect competition and monopolistic competition is that",["in perfect competition, products are identical","monopolistic competition has no barriers to entry but perfect competition does","there is no product differentiation in monopolistic competition","firms in monopolistic competition interact strategically"],"Both have free entry. The key difference is that monopolistic competitors sell differentiated products."],
+  ["Monopolistic competition has higher unit costs than perfect competition. It still isn't clearly bad for consumers because",["consumers benefit from more product variety","consumers benefit from lower prices","products become more identical","the quantity available increases"],"Excess capacity is the price of variety. People value having different styles and brands."],
+  ["A characteristic common to most imperfectly competitive markets is",["non-price competition, such as advertising","identical products","common pricing among firms","horizontal demand curves"],"Firms with differentiated products compete through brands, quality and advertising, not just price."]
+ ]},
+
+{id:"olig", half:2, t:"Oligopoly & game theory",
+ s:"A few big firms watch each other. In the payoff matrix, find each player's best response to the other.",
+ zero:[
+  "Oligopoly: a few firms, high barriers to entry, and each firm's choice affects the others (mutual interdependence). A duopoly has two firms.",
+  "Payoff matrix: rows are Player A's choices, columns are Player B's. Each cell is (A's payoff, B's payoff)."
+ ],
+ idea:[
+  "Best response: for each choice the other player could make, mark the option that gives YOU the bigger payoff.",
+  "Dominant strategy: your best choice no matter what the other player does.",
+  "Nash equilibrium: a cell where both players are already playing their best response. Nobody wants to switch alone, so it polices itself.",
+  "Prisoners' dilemma: both have a dominant strategy to cheat, so both end up worse off than if they had both cooperated.",
+  "Cartel (collusion): firms agree to act like one monopoly. Each member is tempted to cheat by producing more. Explicit collusion removes uncertainty about rivals but is illegal in Canada.",
+  "When the game repeats, cooperation can last (tit-for-tat: punish cheating next round)."
+ ],
+ lab:[{k:"game"}],
+ tasks:["Load “Price war”. Follow the arrows: is there a dominant strategy?","Load “Two equilibria”. Why are there two Nash cells?"],
+ rule:"In each column, mark A's best payoff. In each row, mark B's best payoff. A cell with both marks is a Nash equilibrium.",
+ f:["Nash: no player gains by switching alone","Dominant strategy: best response to every choice of the rival"],
+ traps:["Nash does NOT mean everyone is as well off as possible. In the prisoners' dilemma, both would do better cooperating.","The first number in a cell is the ROW player's payoff."],
+ q:[
+  ["Using the payoff matrix (A's payoff, B's payoff), what is the Nash equilibrium?",["Both cheat","Both cooperate","A cheats, B cooperates","There is no Nash equilibrium"],"If B cooperates, A gets 30 cooperating or 40 cheating → cheat. If B cheats, A gets 10 or 20 → cheat. Cheating is dominant for A, and the same for B. Both cheat (20, 20).",[["","B cooperates","B cheats"],["A cooperates","(30, 30)","(10, 40)"],["A cheats","(40, 10)","(20, 20)"]]],
+  ["Using this payoff matrix (A's payoff, B's payoff), where are the Nash equilibria?",["Both cooperate, and both cheat (two equilibria)","Only where both cheat","Only where both cooperate","There are none"],"If B cooperates, A prefers cooperating (30 > 25). If B cheats, A prefers cheating (20 > 10). B is the same. So (cooperate, cooperate) and (cheat, cheat) are both Nash.",[["","B cooperates","B cheats"],["A cooperates","(30, 30)","(10, 25)"],["A cheats","(25, 10)","(20, 20)"]]],
+  ["Two firms make sealed bids of $100 or $180 on a contract. If they bid the same, they split the job and each gets half its bid. Otherwise the lower bidder gets its full bid and the other gets zero. The non-cooperative outcome is",["both bid $100","both bid $180","one bids $100 and the other $180","both bid $90"],"If the rival bids $180: bidding $180 earns 90, bidding $100 earns 100 → bid $100. If the rival bids $100: $180 earns 0, $100 earns 50 → bid $100. Bidding $100 is dominant."],
+  ["Which is an INCORRECT statement about a Nash equilibrium?",["All players are better off than with any other combination of strategies.","Each player maximizes its payoff given what the others are doing.","Once reached, no player has an incentive to switch alone.","It is a self-policing equilibrium."],"In the prisoners' dilemma, the Nash outcome is worse for both players than cooperating. Nash only means no one gains by switching alone."],
+  ["One characteristic of oligopoly markets is",["mutual interdependence between firms","zero profits in the long run","easy entry and exit","a horizontal demand curve for each firm"],"With only a few firms, each one's price or output choice changes the others' profits."],
+  ["A duopoly is",["an oligopoly with only two sellers","a monopolist with two products","an oligopoly with only two buyers","an oligopoly with only two products"],"“Duo” = two sellers."],
+  ["For firms in an oligopoly, the main advantage of explicit collusion is that it",["removes much of the uncertainty about rivals' reactions","eliminates the gains from cheating","makes all firms more efficient","leads to more product differentiation"],"Agreeing openly tells each firm what the others will do. The temptation to cheat is still there."],
+  ["Members of a cartel usually have an incentive to",["cheat by producing more than their agreed quota","produce less than their quota","lower the cartel price for everyone","leave the market"],"At the cartel's high price, each member earns more by quietly selling extra units."],
+  ["A dominant strategy is",["the best choice for a player no matter what the other player does","the best choice only if the other player cooperates","the choice that gives both players the most","always the cooperative choice"],"“Dominant” = it wins against every possible move of the rival."]
+ ]},
+
+{id:"ext", half:2, t:"Externalities",
+ s:"Externalities are costs or benefits that land on bystanders. Markets overdo negative ones and underdo positive ones.",
+ zero:[
+  "An externality is a cost or benefit that falls on someone OUTSIDE the trade. Pollution is a negative externality. Vaccines and education create positive ones.",
+  "Marginal private cost (MPC) = what the firm pays. Marginal social cost (MSC) = MPC + the external cost."
+ ],
+ idea:[
+  "Negative production externality: MSC sits ABOVE MPC. The market produces where MB = MPC, which is too much. The efficient amount is where MB = MSC, which is lower.",
+  "Fix: a Pigovian tax equal to the marginal external cost at the efficient quantity. The firm then “internalizes” the cost: it bears the entire social marginal cost.",
+  "Positive externality: marginal social benefit (MSB) sits ABOVE private MB. The market produces too little. Fix: a subsidy equal to the marginal external benefit.",
+  "DWL = the triangle between the social curve and the other curve, from the market quantity to the efficient quantity.",
+  "Coase theorem: if property rights are clear and bargaining is cheap, private bargaining reaches the efficient outcome, no matter who holds the rights.",
+  "Pollution abatement: keep cutting pollution while the marginal benefit of abating ≥ its marginal cost. The best amount is where MB = MC. Zero pollution is usually NOT the best amount."
+ ],
+ lab:[{k:"ext"}],
+ tasks:["Raise the external cost. Watch the gap between the market and efficient quantities grow.","Turn on the tax. Where does the market land now?","Switch to “Positive” and turn on the subsidy."],
+ rule:"Efficient: MSB = MSC. Market: MB = MPC. Tax = marginal external cost; subsidy = marginal external benefit.",
+ f:["MSC = MPC + marginal external cost","MSB = MB + marginal external benefit","Pigovian tax = external cost at the efficient Q","Best abatement: MB of abating = MC of abating"],
+ traps:["The unregulated market price uses PRIVATE cost (MB = MPC), not social cost.","The best amount of abatement is NOT zero pollution.","“Fully internalized” = firms bear the entire social marginal cost."],
+ q:[
+  ["A factory dumps waste into a river and no one makes it pay. The market produces",["more than the efficient quantity","exactly the efficient quantity","less than the efficient quantity","nothing at all"],"The firm ignores the cost it puts on others, so its costs look lower than society's. It produces past the point where MB = MSC."],
+  ["A graph shows MB, MCp (private) and MCs (social), with MCs above MCp. It shows a negative externality because",["marginal social cost is greater than marginal private cost","marginal benefit falls as output rises","marginal benefit is above marginal cost","marginal private cost is positive"],"The gap between MCs and MCp is the cost imposed on others. That's what makes it a negative externality."],
+  ["With a negative production externality and no government action, the market price is set where",["marginal benefit equals marginal private cost","marginal benefit equals marginal social cost","marginal social cost equals marginal private cost","marginal benefit equals zero"],"Firms only respond to their own (private) costs, so the market settles where MB = MCp."],
+  ["When firms in an industry have fully internalized a production externality, they",["bear the entire social marginal cost of production","produce more than the best amount","have a marginal social cost of zero","can't achieve allocative efficiency"],"Internalizing (through a tax, for example) makes the firm pay the external cost too, so private cost = social cost."],
+  ["The marginal benefit of abating pollution is MB = −2U² + 18 and the marginal cost is MC = 2U² + 2, where U is units of abatement. The best amount of abatement is",["2","4","1","3"],"Set MB = MC: −2U² + 18 = 2U² + 2 → 4U² = 16 → U² = 4 → U = 2."],
+  ["Using the table, what is the socially best amount of pollution abatement for this farm?",["3 units","2 units","4 units","1 unit"],"Abate while MB ≥ MC. Unit 1: 1000 > 250. Unit 2: 800 > 400. Unit 3: 650 = 650. Unit 4: 300 < 950, so stop at 3.",[["Unit abated","MC","MB"],["1st","$250","$1,000"],["2nd","$400","$800"],["3rd","$650","$650"],["4th","$950","$300"]]],
+  ["The best amount of pollution abatement is where",["the marginal social cost of abating equals the marginal social benefit","there is no pollution left","total benefit of abating equals total cost","polluting firms' profits are maximized"],"Same marginal rule as everywhere: keep going while the extra benefit beats the extra cost."],
+  ["Education benefits society beyond the student. To reach the efficient amount of education, the government could",["subsidize it by the amount of the external benefit","tax it","limit the number of students","do nothing; the market is already efficient"],"A positive externality means the market produces too little. A subsidy equal to the external benefit pushes output up to where MSB = MC."],
+  ["The Coase theorem says that if property rights are clear and bargaining costs are low,",["private bargaining reaches the efficient outcome","the government must tax the polluter","pollution will fall to zero","the polluter always ends up paying"],"Whoever holds the rights, the two sides can bargain to the efficient amount. Who holds the rights only changes who pays whom."]
+ ]},
+
+{id:"pub", half:2, t:"Public goods & common resources",
+ s:"Non-rival + non-excludable = a public good. Free riders mean private markets provide too little of it.",
+ zero:[
+  "Rival: my use leaves less for you (a sandwich). Non-rival: my use doesn't reduce yours (a lighthouse).",
+  "Excludable: non-payers can be kept out (Netflix). Non-excludable: they can't (national defence)."
+ ],
+ idea:[
+  "Public good = non-rival AND non-excludable. Private good = rival AND excludable. Common resource = rival but non-excludable (ocean fish). Excludable but non-rival = natural monopoly goods (cable TV).",
+  "Free rider: someone who enjoys the good without paying. That's why profit-seeking firms rarely provide public goods.",
+  "Efficient amount: where the SUM of everyone's MB = MC. Add the MB curves VERTICALLY, because everyone enjoys the same units.",
+  "Charging a price for national defence is inefficient: protecting one more person costs zero extra.",
+  "Common resources get overused (the tragedy of the commons), because no one pays for what they use up."
+ ],
+ lab:[{k:"pub"}],
+ tasks:["Slide the quantity. Compare the stacked bar (total MB) with MC.","Press “Jump to best amount”."],
+ rule:"Public good: add the MBs vertically and provide the amount where total MB = MC.",
+ f:["Total MB = MB_A + MB_B + MB_C (vertical sum)","Efficient amount: total MB = MC"],
+ traps:["A public good isn't defined by who makes it (government) but by rival and excludable.","Private goods: add demand HORIZONTALLY (quantities). Public goods: add MB VERTICALLY (benefits)."],
+ q:[
+  ["A public good is",["non-rival and non-excludable","any good produced by the government","rival but non-excludable","excludable and non-rival"],"Both features together: one person's use doesn't reduce anyone else's, and no one can be kept out."],
+  ["If your using a good reduces how much of it is left for others, the good is",["rival","excludable","a public good","non-rival"],"Rivalry = use by one person takes away from others."],
+  ["The best description of a free rider is someone who",["gets the benefit of a good without paying for it","pays for a good but gets no benefit","consumes a good until its MB is zero","doesn't produce anything"],"If you can't be excluded, you can enjoy the good while letting others pay."],
+  ["The combined MB curve (MB_ABC) for a public good is found by",["adding everyone's MB vertically at each quantity","adding quantities horizontally at each price","averaging everyone's MB","taking the highest person's MB"],"Everyone enjoys the same units, so add how much each person values each unit."],
+  ["The efficient quantity of a public good is where",["the sum of everyone's marginal benefits equals marginal cost","each person's MB equals MC","the richest person's MB equals MC","marginal cost is zero"],"Provide one more unit as long as society's total MB beats its MC."],
+  ["Private, profit-seeking firms rarely provide public goods because",["they can't keep free riders out, so they can't charge for it","public goods have no benefits","the government bans it","public goods are negative externalities"],"If people can't be excluded, few will pay, so the firm can't cover its costs."],
+  ["Why would it be inefficient for the government to charge a price for national defence?",["The marginal cost of protecting one more person is zero","Too much defence would be provided","The price couldn't cover all defence costs","No one would value defence"],"Efficient price = MC. One more person being protected costs nothing extra, so any positive price wrongly excludes people."],
+  ["Fish in the open ocean are",["a common resource: rival but non-excludable","a public good","a private good","non-rival and excludable"],"A fish I catch is one you can't catch (rival), but no one can be kept from fishing (non-excludable)."],
+  ["Three neighbours value one more streetlight at $4, $3 and $5. It costs $10. Should it be added?",["Yes: total MB of $12 is more than the MC of $10","No: each person's MB is less than $10","Only if one neighbour pays the whole $10","No: the average MB is only $4"],"Everyone uses the same light, so add the benefits: 4 + 3 + 5 = $12 > $10."]
+ ]},
+
+{id:"labour", half:2, t:"Labour markets",
+ s:"Same supply-and-demand tools, with wages. Minimum wage → unemployment. Union = a monopoly seller. Monopsony = one buyer → lower wage and fewer jobs.",
+ zero:[
+  "Labour demand comes from firms: what one more worker adds to revenue (marginal revenue product, MRP). Labour supply comes from workers.",
+  "In a competitive labour market, the wage and employment are where demand meets supply."
+ ],
+ idea:[
+  "Minimum wage above equilibrium: jobs = labour demanded. Unemployment = labour supplied − labour demanded.",
+  "A union acts like a monopoly SELLER of labour. It pushes the wage above the competitive level, so fewer people get jobs in that market.",
+  "Limiting entry to a profession (few spots in law or dentistry) shifts supply left: higher wages there. The people kept out crowd into other jobs, pushing wages DOWN elsewhere.",
+  "Monopsony = ONE buyer of labour (one mill in a small town). To hire one more worker it has to raise the wage for everyone, so its marginal cost of labour (MCL) sits ABOVE the supply curve.",
+  "A monopsony hires where MCL = MRP, then pays the wage on the SUPPLY curve at that quantity. Result: lower wage AND fewer jobs than a competitive market.",
+  "MCL above supply is the mirror of MR below demand for a monopoly."
+ ],
+ lab:[{k:"labour"}],
+ tasks:["Set the union wage to $11. Compare the jobs to 800.","Switch to Monopsony and follow the two steps."],
+ rule:"Monopsony: hire where MCL = MRP, then drop DOWN to the supply curve for the wage. Minimum wage or union: jobs come from DEMAND.",
+ f:["Unemployment = Ls − Ld at the wage","Monopsony: MCL = MRP for L, wage = supply at that L"],
+ traps:["The monopsony wage comes from the SUPPLY curve, not from where MCL meets MRP (that point is higher).","Union = a monopoly (one seller). Monopsony = one buyer.","Union wage gains come with fewer jobs in that market."],
+ q:[
+  ["Compared with a competitive labour market, a monopsony has",["a lower wage and lower employment","a higher wage and lower employment","the same wage and employment","a higher wage and higher employment"],"The monopsony hires fewer workers so it doesn't have to raise everyone's wage, and it pays only what the supply curve requires."],
+  ["A logging company is the only employer in a town. Its MCL meets MRP at 750 workers, where MCL = $35. At 750 workers, the supply curve is at $25. A competitive market would give $30 and 1,000 workers. The company pays",["$25 an hour and hires 750","$35 an hour and hires 750","$30 an hour and hires 1,000","$25 an hour and hires 1,000"],"Step 1: hire where MCL = MRP: 750. Step 2: pay the lowest wage that gets 750 people to work, read off supply: $25."],
+  ["For a monopsonist, the marginal cost of labour curve lies ___ the supply curve, just as a monopolist's MR curve lies ___ its demand curve.",["above; below","below; above","above; above","below; below"],"Hiring one more means raising everyone's wage, so MCL > wage. Selling one more means cutting everyone's price, so MR < price."],
+  ["As a seller of labour services, a labour union is a form of",["monopoly","monopsony","oligopoly","monopolistic competition"],"The union is the single seller of its members' labour, like a monopoly."],
+  ["Labour demand is Qd = 1000 − 20w and supply is Qs = 400 + 40w. A union wins a wage of $11 (demand doesn't change). Employment changes by",["−20 workers","−60 workers","+20 workers","+40 workers"],"Equilibrium: 1000 − 20w = 400 + 40w → w = $10, L = 800. At $11, firms want 1000 − 220 = 780. Change = −20."],
+  ["Labour demand is Qd = 1000 − 20w and supply is Qs = 400 + 40w. At a union wage of $11, how many workers want a job but can't get one?",["60","20","40","0"],"At $11, supply = 400 + 440 = 840 and demand = 780. 840 − 780 = 60."],
+  ["Professions like law and dentistry limit how many students can enter. Other things equal, one likely effect is",["lower wages in labour markets outside those professions","higher wages across all labour markets","lower wages in those professions","no effect on any wages"],"Supply shifts left in the protected profession (higher wages there). The people kept out add to supply elsewhere, pushing those wages down."],
+  ["A monopsonist decides how many workers to hire where",["marginal cost of labour = marginal revenue product","supply = marginal revenue product","marginal cost of labour = supply","wage = marginal cost of labour"],"Hire until the extra cost of one more worker (MCL) equals the extra revenue that worker brings in (MRP)."],
+  ["Using the table, what is the equilibrium wage in this competitive labour market?",["$12","$14","$10","$15"],"At $12, labour demanded (1,000) equals labour supplied (1,000).",[["Wage","Labour demanded","Labour supplied"],["$10","1,300","500"],["$12","1,000","1,000"],["$14","800","1,300"],["$15","400","1,500"],["$17","200","1,800"]]]
+ ]}
+];
+
+window.GUIDE={"key": "econ1050-final-v1", "title": "ECON*1050 Final Prep", "sub": "Adaptive study guide", "name": "Final exam", "pitch": "Everything on the final: the whole second half plus the midterm topics, weighted 70/30 like the exam. A short check-in shows what you already know, then the guide reshapes itself around the rest.", "topics": ["firm", "cost", "pc", "mono", "disc", "moncomp", "olig", "ext", "pub", "labour", "ppf", "ca", "sd", "elas", "surp", "ctrl", "tax", "trade", "util"], "diag": ["firm.0", "cost.0", "pc.0", "mono.0", "disc.0", "moncomp.0", "olig.0", "ext.0", "pub.0", "labour.0", "sd.0", "elas.0", "tax.0", "trade.0"], "split": true, "bigName": "The big picture", "other": {"name": "Midterm guide", "url": "../midterm-prep/"}};
+</script>
+<script>
+// Interactive graph labs. Each LABS[name](host, opts) builds a self-contained widget.
+(function(){
+const NS="http://www.w3.org/2000/svg";
+let CID=0, IID=0;
+function E(tag,attrs,parent){const e=document.createElementNS(NS,tag);if(attrs)for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,s,cls,anchor){const t=E("text",{x:x,y:y,class:cls||"","text-anchor":anchor||"start"},parent);t.textContent=s;return t}
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+const $=v=>(v<0?"−$":"$")+Math.abs(Math.round(v*100)/100).toFixed(2);
+const n1=v=>{const r=Math.round(v*10)/10;return (r<0?"−":"")+Math.abs(r).toLocaleString("en-CA",{maximumFractionDigits:1})};
+const n0=v=>Math.round(v).toLocaleString("en-CA");
+function area(pts){let a=0;for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];a+=p[0]*q[1]-q[0]*p[1]}return Math.abs(a)/2}
+function arrow(a,b){return b>a+1e-6?"↑":b<a-1e-6?"↓":"="}
+
+function chart(host,o){
+  const W=o.w||480,H=o.h||330,L=50,R=18,T=16,B=44,x0=o.x0||0,y0=o.y0||0;
+  const svg=E("svg",{viewBox:"0 0 "+W+" "+H,class:"chart",role:"img","aria-label":o.aria||"Graph"});host.appendChild(svg);
+  const X=q=>L+(q-x0)/(o.xmax-x0)*(W-L-R), Y=p=>H-B-(p-y0)/(o.ymax-y0)*(H-T-B);
+  const ax=E("g",null,svg);
+  (o.xt||[]).forEach(v=>{E("line",{x1:X(v),x2:X(v),y1:T,y2:H-B,class:"gr"},ax);txt(ax,X(v),H-B+16,o.xf?o.xf(v):v,"tk","middle")});
+  (o.yt||[]).forEach(v=>{E("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),class:"gr"},ax);txt(ax,L-6,Y(v)+4,o.yf?o.yf(v):v,"tk","end")});
+  E("line",{x1:L,x2:W-R,y1:H-B,y2:H-B,class:"axl"},ax);E("line",{x1:L,x2:L,y1:T,y2:H-B,class:"axl"},ax);
+  txt(ax,(L+W-R)/2,H-8,o.xl||"Quantity","al","middle");
+  const yl=txt(ax,13,(T+H-B)/2,o.yl||"Price ($)","al","middle");yl.setAttribute("transform","rotate(-90 13 "+((T+H-B)/2)+")");
+  const cid="clip"+(++CID);const cp=E("clipPath",{id:cid},E("defs",null,svg));E("rect",{x:L,y:T,width:W-L-R,height:H-T-B},cp);
+  const g=E("g",{"clip-path":"url(#"+cid+")"},svg),top=E("g",null,svg);
+  const P=pts=>pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join("");
+  const api={svg,X,Y,g,top,W,H,L,R,T,B,
+    clear(){g.innerHTML="";top.innerHTML=""},
+    line(pts,cls){return E("path",{d:P(pts),class:"cv "+(cls||"")},g)},
+    fn(f,a,b,cls,n){n=n||90;const pts=[];for(let i=0;i<=n;i++){const q=a+(b-a)*i/n,v=f(q);if(isFinite(v)&&v>-1e4&&v<1e4)pts.push([q,v])}return api.line(pts,cls)},
+    poly(pts,cls){if(pts.length<3)return;return E("path",{d:P(pts)+"Z",class:"ar "+(cls||"")},g)},
+    dot(q,p,cls){return E("circle",{cx:X(q),cy:Y(p),r:5,class:"pt "+(cls||"")},top)},
+    guide(q,p){E("path",{d:"M"+X(q)+","+Y(p)+"L"+X(q)+","+Y(y0)+"M"+X(q)+","+Y(p)+"L"+X(x0)+","+Y(p),class:"gd"},g)},
+    hline(p,cls){return api.line([[x0,p],[o.xmax,p]],cls)},
+    vline(q,cls){return api.line([[q,y0],[q,o.ymax]],cls)},
+    lab(q,p,s,cls,anchor,dx,dy){const xx=Math.max(L+4,Math.min(W-R-4,X(q)+(dx||0))),yy=Math.max(T+11,Math.min(H-B-5,Y(p)+(dy||0)));return txt(top,xx,yy,s,"lb "+(cls||""),anchor||"start")},
+    toData(evt){const pt=svg.createSVGPoint();pt.x=evt.clientX;pt.y=evt.clientY;const m=svg.getScreenCTM();if(!m)return null;const r=pt.matrixTransform(m.inverse());return [x0+(r.x-L)/(W-L-R)*(o.xmax-x0),y0+(H-B-r.y)/(H-T-B)*(o.ymax-y0)]}
+  };
+  return api;
+}
+function shell(host,title,wide){
+  const box=el("div","lab");box.appendChild(el("div","lab-h",title));
+  const ctl=el("div","ctl");box.appendChild(ctl);
+  const grid=el("div",wide?"":"labgrid");box.appendChild(grid);
+  const fig=el("div","fig"),side=el("div","");side.style.display="flex";side.style.flexDirection="column";side.style.gap="10px";side.style.minWidth="0";
+  grid.append(fig,side);const msg=el("div","msg"),out=el("div","out");side.append(msg,out);
+  host.appendChild(box);return {box,ctl,fig,msg,out,side};
+}
+function seg(parent,items,cur,on){const w=el("div","seg");items.forEach(([v,l])=>{const b=el("button",v===cur?"on":"",l);b.type="button";b.onclick=()=>{[...w.children].forEach(c=>c.classList.remove("on"));b.classList.add("on");on(v)};w.appendChild(b)});parent.appendChild(w);return w}
+function slider(parent,label,min,max,step,val,fmt,on){
+  const id="lab-in-"+(++IID);const w=el("label","sl");w.setAttribute("for",id);
+  w.innerHTML="<span>"+label+" <b></b></span><input type='range' id='"+id+"' min='"+min+"' max='"+max+"' step='"+step+"' value='"+val+"'>";
+  const inp=w.querySelector("input"),b=w.querySelector("b");const upd=()=>{b.textContent=fmt(+inp.value);on(+inp.value)};
+  inp.addEventListener("input",upd);parent.appendChild(w);b.textContent=fmt(val);
+  return {w,inp,set(v){inp.value=v;b.textContent=fmt(+inp.value);on(+inp.value)}};
+}
+function btn(parent,label,on,cls){const b=el("button","btn sm "+(cls||""),label);b.type="button";b.onclick=on;parent.appendChild(b);return b}
+function rows(out,arr){out.innerHTML="<table class='kv'>"+arr.map(r=>"<tr><th>"+r[0]+"</th><td class='"+(r[2]||"")+"'>"+r[1]+"</td></tr>").join("")+"</table>"}
+function say(msg,html,kind){msg.className="msg"+(kind?" "+kind:"");msg.innerHTML=html}
+function tasks(box,list){if(!list||!list.length)return;const t=el("div","tasks","<b>Try this</b><ul>"+list.map(x=>"<li>"+x+"</li>").join("")+"</ul>");box.appendChild(t)}
+
+const LABS={};
+
+/* ---------------- MARKET: the one graph for the first half ---------------- */
+LABS.market=function(host,o){
+  const ALLM=["free","shift","ceiling","floor","tax","subsidy","quota","world","tariff"];
+  const modes=o.modes||ALLM;
+  const NAMES={free:"Free market",shift:"Shift curves",ceiling:"Price ceiling",floor:"Price floor",tax:"Tax",subsidy:"Subsidy",quota:"Quota",world:"Trade",tariff:"Tariff"};
+  const sh=shell(host,o.title||(modes.length>4?"The one graph: every first-half policy on one market":"Market lab"));
+  let m=o.m||modes[0];
+  const st={aD:10,bD:.1,aS:0,bS:.1,qp:50,pc:3.5,pf:7.5,t:2,s:2,qq:30,pw:3,tf:1,dD:0,dS:0};
+  const base=()=>{st.aD=10;st.bD=.1;st.aS=0;st.bS=.1;st.dD=0;st.dS=0};
+  if(modes.length>1)seg(sh.ctl,modes.map(k=>[k,NAMES[k]]),m,v=>{m=v;build()});
+  const cbox=el("div","ctl2");sh.ctl.appendChild(cbox);
+  const c=chart(sh.fig,{xmax:100,ymax:12,xt:[0,20,40,60,80,100],yt:[0,2,4,6,8,10,12],yf:v=>"$"+v,aria:"Supply and demand graph"});
+  const Pd=q=>st.aD-st.bD*q,Ps=q=>st.aS+st.bS*q,Qd=p=>Math.max(0,(st.aD-p)/st.bD),Qs=p=>Math.max(0,(p-st.aS)/st.bS);
+  const eq=()=>{const q=(st.aD-st.aS)/(st.bD+st.bS);return [q,Pd(q)]};
+  const psPoly=(q,p)=>st.aS>=0?[[0,p],[q,p],[0,st.aS]]:[[0,p],[q,p],[Qs(0),0],[0,0]];
+  function curves(){
+    c.fn(Pd,0,100,"d");c.fn(Ps,0,100,"s");
+    const qdl=Math.min(94,Math.max(2,(st.aD-.8)/st.bD));c.lab(qdl,Pd(qdl),"D","d","start",4,-6);
+    const qsl=Math.min(94,Math.max(2,Qs(11.2)));c.lab(qsl,Ps(qsl),"S","s","start",6,4);
+  }
+  function build(){
+    cbox.innerHTML="";if(m!=="shift")base();
+    if(m==="free"){const s=slider(cbox,"Quantity produced",10,90,1,st.qp,v=>v,v=>{st.qp=v;draw()});btn(cbox,"Go to equilibrium",()=>s.set(50))}
+    if(m==="shift"){btn(cbox,"Demand ←",()=>{if(st.aD>5){st.aD-=1.5;st.dD--;draw()}});btn(cbox,"Demand →",()=>{if(st.aD<15){st.aD+=1.5;st.dD++;draw()}});btn(cbox,"Supply ←",()=>{if(st.aS<4.5){st.aS+=1.5;st.dS--;draw()}});btn(cbox,"Supply →",()=>{if(st.aS>-4.5){st.aS-=1.5;st.dS++;draw()}});btn(cbox,"Reset",()=>{base();draw()},"ghost")}
+    if(m==="ceiling")slider(cbox,"Ceiling price",1,9,.25,st.pc,$,v=>{st.pc=v;draw()});
+    if(m==="floor")slider(cbox,"Floor price",1,10,.25,st.pf,$,v=>{st.pf=v;draw()});
+    if(m==="tax"){slider(cbox,"Tax per unit",0,5,.25,st.t,$,v=>{st.t=v;draw()});
+      const piv=(k,v)=>{if(k==="d"){st.bD=v;st.aD=5+v*50}else{st.bS=v;st.aS=5-v*50}draw()};
+      slider(cbox,"Demand: flat ↔ steep",.03,.4,.01,.1,v=>v<.07?"elastic":v>.16?"inelastic":"middle",v=>piv("d",v));
+      slider(cbox,"Supply: flat ↔ steep",.03,.4,.01,.1,v=>v<.07?"elastic":v>.16?"inelastic":"middle",v=>piv("s",v));}
+    if(m==="subsidy")slider(cbox,"Subsidy per unit",0,4,.25,st.s,$,v=>{st.s=v;draw()});
+    if(m==="quota")slider(cbox,"Quota (most that can be sold)",10,60,1,st.qq,v=>v+" units",v=>{st.qq=v;draw()});
+    if(m==="world")slider(cbox,"World price",1,9,.25,st.pw,$,v=>{st.pw=v;draw()});
+    if(m==="tariff")slider(cbox,"Tariff per unit (world price $3)",0,2,.25,st.tf,$,v=>{st.tf=v;draw()});
+    draw();
+  }
+  function draw(){
+    c.clear();const [qe,pe]=eq();const cs0=area([[0,st.aD],[qe,pe],[0,pe]]),ps0=area(psPoly(qe,pe));
+    if(m==="free"){
+      const q=st.qp;
+      if(Math.abs(q-qe)<.5){c.poly([[0,st.aD],[qe,pe],[0,pe]],"cs");c.poly(psPoly(qe,pe),"ps");c.guide(qe,pe);curves();c.dot(qe,pe,"hot");
+        c.lab(8,pe+1.6,"CS","","start");c.lab(8,pe-1.6,"PS","","start");
+        say(sh.msg,"<b>At equilibrium, MB = MC.</b> Every unit worth more than it costs gets made. Total surplus is as big as it gets.","good");
+        rows(sh.out,[["Quantity",n1(qe)],["Price",$(pe)],["CS = ½ × "+n1(qe)+" × "+n1(st.aD-pe),$(cs0)],["PS = ½ × "+n1(qe)+" × "+n1(pe-st.aS),$(ps0)],["Total surplus",$(cs0+ps0),"hi"],["Deadweight loss",$(0)]]);}
+      else{const lo=Math.min(q,qe);c.poly([[0,st.aD],[lo,Pd(lo)],[lo,Ps(lo)],[0,st.aS]],"ts");
+        if(q<qe)c.poly([[q,Pd(q)],[qe,pe],[q,Ps(q)]],"dwl");else c.poly([[qe,pe],[q,Ps(q)],[q,Pd(q)]],"dwl");
+        c.vline(q,"q");curves();c.dot(q,Pd(q),"");c.dot(q,Ps(q),"");c.lab(q,Pd(q),"MB "+$(Pd(q)),"d","start",8,q<qe?-8:14);c.lab(q,Ps(q),"MC "+$(Ps(q)),"s","start",8,q<qe?14:-8);
+        const dwl=.5*Math.abs(q-qe)*Math.abs(Pd(q)-Ps(q));
+        say(sh.msg,q<qe?"<b>Underproduction:</b> MB ("+$(Pd(q))+") > MC ("+$(Ps(q))+"). One more unit would add surplus. The red triangle is lost: deadweight loss.":"<b>Overproduction:</b> MC ("+$(Ps(q))+") > MB ("+$(Pd(q))+"). These extra units cost more than they're worth. The red triangle is deadweight loss.","warn");
+        rows(sh.out,[["Quantity",n1(q)],["MB (height of D)",$(Pd(q))],["MC (height of S)",$(Ps(q))],["Total surplus",$(cs0+ps0-dwl)],["DWL = ½ × "+n1(Math.abs(q-qe))+" × "+n1(Math.abs(Pd(q)-Ps(q))),$(dwl),"dn"]]);}
+      return;}
+    if(m==="shift"){
+      c.fn(q=>10-.1*q,0,100,"old");c.fn(q=>.1*q,0,100,"old");c.dot(50,5,"");
+      const [q1,p1]=[qe,pe];c.guide(q1,p1);curves();c.dot(q1,p1,"hot");
+      const sD=Math.sign(st.dD),sS=Math.sign(st.dS);let t;
+      if(!sD&&!sS)t="Press a button to shift a curve. The faded lines are where we started.";
+      else if(sD&&!sS)t="<b>Demand shift:</b> price and quantity both move the same way demand moved.";
+      else if(!sD&&sS)t="<b>Supply shift:</b> quantity moves with supply; price moves the opposite way.";
+      else if(sD===sS)t="<b>Both shifted the same way:</b> quantity is certain. Price depends on which shift is bigger, so on the exam it's “?”.";
+      else t="<b>Opposite shifts:</b> price is certain. Quantity depends on which shift is bigger, so on the exam it's “?”.";
+      say(sh.msg,t);
+      rows(sh.out,[["Price",$(5)+" → "+$(p1)+" "+arrow(5,p1),p1>5.001?"up":p1<4.999?"dn":""],["Quantity",n1(50)+" → "+n1(q1)+" "+arrow(50,q1),q1>50.01?"up":q1<49.99?"dn":""],["Demand shifts",(st.dD>0?"+":"")+st.dD],["Supply shifts",(st.dS>0?"+":"")+st.dS]]);
+      return;}
+    if(m==="ceiling"||m==="floor"){
+      const p=m==="ceiling"?st.pc:st.pf;const binding=m==="ceiling"?p<pe-1e-9:p>pe+1e-9;
+      if(!binding){c.poly([[0,st.aD],[qe,pe],[0,pe]],"cs");c.poly(psPoly(qe,pe),"ps");c.hline(p,"pd");c.lab(98,p,m==="ceiling"?"Ceiling":"Floor","","end",0,-6);curves();c.dot(qe,pe,"hot");
+        say(sh.msg,"<b>Not binding.</b> A "+(m==="ceiling"?"ceiling above":"floor below")+" the equilibrium price ("+$(pe)+") changes nothing.");
+        rows(sh.out,[["Price",$(pe)],["Quantity traded",n1(qe)],["CS",$(cs0)],["PS",$(ps0)],["DWL",$(0)]]);return;}
+      const qd=Qd(p),qs=Qs(p),qt=Math.min(qd,qs);
+      const csP=m==="ceiling"?[[0,st.aD],[qt,Pd(qt)],[qt,p],[0,p]]:[[0,st.aD],[qt,p],[0,p]];
+      const psP=m==="ceiling"?psPoly(qt,p):(st.aS>=0?[[0,p],[qt,p],[qt,Ps(qt)],[0,st.aS]]:[[0,p],[qt,p],[qt,Ps(qt)],[Qs(0),0],[0,0]]);
+      const dw=[[qt,Pd(qt)],[qe,pe],[qt,Ps(qt)]];
+      c.poly(csP,"cs");c.poly(psP,"ps");c.poly(dw,"dwl");c.hline(p,"pd");
+      c.line([[Math.min(qd,qs),p],[Math.max(qd,qs),p]],"br");curves();c.dot(qt,p,"hot");c.lab((qd+qs)/2,p,m==="ceiling"?"shortage":"surplus","","middle",0,m==="ceiling"?16:-9);
+      const cs=area(csP),ps=area(psP),dwl=area(dw);
+      say(sh.msg,m==="ceiling"?"<b>Binding ceiling → shortage.</b> Buyers want "+n1(qd)+" but sellers offer only "+n1(qs)+". Only "+n1(qt)+" get traded (the short side wins).":"<b>Binding floor → surplus.</b> Sellers offer "+n1(qs)+" but buyers take only "+n1(qd)+". Only "+n1(qt)+" get traded. In a labour market, that gap is unemployment.","warn");
+      rows(sh.out,[["Quantity traded",n1(qt)],["Quantity demanded",n1(qd)],["Quantity supplied",n1(qs)],[m==="ceiling"?"Shortage = Qd − Qs":"Surplus = Qs − Qd",n1(Math.abs(qd-qs)),"dn"],["CS (was "+$(cs0)+")",$(cs)],["PS (was "+$(ps0)+")",$(ps)],["DWL = ½ × "+n1(qe-qt)+" × "+n1(Pd(qt)-Ps(qt)),$(dwl),"dn"]]);return;}
+    if(m==="tax"){
+      const t=st.t,qt=Math.max(0,(st.aD-st.aS-t)/(st.bD+st.bS)),pb=Pd(qt),pr=pb-t;
+      const csP=[[0,st.aD],[qt,pb],[0,pb]],rv=[[0,pb],[qt,pb],[qt,pr],[0,pr]],psP=psPoly(qt,pr),dw=[[qt,pb],[qe,pe],[qt,pr]];
+      c.poly(csP,"cs");c.poly(rv,"rev");c.poly(psP,"ps");c.poly(dw,"dwl");
+      c.fn(q=>Ps(q)+t,0,100,"s2");const ql=Math.min(90,Math.max(2,Qs(11.2-t)));c.lab(ql,Ps(ql)+t,"S + tax","s","end",-6,-4);
+      c.guide(qt,pb);c.guide(qt,pr);curves();c.dot(qt,pb,"hot");c.dot(qt,pr,"");c.dot(qe,pe,"");
+      if(qt>12)c.lab(qt/2,(pb+pr)/2+.2,"Revenue","","middle");
+      const bs=pb-pe,ss=pe-pr,rev=t*qt,dwl=area(dw);
+      say(sh.msg,t>0?"Buyers pay <b>"+Math.round(bs/t*100)+"%</b> of the tax and sellers pay <b>"+Math.round(ss/t*100)+"%</b>. The steeper (less elastic) side pays more.":"Raise the tax to see the wedge.");
+      rows(sh.out,[["Buyers pay",$(pb)+" <small>was "+$(pe)+"</small>"],["Sellers keep",$(pr)],["Quantity",n1(qe)+" → "+n1(qt),"dn"],["Buyers' share",$(bs)],["Sellers' share",$(ss)],["Revenue = "+n1(t)+" × "+n1(qt),$(rev),"hi"],["DWL = ½ × "+n1(t)+" × "+n1(qe-qt),$(dwl),"dn"]]);return;}
+    if(m==="subsidy"){
+      const s=st.s,qt=(st.aD-st.aS+s)/(st.bD+st.bS),pb=Pd(qt),pr=pb+s;
+      const rv=[[0,pr],[qt,pr],[qt,pb],[0,pb]],dw=[[qe,pe],[qt,pr],[qt,pb]];
+      c.poly([[0,st.aD],[qt,pb],[0,pb]],"cs");c.poly(rv,"rev");c.poly(dw,"dwl");
+      c.fn(q=>Ps(q)-s,0,100,"s2");c.lab(Math.min(92,Qs(10)+s*10),10-s,"S − subsidy","s","end",-4,0);
+      c.guide(qt,pb);c.guide(qt,pr);curves();c.dot(qt,pb,"hot");c.dot(qt,pr,"");c.dot(qe,pe,"");
+      say(sh.msg,"<b>Overproduction.</b> At "+n1(qt)+" units, MC ("+$(pr)+") is above MB ("+$(pb)+"). The government pays for a red triangle of waste.","warn");
+      rows(sh.out,[["Buyers pay",$(pb)+" <small>was "+$(pe)+"</small>"],["Sellers receive",$(pr)],["Quantity",n1(qe)+" → "+n1(qt),"up"],["Subsidy cost = "+n1(s)+" × "+n1(qt),$(s*qt)],["DWL = ½ × "+n1(s)+" × "+n1(qt-qe),$(area(dw)),"dn"]]);return;}
+    if(m==="quota"){
+      const qq=st.qq;
+      if(qq>=qe-1e-9){c.poly([[0,st.aD],[qe,pe],[0,pe]],"cs");c.poly(psPoly(qe,pe),"ps");c.vline(qq,"pd");curves();c.dot(qe,pe,"hot");say(sh.msg,"<b>Not binding.</b> The quota is above the equilibrium quantity ("+n1(qe)+").");rows(sh.out,[["Quantity",n1(qe)],["Price",$(pe)],["DWL",$(0)]]);return;}
+      const pb=Pd(qq),mc=Ps(qq),dw=[[qq,pb],[qe,pe],[qq,mc]];
+      c.poly([[0,st.aD],[qq,pb],[0,pb]],"cs");c.poly([[0,pb],[qq,pb],[qq,mc],[0,mc]],"rev");c.poly(psPoly(qq,mc),"ps");c.poly(dw,"dwl");
+      c.vline(qq,"pd");c.lab(qq,11.4,"Quota","","middle");curves();c.dot(qq,pb,"hot");c.dot(qq,mc,"");
+      say(sh.msg,"<b>Underproduction.</b> At the quota, MB ("+$(pb)+") > MC ("+$(mc)+"). The purple gap goes to whoever holds the quota.","warn");
+      rows(sh.out,[["Quantity",n1(qq)],["Buyers pay (MB)",$(pb)],["MC of last unit",$(mc)],["Gap per unit",$(pb-mc)],["DWL = ½ × "+n1(qe-qq)+" × "+n1(pb-mc),$(area(dw)),"dn"]]);return;}
+    if(m==="world"){
+      const pw=st.pw,qd=Qd(pw),qs=Qs(pw);
+      const csP=[[0,st.aD],[qd,pw],[0,pw]],psP=psPoly(qs,pw);
+      c.poly(csP,"cs");c.poly(psP,"ps");
+      if(Math.abs(pw-pe)>1e-6)c.poly(pw<pe?[[qs,pw],[qe,pe],[qd,pw]]:[[qd,pw],[qe,pe],[qs,pw]],"gain");
+      c.hline(pw,"p");c.lab(99,pw,"World price","","end",0,-7);c.line([[Math.min(qd,qs),pw],[Math.max(qd,qs),pw]],"br");
+      curves();c.dot(qd,pw,"");c.dot(qs,pw,"");c.dot(qe,pe,"");
+      const cs=area(csP),ps=area(psP),imp=pw<pe;
+      say(sh.msg,Math.abs(pw-pe)<1e-6?"World price = our price: no trade.":imp?"<b>World price below ours → Canada imports "+n1(qd-qs)+".</b> Consumers gain more than producers lose. The green triangle is the net gain.":"<b>World price above ours → Canada exports "+n1(qs-qd)+".</b> Producers gain more than consumers lose. The green triangle is the net gain.","good");
+      rows(sh.out,[[imp?"Imports = Qd − Qs":"Exports = Qs − Qd",n1(Math.abs(qd-qs)),"hi"],["Domestic Qd",n1(qd)],["Domestic Qs",n1(qs)],["CS "+$(cs0)+" →",$(cs),cs>cs0?"up":"dn"],["PS "+$(ps0)+" →",$(ps),ps>ps0?"up":"dn"],["Net gain",$(cs+ps-cs0-ps0),"up"]]);return;}
+    if(m==="tariff"){
+      const pw=st.pw=3,pt=pw+st.tf,qd0=Qd(pw),qs0=Qs(pw),qd1=Qd(pt),qs1=Qs(pt);
+      const d1=[[qs0,pw],[qs1,pt],[qs1,pw]],d2=[[qd1,pt],[qd0,pw],[qd1,pw]];
+      c.poly([[0,st.aD],[qd1,pt],[0,pt]],"cs");c.poly(psPoly(qs1,pt),"ps");c.poly([[qs1,pt],[qd1,pt],[qd1,pw],[qs1,pw]],"rev");c.poly(d1,"dwl");c.poly(d2,"dwl");
+      c.hline(pw,"pd");c.hline(pt,"p");c.lab(99,pw,"World $3","","end",0,14);c.lab(99,pt,"World + tariff","","end",0,-7);
+      curves();c.dot(qs1,pt,"");c.dot(qd1,pt,"");
+      say(sh.msg,"The tariff raises our price by the tariff. Imports shrink from both ends: we make more and buy less. The two red triangles are DWL.");
+      rows(sh.out,[["Price in Canada",$(pt)],["Imports",n1(qd0-qs0)+" → "+n1(qd1-qs1),"dn"],["Domestic production",n1(qs0)+" → "+n1(qs1),"up"],["Domestic consumption",n1(qd0)+" → "+n1(qd1),"dn"],["Tariff revenue = "+n1(st.tf)+" × "+n1(qd1-qs1),$(st.tf*(qd1-qs1)),"hi"],["DWL (two triangles)",$(area(d1)+area(d2)),"dn"]]);return;}
+  }
+  build();tasks(sh.box,o.tasks);
+};
+
+/* ---------------- FIRM: cost curves and market structures ---------------- */
+LABS.firm=function(host,o){
+  const modes=o.modes||["cost","pc","mono","ppd","mc"];
+  const NAMES={cost:"Cost curves",pc:"Perfect competition",mono:"Monopoly",ppd:"Perfect price discrimination",mc:"Monopolistic competition"};
+  const sh=shell(host,o.title||(modes.length>2?"The firm graph: every market structure uses MR = MC":"Firm lab"));
+  let m=o.m||modes[0];let FC=20,vk=1;
+  const AVC=q=>vk*(10-2*q+.2*q*q),MC=q=>vk*(10-4*q+.6*q*q),AFC=q=>FC/q,ATC=q=>AVC(q)+AFC(q);
+  const minOf=f=>{let bq=1,bv=1e9;for(let q=.5;q<=10;q+=.005){const v=f(q);if(v<bv){bv=v;bq=q}}return [bq,bv]};
+  const st={q:4,p:12,mq:3,dq:4,ent:0};
+  if(modes.length>1)seg(sh.ctl,modes.map(k=>[k,NAMES[k]]),m,v=>{m=v;build()});
+  const cbox=el("div","ctl2");sh.ctl.appendChild(cbox);
+  const c=chart(sh.fig,{xmax:10,ymax:20,xt:[0,2,4,6,8,10],yt:[0,4,8,12,16,20],yf:v=>"$"+v,aria:"Cost curve graph"});
+  function costCurves(withAFC){
+    if(withAFC)c.fn(AFC,1,10,"afc");c.fn(AVC,.3,10,"avc");c.fn(ATC,.9,10,"atc");c.fn(MC,.2,10,"mc");
+    c.lab(9.4,MC(9.4)>19?18.6:MC(9.4),"MC","mc","end",-14,0);c.lab(9.9,ATC(9.9),"ATC","atc","end",0,-8);c.lab(9.9,AVC(9.9),"AVC","avc","end",0,14);
+    if(withAFC)c.lab(9.9,AFC(9.9),"AFC","afc","end",0,-6);
+  }
+  let pcS=null,moS=null,ppS=null,mcS=null;
+  function build(){
+    cbox.innerHTML="";FC=20;vk=1;
+    if(m==="cost"){slider(cbox,"Output Q",1,10,.1,st.q,v=>v.toFixed(1),v=>{st.q=v;draw()});
+      const r=btn(cbox,"Rent up (+$20 fixed)",()=>{FC=FC===20?40:20;r.classList.toggle("pri",FC===40);draw()});
+      const w=btn(cbox,"Wages up (+30%)",()=>{vk=vk===1?1.3:1;w.classList.toggle("pri",vk!==1);draw()});}
+    if(m==="pc"){pcS=slider(cbox,"Market price",2,16,.25,st.p,$,v=>{st.p=v;draw()});
+      btn(cbox,"Long run →",()=>{const t=minOf(ATC)[1];animate(pcS,st.p,Math.round(t*100)/100)});}
+    if(m==="mono"){moS=slider(cbox,"Quantity the monopoly picks",1,9,.1,st.mq,v=>v.toFixed(1),v=>{st.mq=v;draw()});btn(cbox,"Jump to MR = MC",()=>animate(moS,st.mq,5))}
+    if(m==="ppd"){ppS=slider(cbox,"Quantity",1,9,.1,st.dq,v=>v.toFixed(1),v=>{st.dq=v;draw()});btn(cbox,"Jump to P = MC",()=>animate(ppS,st.dq,6.67))}
+    if(m==="mc"){mcS=slider(cbox,"New firms entering",0,100,1,st.ent,v=>v+"%",v=>{st.ent=v;draw()});btn(cbox,"Short run",()=>animate(mcS,st.ent,0),"ghost");btn(cbox,"Long run →",()=>animate(mcS,st.ent,100))}
+    draw();
+  }
+  function animate(s,from,to){const steps=22;let i=0;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce){s.set(to);return}const t=setInterval(()=>{i++;s.set(from+(to-from)*i/steps);if(i>=steps)clearInterval(t)},22)}
+  function draw(){
+    c.clear();
+    if(m==="cost"){
+      const q=st.q,[qa,va]=minOf(AVC),[qt,vt]=minOf(ATC);
+      costCurves(true);c.vline(q,"q");[["avc",AVC(q)],["atc",ATC(q)],["mc",MC(q)],["afc",AFC(q)]].forEach(([k,v])=>c.dot(q,v,""));
+      c.dot(qa,va,"hot");c.dot(qt,vt,"hot");c.lab(qa,va,"min AVC","sm","middle",0,18);c.lab(qt,vt,"min ATC","sm","start",6,-8);
+      const a=ATC(q),mc=MC(q);let t;
+      if(Math.abs(mc-a)<.12)t="<b>MC = ATC</b>, so ATC is at its lowest point right here.";
+      else if(mc<a)t="<b>MC ("+$(mc)+") is below ATC ("+$(a)+")</b>, so making one more unit pulls the average DOWN.";
+      else t="<b>MC ("+$(mc)+") is above ATC ("+$(a)+")</b>, so one more unit pushes the average UP.";
+      if(FC!==20||vk!==1)t+="<br>"+(FC!==20&&vk===1?"Rent is a fixed cost: only AFC and ATC moved. MC and AVC stayed put.":vk!==1&&FC===20?"Wages are a variable cost: AVC, ATC and MC all moved up.":"Both changed: every curve except AFC rose from wages; AFC and ATC rose from rent.");
+      say(sh.msg,t);
+      rows(sh.out,[["Fixed cost",$(FC)],["Variable cost = AVC × Q",$(AVC(q)*q)],["Total cost",$(FC+AVC(q)*q)],["AFC = FC ÷ Q",$(AFC(q))],["AVC",$(AVC(q))],["ATC = AFC + AVC",$(a),"hi"],["MC",$(mc)]]);return;}
+    if(m==="pc"){
+      const P=st.p,[qa,va]=minOf(AVC),[qt,vt]=minOf(ATC);
+      c.fn(MC,qa,10,"sup");costCurves(false);c.hline(P,"p");c.lab(.2,P,"P = MR = D","","start",0,-7);
+      c.dot(qa,va,"");c.lab(qa,va,"shutdown point","sm","middle",0,18);c.dot(qt,vt,"");c.lab(qt,vt,"break-even","sm","start",8,16);
+      let q=0,prof=-FC,t,kind="";
+      if(P<va-1e-9){t="<b>Shut down.</b> The price ("+$(P)+") is below min AVC ("+$(va)+"). Every unit would add to the loss, so make nothing and lose only the fixed cost ($20).";kind="warn"}
+      else{q=(4+Math.sqrt(Math.max(0,16-2.4*(10-P))))/1.2;const a=ATC(q);prof=(P-a)*q;
+        c.poly([[0,P],[q,P],[q,a],[0,a]],prof>=0?"profit":"loss");c.guide(q,P);c.dot(q,P,"hot");
+        if(Math.abs(P-vt)<.06){t="<b>Break even.</b> P = MC = min ATC. Zero economic profit. This is the long-run equilibrium.";kind="good"}
+        else if(P>vt){t="<b>Economic profit.</b> P > ATC. In the long run new firms enter, supply shifts right and the price falls. Try “Long run”.";kind="good"}
+        else{t="<b>Loss, but stay open.</b> P is above AVC ("+$(AVC(q))+"), so producing covers all variable cost plus part of the fixed cost. Shutting down would lose all $20.";kind="warn"}}
+      say(sh.msg,t,kind);
+      rows(sh.out,[["Price = MR",$(P)],["Q where P = MC",q?q.toFixed(2):"0 (shut down)"],["ATC at that Q",q?$(ATC(q)):"–"],["AVC at that Q",q?$(AVC(q)):"–"],["Profit = (P − ATC) × Q",$(prof),prof>=0?"up":"dn"],["Min AVC (shutdown)",$(va)],["Min ATC (break-even)",$(vt)]]);return;}
+    const D=q=>20-1.5*q,MR=q=>20-3*q;
+    if(m==="mono"){
+      const q=st.mq,P=D(q),a=ATC(q),mr=MR(q),mc=MC(q),prof=(P-a)*q;
+      c.poly([[0,P],[q,P],[q,a],[0,a]],prof>=0?"profit":"loss");
+      if(Math.abs(q-5)<.06){const pts=[];for(let x=5;x<=6.667;x+=.05)pts.push([x,D(x)]);for(let x=6.667;x>=5;x-=.05)pts.push([x,MC(x)]);c.poly(pts,"dwl")}
+      c.fn(D,0,10,"d");c.fn(MR,0,6.8,"mr");c.fn(MC,.2,10,"mc");c.fn(ATC,.9,10,"atc");
+      c.lab(9.6,D(9.6),"D","d","end",0,-8);c.lab(6.4,MR(6.4),"MR","mr","start",6,0);c.lab(8.6,Math.min(19,MC(8.6)),"MC","mc","end",-12,0);c.lab(9.9,ATC(9.9),"ATC","atc","end",0,14);
+      c.vline(q,"q");c.dot(q,P,"hot");c.dot(q,mr,"");c.dot(q,mc,"");c.guide(q,P);
+      let t;if(Math.abs(mr-mc)<.2)t="<b>MR = MC.</b> Best quantity. Now read the price UP on the demand curve: "+$(P)+". The red sliver is the deadweight loss compared with competition (Q 6.67).";
+      else if(mr>mc)t="<b>MR ("+$(mr)+") > MC ("+$(mc)+").</b> The next unit adds more revenue than cost. Make more.";
+      else t="<b>MR ("+$(mr)+") < MC ("+$(mc)+").</b> The last unit cost more than it brought in. Make less.";
+      say(sh.msg,t,Math.abs(mr-mc)<.2?"good":"");
+      rows(sh.out,[["Quantity",q.toFixed(1)],["Price (from demand)",$(P),"hi"],["MR",$(mr)],["MC",$(mc)],["ATC",$(a)],["Profit = (P − ATC) × Q",$(prof),prof>=0?"up":"dn"],["Competitive outcome","Q 6.67 at $10.00"]]);return;}
+    if(m==="ppd"){
+      const q=st.dq,P=D(q),tr=20*q-.75*q*q,tc=FC+AVC(q)*q,prof=tr-tc;
+      const pts=[[0,0],[0,20]];for(let x=0;x<=q;x+=.05)pts.push([x,D(x)]);pts.push([q,D(q)],[q,0]);c.poly(pts,"cs");
+      c.fn(D,0,10,"d");c.fn(MC,.2,10,"mc");c.fn(ATC,.9,10,"atc");
+      c.lab(9.6,D(9.6),"D = MR","d","end",0,-8);c.lab(8.6,Math.min(19,MC(8.6)),"MC","mc","end",-12,0);c.lab(9.9,ATC(9.9),"ATC","atc","end",0,14);
+      c.vline(q,"q");c.dot(q,P,"hot");c.dot(q,MC(q),"");c.lab(q/2,4,"TR = area under D","","middle");
+      const at=Math.abs(P-MC(q))<.2;
+      say(sh.msg,at?"<b>P = MC at 6.67 units.</b> Each buyer paid their maximum, so CS = 0. But the quantity is efficient: no deadweight loss.":P>MC(q)?"The next buyer would pay "+$(P)+", more than MC ("+$(MC(q))+"). Each sale doesn't lower other prices, so MR = P. Sell more.":"The last unit's price ("+$(P)+") is below its MC. Sell less.",at?"good":"");
+      rows(sh.out,[["Quantity",q.toFixed(2)],["Price of the last unit = MR",$(P)],["MC",$(MC(q))],["TR = area under demand",$(tr)],["Profit",$(prof),prof>=0?"up":"dn"],["Consumer surplus",$(0)],["Single-price profit was","$17.50 at Q = 5"]]);return;}
+    if(m==="mc"){
+      const sh0=st.ent/100;let ALR=1e9;for(let x=1;x<=10;x+=.002)ALR=Math.min(ALR,ATC(x)+1.5*x);
+      const A=20-(20-ALR)*sh0,Dm=x=>A-1.5*x,MRm=x=>A-3*x;
+      const q=(1+Math.sqrt(Math.max(0,1-2.4*(10-A))))/1.2,P=Dm(q),a=ATC(q),prof=(P-a)*q,[qt,vt]=minOf(ATC);
+      if(sh0>0)c.fn(D,0,10,"old");
+      c.poly([[0,P],[q,P],[q,a],[0,a]],prof>=-.05?"profit":"loss");
+      c.fn(Dm,0,10,"d");c.fn(MRm,0,A/3,"mr");c.fn(MC,.2,10,"mc");c.fn(ATC,.9,10,"atc");
+      c.lab(9.6,Dm(9.6),"D","d","end",0,-8);c.lab(A/3-.3,MRm(A/3-.3),"MR","mr","start",6,-4);c.lab(8.6,Math.min(19,MC(8.6)),"MC","mc","end",-12,0);c.lab(9.9,ATC(9.9),"ATC","atc","end",0,14);
+      c.guide(q,P);c.dot(q,P,"hot");
+      const lr=st.ent>=99.5;
+      if(lr){c.line([[q,.35],[qt,.35]],"br");c.lab((q+qt)/2,.35,"excess capacity","","middle",0,-8);c.dot(qt,vt,"")}
+      say(sh.msg,lr?"<b>Long run:</b> demand just touches ATC, so P = ATC and profit is zero. The firm makes "+q.toFixed(2)+", less than the "+qt.toFixed(2)+" that would minimize ATC: that gap is excess capacity. P > MC is the markup.":sh0===0?"<b>Short run:</b> acts like a small monopoly. MR = MC at "+q.toFixed(1)+", price from demand, profit "+$(prof)+". That profit attracts new firms.":"New firms take customers: this firm's demand shifts LEFT. Profit shrinks to "+$(prof)+".",lr?"good":"");
+      rows(sh.out,[["Quantity (MR = MC)",q.toFixed(2)],["Price (from demand)",$(P)],["ATC",$(a)],["Profit",$(Math.abs(prof)<.05?0:prof),prof>0.05?"up":""],["Markup = P − MC",$(P-MC(q))],["Excess capacity",lr?(qt-q).toFixed(2)+" units":"–"]]);return;}
+  }
+  build();tasks(sh.box,o.tasks);
+};
+
+/* ---------------- NATURAL MONOPOLY REGULATION ---------------- */
+LABS.natreg=function(host,o){
+  const sh=shell(host,"Regulating a natural monopoly");
+  let m="un";seg(sh.ctl,[["un","Unregulated"],["mc","MC pricing"],["ac","AC pricing"]],m,v=>{m=v;draw()});
+  const c=chart(sh.fig,{xmax:20,ymax:20,xt:[0,4,8,12,16,20],yt:[0,4,8,12,16,20],yf:v=>"$"+v,aria:"Natural monopoly graph"});
+  const D=q=>20-q,MR=q=>20-2*q,MC=4,ATC=q=>4+30/q;
+  function draw(){
+    c.clear();const pts={un:[8,12],mc:[16,4],ac:[(16+Math.sqrt(136))/2,20-(16+Math.sqrt(136))/2]};const [q,P]=pts[m];const a=ATC(q),prof=(P-a)*q;
+    if(m!=="ac")c.poly([[0,P],[q,P],[q,a],[0,a]],prof>=0?"profit":"loss");
+    if(q<15.99)c.poly([[q,D(q)],[16,4],[q,4]],"dwl");
+    c.fn(D,0,20,"d");c.fn(MR,0,10,"mr");c.hline(MC,"mc");c.fn(ATC,1.9,20,"atc");
+    c.lab(19.5,D(19.5),"D","d","end",0,-8);c.lab(9.5,MR(9.5),"MR","mr","start",6,0);c.lab(19.8,4,"MC","mc","end",0,-7);c.lab(19.8,ATC(19.8),"ATC","atc","end",0,-8);
+    c.guide(q,P);c.dot(q,P,"hot");
+    const T={un:"<b>Unregulated:</b> MR = MC at 8 units, price $12 from demand. Big profit, and a deadweight loss (red).",mc:"<b>MC pricing:</b> P = MC = $4 gives the efficient 16 units, no DWL. But ATC ("+$(a)+") is above the price, so the firm LOSES money and needs a subsidy.",ac:"<b>AC pricing:</b> P = ATC, so the firm breaks even (zero economic profit). Output is close to efficient, with a small DWL."};
+    say(sh.msg,T[m],m==="mc"?"warn":m==="ac"?"good":"");
+    rows(sh.out,[["Quantity",q.toFixed(2)],["Price",$(P)],["ATC",$(a)],["Profit",$(Math.abs(prof)<.01?0:prof),prof>.01?"up":prof<-.01?"dn":""],["Deadweight loss",$(.5*(16-q)*(D(q)-4))]]);
+  }
+  draw();tasks(sh.box,o.tasks);
+};
+
+/* ---------------- PRODUCTION: MP and AP ---------------- */
+LABS.prod=function(host,o){
+  const sh=shell(host,"Marginal and average product");
+  const TP=[0,10,30,90,132,150],MP=[0,10,20,60,42,18],AP=[0,10,15,30,33,30];let L=3;
+  const cbox=el("div","ctl2");sh.ctl.appendChild(cbox);slider(cbox,"Workers",1,5,1,L,v=>v,v=>{L=v;draw()});
+  const c=chart(sh.fig,{xmax:5.6,ymax:70,xt:[0,1,2,3,4,5],yt:[0,10,20,30,40,50,60,70],xl:"Workers",yl:"Output per worker",aria:"Marginal and average product"});
+  function draw(){
+    c.clear();
+    for(let i=1;i<=5;i++)E("rect",{x:c.X(i-.38),y:c.Y(MP[i]),width:c.X(.76)-c.X(0),height:c.Y(0)-c.Y(MP[i]),class:i===L?"bar-b":"bar-a",rx:3},c.g);
+    c.line([1,2,3,4,5].map(i=>[i,AP[i]]),"atc");[1,2,3,4,5].forEach(i=>c.dot(i,AP[i],i===L?"hot":""));
+    c.lab(5.05,AP[5],"AP","atc","start",4,0);c.lab(L,MP[L],"MP "+MP[L],"","middle",0,-8);
+    const rising=L>1&&MP[L]>MP[L-1];
+    say(sh.msg,(L===1?"The first worker adds 10.":rising?"<b>MP is rising</b> (workers specialize), so MC is falling.":"<b>Diminishing marginal returns:</b> MP is falling, so MC is rising.")+" "+(MP[L]>AP[L-1]&&L>1?"MP is above the old AP, so AP goes UP.":L>1?"MP is below the old AP, so AP goes DOWN.":""));
+    rows(sh.out,[["Total product",TP[L]],["MP of worker "+L+" = "+TP[L]+" − "+TP[L-1],MP[L],"hi"],["AP = "+TP[L]+" ÷ "+L,AP[L]],["MC = $10 wage ÷ MP",$(10/MP[L])]]);
+  }
+  draw();tasks(sh.box,o.tasks);
+};
+
+/* ---------------- GAME THEORY: payoff matrix ---------------- */
+LABS.game=function(host,o){
+  const box=el("div","lab");box.appendChild(el("div","lab-h","Payoff matrix: find the Nash equilibrium"));host.appendChild(box);
+  const P={pd:{n:"Price war",a:["Cooperate","Cheat"],v:[[[30,30],[10,40]],[[40,10],[20,20]]]},two:{n:"Two equilibria",a:["Cooperate","Cheat"],v:[[[30,30],[10,25]],[[25,10],[20,20]]]},bid:{n:"Sealed bids",a:["Bid $100","Bid $180"],v:[[[50,50],[100,0]],[[0,100],[90,90]]]}};
+  let cur="pd",G=JSON.parse(JSON.stringify(P.pd));
+  const ctl=el("div","ctl");box.appendChild(ctl);seg(ctl,Object.keys(P).map(k=>[k,P[k].n]),cur,k=>{cur=k;G=JSON.parse(JSON.stringify(P[k]));render()});
+  ctl.appendChild(el("div","muted","Type your own numbers into any cell. Format: (A's payoff, B's payoff)."));
+  const tw=el("div","tw");box.appendChild(tw);const msg=el("div","msg");box.appendChild(msg);
+  function render(){
+    const v=G.v,s=G.a;let h="<table class='grid'><tr><th></th><th>B: "+s[0]+"</th><th>B: "+s[1]+"</th></tr>";
+    for(let r=0;r<2;r++){h+="<tr><th>A: "+s[r]+"</th>";for(let k=0;k<2;k++)h+="<td data-r='"+r+"' data-c='"+k+"'><div class='cellp'>(<input type='number' id='g-"+r+k+"a-"+(++IID)+"' data-r='"+r+"' data-c='"+k+"' data-p='0' value='"+v[r][k][0]+"' aria-label='A payoff'>, <input type='number' id='g-"+r+k+"b-"+(++IID)+"' data-r='"+r+"' data-c='"+k+"' data-p='1' value='"+v[r][k][1]+"' aria-label='B payoff'>)</div></td>";h+="</tr>"}
+    tw.innerHTML=h+"</table>";tw.querySelectorAll("input").forEach(i=>i.addEventListener("input",()=>{const n=parseFloat(i.value);if(!isNaN(n)){G.v[+i.dataset.r][+i.dataset.c][+i.dataset.p]=n;analyze()}}));analyze();
+  }
+  function analyze(){
+    const v=G.v,s=G.a,lines=[];const bA=[[],[]],bB=[[],[]];
+    for(let k=0;k<2;k++){const a0=v[0][k][0],a1=v[1][k][0];bA[k]=a0>a1?[0]:a1>a0?[1]:[0,1];lines.push("If B plays <b>"+s[k]+"</b>: A gets "+a0+" ("+s[0]+") vs "+a1+" ("+s[1]+") → A picks <b>"+(bA[k].length>1?"either":s[bA[k][0]])+"</b>.")}
+    for(let r=0;r<2;r++){const b0=v[r][0][1],b1=v[r][1][1];bB[r]=b0>b1?[0]:b1>b0?[1]:[0,1];lines.push("If A plays <b>"+s[r]+"</b>: B gets "+b0+" ("+s[0]+") vs "+b1+" ("+s[1]+") → B picks <b>"+(bB[r].length>1?"either":s[bB[r][0]])+"</b>.")}
+    const nash=[];tw.querySelectorAll("td[data-r]").forEach(td=>{const r=+td.dataset.r,k=+td.dataset.c;const ia=td.querySelector("[data-p='0']"),ib=td.querySelector("[data-p='1']");ia.classList.toggle("best",bA[k].includes(r));ib.classList.toggle("best",bB[r].includes(k));const n=bA[k].includes(r)&&bB[r].includes(k);td.classList.toggle("nash",n);const old=td.querySelector(".nashtag");if(old)old.remove();if(n){nash.push("("+s[r]+", "+s[k]+")");td.appendChild(el("span","nashtag","NASH"))}});
+    const domA=bA[0].length===1&&bA[1].length===1&&bA[0][0]===bA[1][0]?s[bA[0][0]]:null,domB=bB[0].length===1&&bB[1].length===1&&bB[0][0]===bB[1][0]?s[bB[0][0]]:null;
+    let pd="";if(nash.length===1&&domA&&domB){const r=s.indexOf(domA),k=s.indexOf(domB);const other=[1-r,1-k];if(v[other[0]][other[1]][0]>v[r][k][0]&&v[other[0]][other[1]][1]>v[r][k][1])pd="<br><b>Prisoners' dilemma:</b> both would be better off at ("+s[other[0]]+", "+s[other[1]]+"), but each is tempted to switch.";}
+    msg.innerHTML=lines.join("<br>")+"<br><br>Dominant strategy for A: <b>"+(domA||"none")+"</b>. For B: <b>"+(domB||"none")+"</b>.<br>Nash equilibrium: <b>"+(nash.join(" and ")||"none in pure strategies")+"</b>."+pd;
+  }
+  render();tasks(box,o.tasks);
+};
+
+/* ---------------- EXTERNALITIES ---------------- */
+LABS.ext=function(host,o){
+  const sh=shell(host,"Externality lab");let type="neg",pol=false,e=2;
+  seg(sh.ctl,[["neg","Negative (pollution)"],["pos","Positive (education)"]],type,v=>{type=v;polB.textContent=type==="neg"?"Add Pigovian tax":"Add subsidy";draw()});
+  const cbox=el("div","ctl2");sh.ctl.appendChild(cbox);slider(cbox,"External cost or benefit per unit",0,4,.25,e,$,v=>{e=v;draw()});
+  const polB=btn(cbox,"Add Pigovian tax",()=>{pol=!pol;polB.classList.toggle("pri",pol);draw()});
+  const c=chart(sh.fig,{xmax:100,ymax:12,xt:[0,20,40,60,80,100],yt:[0,2,4,6,8,10,12],yf:v=>"$"+v,aria:"Externality graph"});
+  const MB=q=>10-.1*q,MPC=q=>.1*q;
+  function draw(){
+    c.clear();const qm=50,neg=type==="neg";const qe=neg?(10-e)/.2:(10+e)/.2;const qa=pol?qe:qm;
+    let dw=null;if(!pol&&e>0)dw=neg?[[qe,MB(qe)],[qm,MPC(qm)+e],[qm,MB(qm)]]:[[qm,MB(qm)+e],[qe,MPC(qe)],[qm,MPC(qm)]];
+    if(dw)c.poly(dw,"dwl");
+    c.fn(MB,0,100,"d");c.fn(MPC,0,100,"s");
+    if(neg){c.fn(q=>MPC(q)+e,0,100,"mc");c.lab(Math.min(92,(11.3-e)/.1),11.3,"MSC = MPC + external cost","mc","end",-4,0)}else{c.fn(q=>MB(q)+e,0,100,"mr");c.lab(Math.min(96,(10+e-.8)/.1),.8,"MSB = MB + external benefit","mr","end",0,-6)}
+    c.lab(96,MB(96),"MB","d","end",0,-8);c.lab(98,MPC(98),"MPC","s","end",0,14);
+    c.dot(qm,5,"");c.lab(qm,5,"market","sm","start",8,16);const pe=neg?MB(qe):MPC(qe);c.dot(qe,pe,"hot");c.lab(qe,pe,"efficient","sm","middle",0,-10);
+    if(pol)c.vline(qa,"q");
+    const d=dw?area(dw):0;
+    say(sh.msg,e===0?"No external effect: the market is efficient.":pol?"<b>Fixed.</b> A "+(neg?"tax":"subsidy")+" of "+$(e)+" per unit makes buyers and sellers face the full social "+(neg?"cost":"benefit")+". The market lands on the efficient "+n1(qe)+" units.":neg?"<b>Too much.</b> The market ignores the "+$(e)+" external cost and makes "+qm+" units. The efficient amount is "+n1(qe)+" (where MB = MSC).":"<b>Too little.</b> Buyers ignore the "+$(e)+" external benefit. The market makes "+qm+"; efficient is "+n1(qe)+" (where MSB = MC).",pol||e===0?"good":"warn");
+    rows(sh.out,[["Market quantity (MB = MPC)",n1(qa)],["Efficient quantity",n1(qe),"hi"],[neg?"Over-production":"Under-production",n1(pol?0:Math.abs(qm-qe))],["Deadweight loss",$(d),d>0?"dn":""],["Fix",(neg?"Tax ":"Subsidy ")+$(e)+"/unit"]]);
+  }
+  draw();tasks(sh.box,o.tasks);
+};
+
+/* ---------------- PUBLIC GOODS ---------------- */
+LABS.pub=function(host,o){
+  const sh=shell(host,"Public good: add benefits vertically");let q=30;
+  const cbox=el("div","ctl2");sh.ctl.appendChild(cbox);const s=slider(cbox,"Quantity (e.g. streetlights)",0,100,1,q,v=>v,v=>{q=v;draw()});btn(cbox,"Jump to best amount",()=>s.set(64));
+  const c=chart(sh.fig,{xmax:100,ymax:20,xt:[0,20,40,60,80,100],yt:[0,4,8,12,16,20],yf:v=>"$"+v,yl:"Marginal benefit / cost ($)",aria:"Public good graph"});
+  const A=x=>4-.04*x,B=x=>6-.06*x,C=x=>8-.08*x,S=x=>A(x)+B(x)+C(x),MC=x=>2+.07*x;
+  function draw(){
+    c.clear();const a=A(q),b=B(q),cc=C(q),w=c.X(3)-c.X(0);
+    [[0,a,"bar-a"],[a,a+b,"bar-b"],[a+b,a+b+cc,"bar-c"]].forEach(([lo,hi,k])=>{if(hi>lo)E("rect",{x:c.X(q)-w/2,y:c.Y(hi),width:w,height:c.Y(lo)-c.Y(hi),class:k},c.g)});
+    c.fn(A,0,100,"old");c.fn(B,0,100,"old");c.fn(C,0,100,"old");c.fn(S,0,100,"d");c.fn(MC,0,100,"mc");
+    c.lab(2,A(2),"MB A","sm","start",0,14);c.lab(2,C(2),"MB C","sm","start",0,-6);c.lab(2,S(2),"Total MB","d","start",4,-6);c.lab(96,MC(96),"MC","mc","end",0,-8);
+    c.dot(q,S(q),"hot");c.dot(q,MC(q),"");c.dot(64,MC(64),"");
+    const sm=S(q),mc=MC(q);
+    say(sh.msg,Math.abs(sm-mc)<.15?"<b>Total MB = MC.</b> This is the efficient amount.":sm>mc?"<b>Total MB ("+$(sm)+") > MC ("+$(mc)+").</b> Society values one more unit more than it costs. Provide more.":"<b>MC ("+$(mc)+") > total MB ("+$(sm)+").</b> Too much. Provide less.",Math.abs(sm-mc)<.15?"good":"");
+    rows(sh.out,[["Person A's MB",$(a)],["Person B's MB",$(b)],["Person C's MB",$(cc)],["Total MB (stacked bar)",$(sm),"hi"],["MC",$(mc)]]);
+  }
+  draw();tasks(sh.box,o.tasks);
+};
+
+/* ---------------- LABOUR MARKETS ---------------- */
+LABS.labour=function(host,o){
+  const sh=shell(host,"Labour market lab");let m="comp",w=11,r=200;
+  seg(sh.ctl,[["comp","Competitive"],["min","Minimum wage / union"],["entry","Limit entry"],["mono","Monopsony"]],m,v=>{m=v;build()});
+  const cbox=el("div","ctl2");sh.ctl.appendChild(cbox);
+  const c=chart(sh.fig,{xmax:1200,ymax:30,xt:[0,200,400,600,800,1000,1200],yt:[0,5,10,15,20,25,30],yf:v=>"$"+v,xl:"Workers",yl:"Wage ($/hour)",aria:"Labour market graph"});
+  const Dw=L=>50-L/20,Sw=L=>L/40-10,Ld=x=>1000-20*x,Ls=x=>400+40*x;
+  function build(){cbox.innerHTML="";if(m==="min")slider(cbox,"Wage floor",10,20,.5,w,$,v=>{w=v;draw()});if(m==="entry")slider(cbox,"Workers kept out",0,400,50,r,v=>v,v=>{r=v;draw()});draw()}
+  function base(){c.fn(Dw,0,1200,"d");c.lab(1150,Dw(1150),"Demand (MRP)","d","end",0,-8)}
+  function sup(cls){c.fn(Sw,400,1200,cls||"s");if(!cls)c.lab(1180,Sw(1180),"Supply","s","end",0,14)}
+  function draw(){
+    c.clear();
+    if(m==="comp"){base();sup();c.guide(800,10);c.dot(800,10,"hot");say(sh.msg,"Wage and employment are set where labour demand meets labour supply.");rows(sh.out,[["Wage",$(10)],["Employment","800"]]);return}
+    if(m==="min"){base();sup();const d=Ld(w),s=Ls(w);c.hline(w,"pd");c.line([[d,w],[s,w]],"br");c.dot(d,w,"hot");c.dot(800,10,"");c.lab((d+s)/2,w,"unemployed","","middle",0,-9);
+      say(sh.msg,w<=10?"At or below $10 the floor doesn't bind.":"<b>Jobs come from DEMAND:</b> firms hire "+n0(d)+". "+n0(s)+" want to work, so "+n0(s-d)+" are unemployed. A union that wins this wage has the same effect.",w>10?"warn":"");
+      rows(sh.out,[["Wage",$(w)],["Jobs (labour demanded)",n0(Math.min(d,800)),"hi"],["Change in jobs vs 800",(w>10?"−":"")+n0(Math.max(0,800-d)),w>10?"dn":""],["Want to work (supplied)",n0(Math.max(s,800))],["Unemployed",n0(Math.max(0,s-d)),"dn"]]);return}
+    if(m==="entry"){base();sup("old");const S2=L=>(L-400+r)/40;c.fn(S2,Math.max(0,400-r),1200,"s");c.lab(1180,S2(1180)>29?28:S2(1180),"Supply (fewer allowed in)","s","end",0,14);
+      const w2=(600+r)/60,L2=Ld(w2);c.guide(L2,w2);c.dot(L2,w2,"hot");c.dot(800,10,"");
+      say(sh.msg,"Supply shifts LEFT: wages rise inside the profession to "+$(w2)+". The "+r+" people kept out look for other work, pushing wages DOWN in those other markets.");
+      rows(sh.out,[["Wage in the profession",$(w2),"up"],["Employment",n0(L2),"dn"],["Wages in other markets","fall","dn"]]);return}
+    if(m==="mono"){base();sup();c.fn(L=>L/20-10,200,800,"mc");c.lab(790,29,"MCL","mc","end",-4,0);
+      c.dot(600,20,"");c.dot(600,5,"hot");c.dot(800,10,"");c.guide(600,20);c.line([[600,20],[600,5]],"br");
+      c.lab(600,20,"① MCL = MRP","","start",8,-6);c.lab(600,5,"② wage from supply","","start",8,14);c.lab(800,10,"competitive","sm","start",8,-6);
+      say(sh.msg,"<b>Step 1:</b> hire where MCL = MRP → 600 workers. <b>Step 2:</b> drop DOWN to the supply curve: 600 people will work for $5. Lower wage AND fewer jobs than the competitive $10 and 800.","warn");
+      rows(sh.out,[["Employment","600 (vs 800)","dn"],["Wage (from supply)","$5.00 (vs $10.00)","dn"],["MCL at 600",$(20)],["MCL vs supply","MCL is ABOVE supply"]]);return}
+  }
+  build();tasks(sh.box,o.tasks);
+};
+
+/* ---------------- PPF ---------------- */
+LABS.ppf=function(host,o){
+  const sh=shell(host,"Production possibilities frontier");let shape="bow",x=3,probe=null;
+  seg(sh.ctl,[["bow","Bowed out"],["line","Straight line"]],shape,v=>{shape=v;draw()});
+  const cbox=el("div","ctl2");sh.ctl.appendChild(cbox);slider(cbox,"Food produced",0,9,1,x,v=>v,v=>{x=v;draw()});
+  cbox.appendChild(el("span","muted","Tap the graph to test a point."));
+  const c=chart(sh.fig,{xmax:11,ymax:22,xt:[0,2,4,6,8,10],yt:[0,5,10,15,20],xl:"Food",yl:"Clothing",aria:"PPF"});
+  const Y=v=>shape==="bow"?20*Math.sqrt(Math.max(0,1-(v/10)**2)):20-2*v;
+  c.svg.addEventListener("click",ev=>{const p=c.toData(ev);if(p){probe=p;draw()}});
+  function draw(){
+    c.clear();c.poly([[0,0],[0,20]].concat(Array.from({length:101},(_,i)=>[i/10,Y(i/10)])).concat([[10,0]]),"cs");
+    c.fn(Y,0,10,"d",120);const y0=Y(x),y1=Y(x+1);
+    c.line([[x,y0],[x+1,y0]],"p");c.line([[x+1,y0],[x+1,y1]],"mc");c.dot(x,y0,"hot");c.dot(x+1,y1,"");c.lab(x+1,(y0+y1)/2,"give up "+(y0-y1).toFixed(2),"mc","start",6,4);
+    let pr="";if(probe){const yy=Y(Math.max(0,probe[0]));const k=probe[0]>10||probe[1]>yy+.4?"bad":Math.abs(probe[1]-yy)<=.4?"ok":"";c.dot(probe[0],probe[1],k);
+      pr=k==="bad"?"Your point is <b>outside</b>: unattainable with today's resources.":k==="ok"?"Your point is <b>on</b> the PPF: efficient.":"Your point is <b>inside</b>: attainable but inefficient (idle or wasted resources).";}
+    const oc=[];for(let i=0;i<10;i++)oc.push(Y(i)-Y(i+1));
+    say(sh.msg,(shape==="bow"?"Bowed out: each extra unit of food costs MORE clothing (rising opportunity cost).":"Straight line: every unit of food costs the same 2 clothing (constant opportunity cost).")+(pr?"<br>"+pr:""));
+    rows(sh.out,[["Food",x],["Clothing",y0.toFixed(2)],["OC of the next food",(y0-y1).toFixed(2)+" clothing","hi"],["OC of the one after",x<9?(Y(x+1)-Y(x+2)).toFixed(2)+" clothing":"–"]]);
+  }
+  draw();tasks(sh.box,o.tasks);
+};
+
+/* ---------------- COMPARATIVE ADVANTAGE ---------------- */
+LABS.ca=function(host,o){
+  const box=el("div","lab");box.appendChild(el("div","lab-h","Comparative advantage calculator"));host.appendChild(box);
+  const v={ap:6,as:3,bp:4,bs:4};
+  const ins=el("div","inrow");box.appendChild(ins);
+  [["ap","Ana: pizzas/hour"],["as","Ana: salads/hour"],["bp","Ben: pizzas/hour"],["bs","Ben: salads/hour"]].forEach(([k,l])=>{const id="ca-"+k+"-"+(++IID);const lab=el("label","",l+"<input type='number' min='1' step='1' id='"+id+"' value='"+v[k]+"'>");lab.setAttribute("for",id);lab.querySelector("input").addEventListener("input",e=>{const n=parseFloat(e.target.value);if(n>0){v[k]=n;draw()}});ins.appendChild(lab)});
+  const tw=el("div","tw");box.appendChild(tw);const msg=el("div","msg");box.appendChild(msg);
+  function f(x){return (Math.round(x*100)/100).toString()}
+  function draw(){
+    const aP=v.as/v.ap,bP=v.bs/v.bp,aS=v.ap/v.as,bS=v.bp/v.bs;
+    tw.innerHTML="<table class='grid'><tr><th></th><th>OC of 1 pizza</th><th>OC of 1 salad</th></tr><tr><th>Ana</th><td class='"+(aP<bP?"win":"")+"'>"+v.as+" ÷ "+v.ap+" = "+f(aP)+" salad</td><td class='"+(aS<bS?"win":"")+"'>"+v.ap+" ÷ "+v.as+" = "+f(aS)+" pizza</td></tr><tr><th>Ben</th><td class='"+(bP<aP?"win":"")+"'>"+v.bs+" ÷ "+v.bp+" = "+f(bP)+" salad</td><td class='"+(bS<aS?"win":"")+"'>"+v.bp+" ÷ "+v.bs+" = "+f(bS)+" pizza</td></tr></table>";
+    const abs=(v.ap>v.bp?"Ana makes more pizza":v.bp>v.ap?"Ben makes more pizza":"They make equal pizza")+" and "+(v.as>v.bs?"Ana makes more salad":v.bs>v.as?"Ben makes more salad":"equal salad")+" (absolute advantage, which doesn't decide anything).";
+    if(Math.abs(aP-bP)<1e-9){msg.innerHTML="Same opportunity costs: no gains from specializing. "+abs;return}
+    const pz=aP<bP?"Ana":"Ben",sl=pz==="Ana"?"Ben":"Ana";
+    msg.innerHTML="<b>"+pz+" makes pizza, "+sl+" makes salad.</b> The green cells are the lower opportunity costs. "+abs+"<br>A trade price works for both if 1 pizza trades for between <b>"+f(Math.min(aP,bP))+"</b> and <b>"+f(Math.max(aP,bP))+"</b> salads.";
+  }
+  draw();tasks(box,o.tasks);
+};
+
+/* ---------------- ELASTICITY ---------------- */
+LABS.elas=function(host,o){
+  const sh=shell(host,"Elasticity calculator");let m="two";const v={p1:10,q1:40,p2:4,q2:100};let sq=30;
+  seg(sh.ctl,[["two","Two points (midpoint)"],["line","Slide along a line"]],m,k=>{m=k;build()});
+  const cbox=el("div","");sh.ctl.appendChild(cbox);
+  function build(){cbox.innerHTML="";
+    if(m==="two"){const ins=el("div","inrow");[["p1","Price 1"],["q1","Quantity 1"],["p2","Price 2"],["q2","Quantity 2"]].forEach(([k,l])=>{const id="el-"+k+"-"+(++IID);const lab=el("label","",l+"<input type='number' min='0' step='any' id='"+id+"' value='"+v[k]+"'>");lab.setAttribute("for",id);lab.querySelector("input").addEventListener("input",e=>{const n=parseFloat(e.target.value);if(n>=0){v[k]=n;draw()}});ins.appendChild(lab)});cbox.appendChild(ins)}
+    else{const r=el("div","ctl2");cbox.appendChild(r);slider(r,"Quantity on P = 10 − 0.1Q",5,95,1,sq,x=>x,x=>{sq=x;draw()})}
+    draw()}
+  function draw(){
+    sh.fig.innerHTML="";
+    if(m==="two"){
+      const {p1,q1,p2,q2}=v;const xm=Math.max(20,Math.ceil(Math.max(q1,q2)*1.3/10)*10),ym=Math.max(4,Math.ceil(Math.max(p1,p2)*1.35));
+      const c=chart(sh.fig,{xmax:xm,ymax:ym,xt:[0,xm/4,xm/2,3*xm/4,xm],yt:[0,ym/4,ym/2,3*ym/4,ym].map(x=>Math.round(x*10)/10),yf:x=>"$"+x,aria:"Two points on a demand curve"});
+      c.poly([[0,0],[q1,0],[q1,p1],[0,p1]],"cs");c.poly([[0,0],[q2,0],[q2,p2],[0,p2]],"ps");
+      if(q1!==q2){const s=(p2-p1)/(q2-q1);c.fn(q=>p1+s*(q-q1),0,xm,"d")}c.dot(q1,p1,"hot");c.dot(q2,p2,"hot");c.lab(q1,p1,"1","","start",8,-6);c.lab(q2,p2,"2","","start",8,-6);
+      const dq=Math.abs(q2-q1),aq=(q1+q2)/2,dp=Math.abs(p2-p1),ap=(p1+p2)/2;const pq=dq/aq,pp=dp/ap,E2=pp?pq/pp:Infinity;
+      const tr1=p1*q1,tr2=p2*q2;const cls=!isFinite(E2)?"perfectly elastic":Math.abs(E2-1)<.005?"unit elastic":E2>1?"elastic":"inelastic";
+      const trT=Math.abs(tr1-tr2)<1e-9?"TR didn't change → unit elastic.":((p2-p1)*(tr2-tr1)<0?"Price and TR moved opposite ways → elastic.":"Price and TR moved the same way → inelastic.");
+      say(sh.msg,"<b>E = "+(isFinite(E2)?E2.toFixed(2):"∞")+" → "+cls+".</b> "+trT+" Blue box = TR at point 1, orange box = TR at point 2.",cls==="elastic"?"":cls==="inelastic"?"":"good");
+      rows(sh.out,[["%ΔQ = "+n1(dq)+" ÷ "+n1(aq),(pq*100).toFixed(1)+"%"],["%ΔP = "+n1(dp)+" ÷ "+n1(ap),(pp*100).toFixed(1)+"%"],["E = %ΔQ ÷ %ΔP",isFinite(E2)?E2.toFixed(3):"∞","hi"],["TR at point 1",$(tr1)],["TR at point 2",$(tr2)]]);
+    }else{
+      const c=chart(sh.fig,{xmax:100,ymax:12,xt:[0,20,40,60,80,100],yt:[0,2,4,6,8,10,12],yf:x=>"$"+x,aria:"Elasticity along a straight demand line"});
+      const P=10-.1*sq,E2=P/(10-P),tr=P*sq;c.poly([[0,0],[sq,0],[sq,P],[0,P]],"cs");
+      c.line([[0,10],[50,5]],"mc");c.line([[50,5],[100,0]],"avc");c.dot(50,5,"");c.lab(25,7.5,"elastic","mc","start",6,-6);c.lab(75,2.5,"inelastic","avc","start",6,-6);c.lab(50,5,"unit elastic","sm","start",8,-4);
+      c.dot(sq,P,"hot");
+      say(sh.msg,Math.abs(sq-50)<1?"<b>Midpoint: E = 1.</b> Total revenue is at its maximum here.":sq<50?"<b>Upper half: elastic (E > 1).</b> Cutting the price (moving right) raises TR.":"<b>Lower half: inelastic (E < 1).</b> Cutting the price further lowers TR.",Math.abs(sq-50)<1?"good":"");
+      rows(sh.out,[["Price",$(P)],["Quantity",sq],["Elasticity here",E2.toFixed(2),"hi"],["Total revenue = P × Q",$(tr)],["Max TR (at Q = 50)",$(250)]]);
+    }
+  }
+  build();tasks(sh.box,o.tasks);
+};
+
+/* ---------------- UTILITY ---------------- */
+LABS.util=function(host,o){
+  const box=el("div","lab");box.appendChild(el("div","lab-h","Spend your budget: equal MU per dollar"));host.appendChild(box);
+  const MUa=[10,8,5,3,1,0,0],MUb=[12,10,7,5,2,1,0];let pa=1,pb=1,inc=7,na=0,nb=0;
+  const ctl=el("div","ctl2");box.appendChild(ctl);
+  slider(ctl,"Price of toffee",1,3,1,pa,$,v=>{pa=v;fix();draw()});slider(ctl,"Price of cashews",1,3,1,pb,$,v=>{pb=v;fix();draw()});slider(ctl,"Income",4,14,1,inc,$,v=>{inc=v;fix();draw()});
+  const acts=el("div","row");box.appendChild(acts);
+  btn(acts,"+ Toffee",()=>{if(na<7&&left()>=pa){na++;draw()}});btn(acts,"+ Cashews",()=>{if(nb<7&&left()>=pb){nb++;draw()}});btn(acts,"Undo all",()=>{na=nb=0;draw()},"ghost");btn(acts,"Show the best choice",()=>{na=nb=0;while(true){const ra=na<7&&left()>=pa?MUa[na]/pa:-1,rb=nb<7&&left()>=pb?MUb[nb]/pb:-1;if(ra<=0&&rb<=0)break;if(ra>=rb)na++;else nb++}draw()},"pri");
+  const lists=el("div","ulist");box.appendChild(lists);const msg=el("div","msg");box.appendChild(msg);const out=el("div","out");box.appendChild(out);
+  const left=()=>inc-na*pa-nb*pb;function fix(){while(left()<0){if(na>0)na--;else if(nb>0)nb--;else break}}
+  function col(name,MU,p,n,cls,next){return "<div class='ucol "+cls+"'><div class='uh'><span>"+name+" ("+$(p)+")</span><span class='muted' style='font-size:.8rem'>MU · MU/$</span></div>"+MU.map((u,i)=>"<div class='urow"+(i<n?" got":"")+(i===n&&next?" nx":"")+"'><span>#"+(i+1)+"</span><span class='ub' style='width:"+(u/12*100)+"%'></span><span>"+u+" · "+(u/p).toFixed(1)+"</span></div>").join("")+"</div>"}
+  function draw(){
+    const ra=na<7&&left()>=pa?MUa[na]/pa:-1,rb=nb<7&&left()>=pb?MUb[nb]/pb:-1;const best=ra<0&&rb<0?"":ra>=rb?"a":"b";
+    lists.innerHTML=col("Toffee",MUa,pa,na,"a",best==="a")+col("Cashews",MUb,pb,nb,"b",best==="b");
+    const tu=MUa.slice(0,na).reduce((s,x)=>s+x,0)+MUb.slice(0,nb).reduce((s,x)=>s+x,0);
+    const la=na?MUa[na-1]/pa:null,lb=nb?MUb[nb-1]/pb:null;
+    msg.innerHTML=best?"Next best dollar: <b>"+(best==="a"?"toffee":"cashews")+"</b> (MU per $ "+Math.max(ra,rb).toFixed(1)+" vs "+Math.max(0,Math.min(ra,rb)).toFixed(1)+"). The dashed row is the next unit.":"<b>Budget spent.</b> "+(la!=null&&lb!=null?(Math.abs(la-lb)<.01?"Last MU per dollar is equal ("+la.toFixed(1)+" = "+lb.toFixed(1)+"): this is the best choice.":"Last MU per dollar: toffee "+la.toFixed(1)+", cashews "+lb.toFixed(1)+". Not equal, so you could do better. Try “Show the best choice”."):"");
+    rows(out,[["Toffee bought",na],["Cashews bought",nb],["Money left",$(left())],["Total utility",tu,"hi"]]);
+  }
+  draw();tasks(box,o.tasks);
+};
+
+window.LABS=LABS;window.LABUTIL={el,shell,seg,chart};
+})();
+
+</script>
+<script>
+// Adaptive study-guide engine. Reads window.GUIDE (config), window.T1/T2 (topics), window.LABS.
+(function(){
+const G=window.GUIDE,LABS=window.LABS;
+const ALL={};(window.T1||[]).concat(window.T2||[]).forEach(t=>ALL[t.id]=t);
+const TIDS=G.topics.filter(t=>ALL[t]);
+const LET="ABCD";
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function Q(qid){const p=qid.split(".");const raw=ALL[p[0]].q[+p[1]];const order=shuf(raw[1].map((_,k)=>k),rng(hash(qid)));return {id:qid,t:p[0],i:+p[1],text:raw[0],opts:order.map(k=>raw[1][k]),a:order.indexOf(0),e:raw[2],tb:raw[3]}}
+const half=t=>ALL[t].half;
+
+/* ---------- state ---------- */
+function fresh(){return {diag:{started:false,pos:0,ans:{},done:false,skipped:false},hist:{},seen:{},chk:{},done:{},mode:{},runs:{}}}
+let S;try{S=JSON.parse(localStorage.getItem(G.key)||"null")}catch(e){S=null}
+if(!S||!S.diag)S=fresh();
+function save(){try{localStorage.setItem(G.key,JSON.stringify(S))}catch(e){}}
+function acc(t){const h=(S.hist[t]||[]).slice(-6);if(!h.length)return null;let r=0,w=0;h.forEach(x=>{w+=x[1];r+=x[0]*x[1]});return r/w}
+function lvl(t){const a=acc(t);return a==null?"new":a>=.75?"strong":a>=.5?"review":"focus"}
+const LV={focus:"Focus",review:"Review",strong:"Strong",new:"Not tested"};
+const MODE_N={full:"Full lesson",review:"Review",quick:"Quick refresh"};
+const MODE_T={full:"~10 min",review:"~5 min",quick:"~1 min"};
+const recMode=t=>({focus:"full",review:"review",strong:"quick",new:"review"})[lvl(t)];
+const mode=t=>S.mode[t]||recMode(t);
+const RANK={focus:0,new:1,review:2,strong:3};
+function ordered(){return TIDS.slice().sort((a,b)=>RANK[lvl(a)]-RANK[lvl(b)]||((acc(a)??.6)-(acc(b)??.6))||TIDS.indexOf(a)-TIDS.indexOf(b))}
+function record(qid,ok,w){const t=qid.split(".")[0];const before=lvl(t);(S.hist[t]=S.hist[t]||[]).push([ok?1:0,w]);S.seen[qid]=1;save();const after=lvl(t);
+  if(before!==after&&before!=="new")toast(ALL[t].t+" moved to "+LV[after]+(RANK[after]>RANK[before]?" ↑":" ↓"));refreshBadges();}
+function pill(t){const l=lvl(t);return "<span class='pill "+l+"' data-pill='"+t+"'>"+LV[l]+"</span>"}
+function refreshBadges(){document.querySelectorAll("[data-pill]").forEach(p=>{const l=lvl(p.dataset.pill);p.className="pill "+l;p.textContent=LV[l]});document.querySelectorAll("[data-dot]").forEach(d=>{d.className="d "+lvl(d.dataset.dot)});}
+let toastT;function toast(s){let t=document.querySelector(".toast");if(!t){t=el("div","toast");document.body.appendChild(t)}t.hidden=false;t.textContent=s;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},2600)}
+
+/* ---------- question widget ---------- */
+function tableHTML(tb){return "<div class='qtab'><table>"+tb.map(r=>"<tr>"+r.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("")+"</table></div>"}
+const PRAISE=["Correct.","Yes, that's it.","Right.","Nice."];
+function qWidget(host,qid,ctx){
+  const q=Q(qid);const box=el("div","check");
+  if(ctx.label)box.appendChild(el("div","eyebrow",ctx.label));
+  box.appendChild(el("div","qtext",esc(q.text)));if(q.tb)box.insertAdjacentHTML("beforeend",tableHTML(q.tb));
+  const opts=el("div","opts");box.appendChild(opts);
+  q.opts.forEach((o,i)=>{const b=el("button","opt","<span class='L'>"+LET[i]+"</span><span>"+esc(o)+"</span>");b.type="button";b.onclick=()=>choose(i);opts.appendChild(b)});
+  let un=null;if(ctx.unsure){un=el("button","btn sm ghost unsure","I'm not sure");un.type="button";un.onclick=()=>choose(-1);box.appendChild(un)}
+  const fb=el("div","");box.appendChild(fb);const after=el("div","");box.appendChild(after);
+  function paint(ch){
+    [...opts.children].forEach((b,i)=>{b.disabled=true;b.classList.add(i===q.a?"ok":i===ch?"bad":"dim")});if(un)un.hidden=true;
+    const ok=ch===q.a;fb.className="fb "+(ok?"ok":"bad");
+    const head=ok?PRAISE[hash(qid)%PRAISE.length]:ch===-1?"Good call not guessing. The answer is "+LET[q.a]+".":"Not quite. The answer is "+LET[q.a]+".";
+    if(ctx.brief){fb.innerHTML="<b>"+head+"</b><button type='button' class='linkish'>Why?</button><div hidden style='margin-top:6px'>"+esc(q.e)+"</div>";const bw=fb.querySelector("button");bw.onclick=()=>{fb.querySelector("div").hidden=false;bw.hidden=true}}
+    else fb.innerHTML="<b>"+head+"</b>"+esc(q.e);
+    after.innerHTML="";
+    if(ctx.remind){const l=lvl(q.t);if(l==="focus"||l==="new"||!ok){const r=el("div","remind","<b>"+esc(ALL[q.t].t)+":</b> "+esc(ALL[q.t].rule)+" ");const b=el("button","linkish","Open the lesson");b.type="button";b.onclick=()=>go("learn",q.t);r.appendChild(b);after.appendChild(r)}}
+  }
+  function choose(i){if(ctx.get()!==undefined)return;ctx.set(i);record(qid,i===q.a,ctx.w||1);paint(i);if(ctx.onDone)ctx.onDone(i===q.a)}
+  const prev=ctx.get();if(prev!==undefined)paint(prev);
+  host.appendChild(box);return box;
+}
+
+/* ---------- layout ---------- */
+const app=document.getElementById("app");
+const V={v:S.diag.done||S.diag.skipped?"plan":"start",t:null,run:null};
+const top=el("header","top");const topIn=el("div","top-in");top.appendChild(topIn);
+topIn.appendChild(el("div","brand","<a class='muted' style='font-size:.85rem;flex-basis:100%' href='../../'>← Study Hub: Economics</a><b>"+esc(G.title)+"</b><span>"+esc(G.sub)+"</span>"+(G.other?"<a class='muted' style='font-size:.85rem' href='"+G.other.url+"'>"+esc(G.other.name)+" →</a>":"")));
+const tabs=el("nav","tabs");topIn.appendChild(tabs);
+const TABS=[["start","Check-in"],["plan","My plan"],["learn","Lessons"],["practice","Practice tests"],["sheet","Cheat sheet"]];
+TABS.forEach(([k,l])=>{const b=el("button","",l);b.type="button";b.dataset.k=k;b.onclick=()=>go(k);tabs.appendChild(b)});
+const main=el("main","");app.append(top,main);
+function go(v,arg){V.v=v;if(v==="learn")V.t=arg||V.t||"big";if(v==="test")V.run=arg;render();window.scrollTo(0,0)}
+function render(){
+  [...tabs.children].forEach(b=>{const on=b.dataset.k===V.v||(V.v==="test"&&b.dataset.k==="practice");b.classList.toggle("on",on);b.innerHTML=TABS.find(x=>x[0]===b.dataset.k)[1]+(b.dataset.k==="start"&&!S.diag.done?"<span class='dot'></span>":"")});
+  main.innerHTML="";({start:vStart,plan:vPlan,learn:vLearn,practice:vPractice,test:vTest,sheet:vSheet})[V.v]();
+}
+
+/* ---------- check-in ---------- */
+function vStart(){
+  const col=el("div","col");main.appendChild(col);const N=G.diag.length;
+  if(S.diag.done&&!S.diag.retaking)return diagResults(col);
+  if(!S.diag.started){
+    const c=el("div","card hero");col.appendChild(c);
+    c.innerHTML="<div class='eyebrow'>Start here · "+N+" questions · about "+Math.round(N*.35)+" minutes</div><h1>Find your weak spots first</h1><p class='lede'>"+esc(G.pitch)+"</p>"+
+      "<div class='steps3'><div><b>1. Check-in</b>"+N+" quick questions. Tap <i>I'm not sure</i> instead of guessing: a lucky guess hides a weak spot.</div><div><b>2. Your plan</b>Every topic gets a level: <span class='pill focus'>Focus</span> <span class='pill review'>Review</span> <span class='pill strong'>Strong</span></div><div><b>3. It adapts</b>Focus topics get the full lesson and extra checks. Strong ones get a one-minute refresh. Smart tests aim at your weak spots.</div></div>";
+    const r=el("div","row");c.appendChild(r);
+    const b=el("button","btn pri big","Start the check-in");b.type="button";b.onclick=()=>{S.diag.started=true;S.diag.pos=0;save();render()};r.appendChild(b);
+    const s=el("button","btn ghost","Skip it and browse everything");s.type="button";s.onclick=()=>{S.diag.skipped=true;save();go("plan")};r.appendChild(s);
+    return;}
+  const pos=S.diag.pos,qid=G.diag[pos];
+  const c=el("div","card");c.style.display="flex";c.style.flexDirection="column";c.style.gap="14px";col.appendChild(c);
+  c.insertAdjacentHTML("beforeend","<div class='row' style='justify-content:space-between'><span class='eyebrow'>Question "+(pos+1)+" of "+N+"</span><span class='tag'>"+esc(ALL[qid.split(".")[0]].t)+"</span></div><div class='prog'><i style='width:"+(pos/N*100)+"%'></i></div>");
+  const nextRow=el("div","row");
+  qWidget(c,qid,{unsure:true,brief:true,w:2,get:()=>S.diag.ans[qid],set:v=>{S.diag.ans[qid]=v;save()},onDone:()=>{nextRow.hidden=false;nb.focus()}});
+  const nb=el("button","btn pri",pos+1<N?"Next question →":"See my results →");nb.type="button";
+  nb.onclick=()=>{if(pos+1<N){S.diag.pos++;save();render()}else{S.diag.done=true;S.diag.retaking=false;save();render()}window.scrollTo(0,0)};
+  nextRow.appendChild(nb);nextRow.hidden=S.diag.ans[qid]===undefined;c.appendChild(nextRow);
+}
+function diagResults(col){
+  const ids=G.diag;const right=ids.filter(q=>S.diag.ans[q]===Q(q).a).length,N=ids.length,pct=right/N;
+  const c=el("div","card hero");col.appendChild(c);
+  const msg=pct>=.8?"Strong start. Your plan is mostly quick refreshes plus a few focus topics.":pct>=.5?"Solid base with clear gaps. Your plan puts the gaps first.":"Lots of room to grow, which is exactly what this guide is for. Start at the top of your plan and work down.";
+  c.innerHTML="<div class='eyebrow'>Check-in results</div><h1>"+right+" / "+N+" correct</h1><p class='lede'>"+msg+"</p>";
+  const chips=el("div","chips");c.appendChild(chips);
+  ordered().forEach(t=>{const b=el("button","chip",pill(t)+"<b>"+esc(ALL[t].t)+"</b><span class='muted' style='font-size:.85rem'>"+MODE_N[mode(t)]+" · "+MODE_T[mode(t)]+"</span>");b.type="button";b.onclick=()=>go("learn",t);chips.appendChild(b)});
+  const r=el("div","row");c.appendChild(r);
+  const b=el("button","btn pri big","See my study plan →");b.type="button";b.onclick=()=>go("plan");r.appendChild(b);
+  const rt=el("button","btn ghost","Retake the check-in");rt.type="button";rt.onclick=()=>{S.diag={started:true,pos:0,ans:{},done:false,retaking:true};save();render()};r.appendChild(rt);
+}
+
+/* ---------- plan ---------- */
+function nextStep(){
+  if(!S.diag.done&&!S.diag.skipped)return {k:"diag"};
+  const o=ordered();const t=o.find(t=>!S.done[t]&&lvl(t)!=="strong");if(t)return {k:"lesson",t};
+  return {k:"smart"};
+}
+function vPlan(){
+  const col=el("div","col");main.appendChild(col);
+  const head=el("div","");head.innerHTML="<div class='eyebrow'>"+esc(G.name)+" · your study plan</div><h1>Weakest first</h1><p class='lede' style='margin-top:6px'>This list re-sorts every time you answer a question anywhere in the guide: check-in, lesson checks or practice tests.</p>";col.appendChild(head);
+  const cnt={focus:0,review:0,strong:0,new:0};TIDS.forEach(t=>cnt[lvl(t)]++);
+  const st=el("div","stats");["focus","review","strong","new"].forEach(k=>st.insertAdjacentHTML("beforeend","<div class='stat "+k+"'><div class='n'>"+cnt[k]+"</div><div class='k'>"+LV[k]+"</div></div>"));col.appendChild(st);
+  const ns=nextStep();const nx=el("div","card next");col.appendChild(nx);
+  const info=el("div","");nx.appendChild(info);const nb=el("button","btn pri big","");nb.type="button";nx.appendChild(nb);
+  if(ns.k==="diag"){info.innerHTML="<div class='eyebrow'>Next step</div><h2>Take the check-in</h2><p class='muted'>"+G.diag.length+" questions. It decides what this plan looks like.</p>";nb.textContent="Start →";nb.onclick=()=>go("start")}
+  else if(ns.k==="lesson"){info.innerHTML="<div class='eyebrow'>Next step</div><h2>"+esc(ALL[ns.t].t)+"</h2><p class='muted'>"+pill(ns.t)+" &nbsp;"+MODE_N[mode(ns.t)]+" · "+MODE_T[mode(ns.t)]+"</p>";nb.textContent="Open lesson →";nb.onclick=()=>go("learn",ns.t)}
+  else{info.innerHTML="<div class='eyebrow'>Next step</div><h2>Take a smart test</h2><p class='muted'>Every non-strong lesson is done. Test yourself; anything you miss moves back up the list.</p>";nb.textContent="Practice →";nb.onclick=()=>go("practice")}
+  const groups=[["focus","Focus first","Full lessons with the basics, the graph and three checks."],["new","Not tested yet","No data yet, so these get the standard review lesson."],["review","Review","Shorter lessons: key ideas, the graph and two checks."],["strong","Strong","One-minute refresh: the rule, the traps and one check."]];
+  const o=ordered();
+  groups.forEach(([k,h,d])=>{const ts=o.filter(t=>lvl(t)===k);if(!ts.length)return;
+    col.insertAdjacentHTML("beforeend","<div class='group-h'><h2>"+h+"</h2><span class='muted'>"+d+"</span></div>");
+    const list=el("div","plist");col.appendChild(list);
+    ts.forEach(t=>{const a=acc(t);const color={focus:"var(--focus)",review:"var(--review)",strong:"var(--strong)",new:"var(--new)"}[k];
+      const b=el("button","prow",pill(t)+"<span class='tt'><b>"+esc(ALL[t].t)+"</b><small>"+(G.split?(half(t)===2?"Final material":"Midterm review")+" · ":"")+MODE_N[mode(t)]+" · "+MODE_T[mode(t)]+(S.done[t]?" · <span class='done-ck'>✓ done</span>":"")+"</small></span><span style='display:flex;flex-direction:column;align-items:flex-end;gap:4px'><span class='num' style='font-size:.85rem'>"+(a==null?"–":Math.round(a*100)+"%")+"</span><span class='bar'><i style='width:"+(a==null?0:a*100)+"%;background:"+color+"'></i></span></span>");
+      b.type="button";b.onclick=()=>go("learn",t);list.appendChild(b)});
+  });
+  const foot=el("div","row");col.appendChild(foot);
+  const rd=el("button","btn ghost sm","Retake the check-in");rd.type="button";rd.onclick=()=>{S.diag={started:true,pos:0,ans:{},done:false,retaking:true};save();go("start")};foot.appendChild(rd);
+  const rs=el("button","btn ghost sm","Reset all my progress");rs.type="button";let armed=false;rs.onclick=()=>{if(!armed){armed=true;rs.textContent="Tap again to erase everything";rs.style.borderColor="var(--focus)";return}S=fresh();save();go("start")};foot.appendChild(rs);
+  foot.appendChild(el("span","muted","Progress is saved in this browser only."));
+}
+
+/* ---------- lessons ---------- */
+function vLearn(){
+  const wrap=el("div","learn");main.appendChild(wrap);
+  const rail=el("nav","rail");wrap.appendChild(rail);
+  const body=el("div","");body.style.minWidth="0";wrap.appendChild(body);
+  const picker=el("div","picker");body.appendChild(picker);
+  const sel=el("select","");sel.id="lesson-picker";sel.setAttribute("aria-label","Choose a lesson");picker.appendChild(sel);
+  const addBtn=(t,label)=>{const b=el("button",V.t===t?"on":"",(t==="big"?"<span class='d' style='background:var(--accent)'></span>":"<span class='d "+lvl(t)+"' data-dot='"+t+"'></span>")+"<span>"+esc(label)+"</span>");b.type="button";b.onclick=()=>go("learn",t);rail.appendChild(b);const op=el("option","",esc(label)+(t==="big"?"":" · "+LV[lvl(t)]));op.value=t;if(V.t===t)op.selected=true;sel.appendChild(op)};
+  addBtn("big",G.bigName);
+  const groups=G.split?[[2,"Final material"],[1,"Midterm review"]]:[[1,"Midterm topics"]];
+  groups.forEach(([h,name])=>{rail.appendChild(el("div","rh",name));TIDS.filter(t=>half(t)===h).forEach(t=>addBtn(t,ALL[t].t));});
+  sel.onchange=()=>go("learn",sel.value);
+  const L=el("div","lesson");body.appendChild(L);
+  if(V.t==="big")return bigPicture(L);
+  lesson(L,V.t);
+}
+function labs(host,T){(T.lab||[]).forEach(s=>{const fn=LABS[s.k];if(fn)fn(host,Object.assign({},s,{tasks:T.tasks}))})}
+function lesson(L,t){
+  const T=ALL[t],lv=lvl(t),md=mode(t),over=!!S.mode[t];
+  const h=el("div","lhead");L.appendChild(h);
+  h.innerHTML="<div class='eyebrow'>"+(half(t)===2?"Final material":"Midterm material")+"</div><h1>"+esc(T.t)+"</h1>";
+  const mb=el("div","modebar",pill(t)+"<span class='muted'>Lesson mode:</span>");h.appendChild(mb);
+  const sg=el("div","seg");["full","review","quick"].forEach(k=>{const b=el("button",k===md?"on":"",MODE_N[k]);b.type="button";b.onclick=()=>{if(k===recMode(t))delete S.mode[t];else S.mode[t]=k;save();render()};sg.appendChild(b)});mb.appendChild(sg);
+  const dq=G.diag.find(q=>q.split(".")[0]===t);const dAns=dq!==undefined?S.diag.ans[dq]:undefined;const missed=dq&&dAns!==undefined&&dAns!==Q(dq).a;
+  const why={focus:"This is a weak spot"+(missed?" (you missed it in the check-in)":"")+", so you get the full lesson: basics first, then the graph, then three checks.",review:"You're partly there, so this is the shorter lesson: key ideas, the graph and two checks.",strong:"You've shown you know this. Here's a one-minute refresh; the full lesson is folded underneath.",new:"Not tested yet, so this is the standard lesson. Answer the checks and it will adjust."}[lv];
+  const wm=el("div","why-mode "+lv,over?"You picked <b>"+MODE_N[md]+"</b>. The guide recommends <b>"+MODE_N[recMode(t)]+"</b> for your level. ":esc(why));
+  if(over){const b=el("button","linkish","Use the recommended mode");b.type="button";b.onclick=()=>{delete S.mode[t];save();render()};wm.appendChild(b)}
+  h.appendChild(wm);
+  L.appendChild(el("p","lede",esc(T.s)));
+  const zero=()=>{const z=el("div","zero","<h3>Start from zero</h3><ul class='clean'>"+T.zero.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>");return z};
+  const ideas=()=>el("div","card","<h3 style='margin-bottom:10px'>Key ideas</h3><ul class='clean'>"+T.idea.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>");
+  const rule=()=>el("div","rule","<div class='eyebrow'>The rule to remember</div><p>"+esc(T.rule)+"</p><div class='forms'>"+T.f.map(x=>"<code>"+esc(x)+"</code>").join("")+"</div>");
+  const traps=()=>el("div","card","<h3 style='margin-bottom:10px'>Exam traps</h3><ul class='clean traps'>"+T.traps.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>");
+  const fold=(title,open,fill)=>{const d=el("details","more");if(open)d.open=true;d.appendChild(el("summary","",title));const i=el("div","in");d.appendChild(i);fill(i);return d};
+  if(md==="full"){L.appendChild(zero());L.appendChild(ideas());labs(L,T);L.appendChild(rule());L.appendChild(traps())}
+  else if(md==="review"){L.appendChild(fold("Start from zero (the basics)",false,i=>i.appendChild(zero())));L.appendChild(ideas());labs(L,T);L.appendChild(rule());L.appendChild(traps())}
+  else{L.appendChild(rule());L.appendChild(traps());L.appendChild(fold("Show the whole lesson (basics, key ideas, interactive graph)",false,i=>{i.appendChild(zero());i.appendChild(ideas());labs(i,T)}))}
+  const checks=md==="full"?[missed?0:6,7,8]:md==="review"?[7,8]:[7];
+  const cc=el("div","card");cc.style.display="flex";cc.style.flexDirection="column";cc.style.gap="22px";L.appendChild(cc);
+  cc.insertAdjacentHTML("beforeend","<div><h2>Check yourself</h2><p class='muted'>"+checks.length+" question"+(checks.length>1?"s":"")+" for your level. Each answer updates your plan.</p></div>");
+  checks.forEach((i,n)=>{const qid=t+"."+i;qWidget(cc,qid,{label:(i===0?"You missed this one in the check-in. Try it again.":"Check "+(n+1)),w:1,get:()=>S.chk[qid],set:v=>{S.chk[qid]=v;save()}})});
+  const nav=el("div","lnav");L.appendChild(nav);
+  const o=ordered();const idx=o.indexOf(t);
+  const dn=el("button","btn"+(S.done[t]?"":" pri"),S.done[t]?"✓ Marked done":"Mark this lesson done");dn.type="button";dn.onclick=()=>{S.done[t]=!S.done[t];save();if(S.done[t]){const nx=o.find(x=>x!==t&&!S.done[x]&&lvl(x)!=="strong");toast("Done. "+(nx?"Next up: "+ALL[nx].t:"Try a smart test next."));if(nx)go("learn",nx);else go("practice")}else render()};nav.appendChild(dn);
+  const nt=o[idx+1];if(nt){const b=el("button","btn ghost","Next in your plan: "+esc(ALL[nt].t)+" →");b.type="button";b.onclick=()=>go("learn",nt);nav.appendChild(b)}
+}
+function bigPicture(L){
+  if(G.split){
+    L.insertAdjacentHTML("beforeend","<div class='lhead'><div class='eyebrow'>Start here</div><h1>One rule runs the second half</h1></div><p class='lede'>Every firm in this course picks its output the same way: keep making units while the extra revenue (MR) is at least the extra cost (MC). The market structure only changes what MR looks like. Flip through the tabs and watch the same cost curves get used four ways.</p>");
+    LABS.firm(L,{tasks:["Perfect competition: MR is the flat price line.","Monopoly: MR falls below demand, so less gets made at a higher price.","Monopolistic competition: slide entry to 100% and watch profit vanish."]});
+    const tb=el("div","card stab");tb.innerHTML="<h3 style='margin-bottom:8px'>The four market structures at a glance</h3><table><tr><th>Structure</th><th>Firms</th><th>Product</th><th>Entry</th><th>Firm's demand</th><th>Long-run profit</th><th>Price vs MC</th></tr>"+
+      [["Perfect competition","Many","Identical","Free","Horizontal: P = MR","Zero (P = min ATC)","P = MC: efficient"],["Monopolistic competition","Many","Differentiated","Free","Slopes down","Zero (P = ATC, excess capacity)","P > MC"],["Oligopoly","Few","Same or different","High barriers","Depends on rivals (game theory)","Can be positive","P > MC"],["Monopoly","One","No close substitutes","Blocked","Market demand","Can be positive","P > MC: DWL"]].map(r=>"<tr>"+r.map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("")+"</table>";L.appendChild(tb);
+    L.insertAdjacentHTML("beforeend","<div class='card'><h3>Beyond one firm</h3><ul class='clean' style='margin-top:8px'><li><b>Externalities</b> and <b>public goods</b>: the market graph again, with a social curve added. Efficient is always marginal social benefit = marginal social cost.</li><li><b>Labour markets</b>: supply and demand for workers. Monopsony is the mirror image of monopoly (MCL above supply, like MR below demand).</li></ul></div>");
+    L.insertAdjacentHTML("beforeend","<div class='lhead'><div class='eyebrow'>Midterm review</div><h2>And the first half is one graph too</h2></div><p class='lede'>Every midterm topic is something done to one supply-and-demand graph. About 30% of the final comes from here.</p>");
+    LABS.market(L,{});
+  }else{
+    L.insertAdjacentHTML("beforeend","<div class='lhead'><div class='eyebrow'>Start here</div><h1>The one graph</h1></div><p class='lede'>Almost every midterm question is something done to one supply-and-demand graph: shift a curve, put a cap on the price, add a tax, or open the border. Click through the tabs. Blue area = consumer surplus, orange = producer surplus, red = deadweight loss.</p>");
+    LABS.market(L,{tasks:["Shift curves: try two shifts at once.","Price floor at $7.50: CS $31.25, PS $156.25, DWL $62.50. These numbers show up on real exams.","Tax: make demand steep and watch who pays."]});
+    const map=el("div","card");map.innerHTML="<h3 style='margin-bottom:8px'>Which tab is which lesson</h3>";const ul=el("ul","clean");
+    [["Free market","surp"],["Shift curves","sd"],["Price ceiling / floor","ctrl"],["Tax, subsidy, quota","tax"],["Trade, tariff","trade"]].forEach(([n,t])=>{const li=el("li","",esc(n)+" → ");const b=el("button","linkish",esc(ALL[t].t));b.type="button";b.onclick=()=>go("learn",t);li.appendChild(b);li.insertAdjacentHTML("beforeend"," "+pill(t));ul.appendChild(li)});
+    map.appendChild(ul);map.insertAdjacentHTML("beforeend","<p class='muted' style='margin-top:10px'>Not on this graph: the PPF, comparative advantage, elasticity math and utility. They have their own labs.</p>");L.appendChild(map);
+  }
+}
+
+/* ---------- practice ---------- */
+function examQs(k){const qs=[];TIDS.forEach(t=>{const idx=G.split&&half(t)===1?[1+k]:[1+k,4+k];idx.forEach(i=>{if(ALL[t].q[i])qs.push(t+"."+i)})});return shuf(qs,rng(hash(G.key+"exam"+k)))}
+function pickWeighted(tids,count,r){
+  const W={focus:4,new:2,review:2,strong:1};const pool=[];tids.forEach(t=>{for(let i=1;i<ALL[t].q.length;i++)pool.push(t+"."+i)});
+  const out=[],used={},per={};
+  while(out.length<count){const cand=pool.filter(q=>!used[q]&&(per[q.split(".")[0]]||0)<3);if(!cand.length)break;
+    const ws=cand.map(q=>W[lvl(q.split(".")[0])]*(S.seen[q]?.3:1));let tot=ws.reduce((a,b)=>a+b,0),x=r()*tot,j=0;for(;j<cand.length-1;j++){x-=ws[j];if(x<=0)break}
+    used[cand[j]]=1;out.push(cand[j]);const t=cand[j].split(".")[0];per[t]=(per[t]||0)+1}
+  return out;
+}
+function smartQs(n){const r=rng(Date.now()%2147483647);if(G.split){const a=Math.round(n*.7);return shuf(pickWeighted(TIDS.filter(t=>half(t)===2),a,r).concat(pickWeighted(TIDS.filter(t=>half(t)===1),n-a,r)),r)}return shuf(pickWeighted(TIDS,n,r),r)}
+function drillQs(t){const r=rng(Date.now()%2147483647);const all=[1,2,3,4,5,6,7,8].map(i=>t+"."+i);const un=shuf(all.filter(q=>!S.seen[q]),r),se=shuf(all.filter(q=>S.seen[q]),r);return un.concat(se).slice(0,5)}
+function lvSnap(){const o={};TIDS.forEach(t=>o[t]=lvl(t));return o}
+function newRun(id,name,qs){S.runs[id]={name,qs,ans:{},pos:0,lv0:lvSnap(),fin:false};save();go("test",id)}
+function runScore(r){return r.qs.filter(q=>r.ans[q]===Q(q).a).length}
+function vPractice(){
+  const col=el("div","col");main.appendChild(col);
+  col.insertAdjacentHTML("beforeend","<div><div class='eyebrow'>Practice tests</div><h1>Test like it's the real thing</h1><p class='lede' style='margin-top:6px'>"+(G.split?"Every test here is about 70% final material and 30% midterm material, the same mix as the final.":"Every question is in the style of past ECON*1050 midterms.")+" You see the answer and explanation right after each question.</p></div>");
+  const cards=el("div","tcards");col.appendChild(cards);
+  const weak=ordered().filter(t=>["focus","new"].includes(lvl(t))).slice(0,3).map(t=>ALL[t].t);
+  const sm=S.runs.smart;const sc=el("div","tcard feat");cards.appendChild(sc);
+  sc.innerHTML="<span class='eyebrow'>Adapts to you</span><h3>Smart test · 15 questions</h3><p class='muted'>"+(weak.length?"Weighted toward your weak spots: <b>"+weak.map(esc).join(", ")+"</b>.":"Spread across everything, with a lean toward anything you've missed.")+" Prefers questions you haven't seen.</p>"+(sm?"<span class='sc'>Last: "+runScore(sm)+" / "+sm.qs.length+(sm.fin?"":" (in progress)")+"</span>":"");
+  const sr=el("div","row");sc.appendChild(sr);
+  if(sm&&!sm.fin){const b=el("button","btn pri","Continue");b.type="button";b.onclick=()=>go("test","smart");sr.appendChild(b)}
+  const ns=el("button","btn"+(sm&&!sm.fin?"":" pri"),sm?"New smart test":"Start");ns.type="button";ns.onclick=()=>newRun("smart","Smart test",smartQs(15));sr.appendChild(ns);
+  ["A","B","C"].forEach((L,k)=>{const id="ex"+L,r=S.runs[id],qs=examQs(k);const n2=qs.filter(q=>half(q.split(".")[0])===2).length;
+    const c=el("div","tcard");cards.appendChild(c);
+    c.innerHTML="<span class='eyebrow'>Fixed exam</span><h3>Practice exam "+L+"</h3><p class='muted'>"+qs.length+" questions"+(G.split?" · "+n2+" final + "+(qs.length-n2)+" midterm":" · 2 from every topic")+". Same questions every time, so you can retake it and compare.</p>"+(r?"<span class='sc'>"+(r.fin?"Score: ":"Progress: ")+runScore(r)+" / "+qs.length+(r.fin?"":" ("+Object.keys(r.ans).length+" answered)")+"</span>":"");
+    const row=el("div","row");c.appendChild(row);
+    if(r&&!r.fin){const b=el("button","btn pri","Continue");b.type="button";b.onclick=()=>go("test",id);row.appendChild(b)}
+    if(r&&r.fin){const b=el("button","btn","Review answers");b.type="button";b.onclick=()=>{r.pos=0;save();go("test",id)};row.appendChild(b)}
+    const s=el("button","btn"+(r?"":" pri"),r?"Retake":"Start");s.type="button";s.onclick=()=>newRun(id,"Practice exam "+L,qs);row.appendChild(s);});
+  const dc=el("div","tcard");cards.appendChild(dc);dc.innerHTML="<span class='eyebrow'>One topic</span><h3>Topic drill · 5 questions</h3><p class='muted'>Hammer one topic. Your weakest is picked by default.</p>";
+  const sel=el("select","");sel.id="drill-topic";sel.setAttribute("aria-label","Drill topic");sel.style.cssText="padding:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit";
+  ordered().forEach(t=>{const o=el("option","",esc(ALL[t].t)+" · "+LV[lvl(t)]);o.value=t;sel.appendChild(o)});dc.appendChild(sel);
+  const db=el("button","btn pri","Start drill");db.type="button";db.onclick=()=>newRun("drill","Drill: "+ALL[sel.value].t,drillQs(sel.value));const dr=el("div","row");dr.appendChild(db);dc.appendChild(dr);
+}
+function vTest(){
+  const r=S.runs[V.run];if(!r)return go("practice");
+  const col=el("div","col");main.appendChild(col);
+  const back=el("button","linkish","← All practice tests");back.type="button";back.onclick=()=>go("practice");col.appendChild(back);
+  const answered=Object.keys(r.ans).length,N=r.qs.length;
+  if(r.fin&&r.pos===-1)return results(col,r);
+  col.insertAdjacentHTML("beforeend","<div class='row' style='justify-content:space-between'><h2>"+esc(r.name)+"</h2><span class='num muted'>"+runScore(r)+" correct · "+answered+" / "+N+" answered</span></div>");
+  const dots=el("div","dots");col.appendChild(dots);
+  r.qs.forEach((q,i)=>{const a=r.ans[q];const b=el("button",(i===r.pos?"cur ":"")+(a===undefined?"":a===Q(q).a?"ok":"bad"),String(i+1));b.type="button";b.setAttribute("aria-label","Question "+(i+1));b.onclick=()=>{r.pos=i;save();render()};dots.appendChild(b)});
+  const c=el("div","card");c.style.display="flex";c.style.flexDirection="column";c.style.gap="14px";col.appendChild(c);
+  const qid=r.qs[r.pos];c.insertAdjacentHTML("beforeend","<div class='row' style='justify-content:space-between'><span class='eyebrow'>Question "+(r.pos+1)+" of "+N+"</span><span class='tag'>"+(G.split?(half(qid.split(".")[0])===2?"Final":"Midterm")+" · ":"")+esc(ALL[qid.split(".")[0]].t)+"</span></div>");
+  const nav=el("div","row");
+  qWidget(c,qid,{w:1,remind:true,get:()=>r.ans[qid],set:v=>{r.ans[qid]=v;save()},onDone:()=>{paintNav();const d=dots.children[r.pos];d.classList.add(r.ans[qid]===Q(qid).a?"ok":"bad")}});
+  c.appendChild(nav);
+  function paintNav(){nav.innerHTML="";
+    if(r.pos>0){const b=el("button","btn","← Previous");b.type="button";b.onclick=()=>{r.pos--;save();render();window.scrollTo(0,0)};nav.appendChild(b)}
+    if(r.pos<N-1){const b=el("button","btn"+(r.ans[qid]!==undefined?" pri":""),"Next →");b.type="button";b.onclick=()=>{r.pos++;save();render();window.scrollTo(0,0)};nav.appendChild(b)}
+    const left=N-Object.keys(r.ans).length;
+    const f=el("button","btn"+(left===0?" pri":" ghost"),left===0?"See results →":"Finish now ("+left+" unanswered)");f.type="button";f.onclick=()=>{r.fin=true;r.pos=-1;save();render();window.scrollTo(0,0)};if(left===0||r.pos===N-1||r.fin)nav.appendChild(f);
+  }
+  paintNav();
+}
+function results(col,r){
+  const N=r.qs.length,sc=runScore(r),pct=sc/N;
+  const c=el("div","card hero");col.appendChild(c);
+  c.innerHTML="<div class='eyebrow'>"+esc(r.name)+" · results</div><div class='row' style='align-items:baseline;gap:16px'><span class='big-score'>"+Math.round(pct*100)+"%</span><span class='lede'>"+sc+" of "+N+" correct"+(Object.keys(r.ans).length<N?" ("+(N-Object.keys(r.ans).length)+" skipped)":"")+"</span></div><p class='muted'>"+(pct>=.8?"That's exam-ready territory. Keep it fresh with a smart test before the exam.":pct>=.6?"Good. The topics below with red marks are where your next points are.":"Each miss below has a lesson. Open the Focus ones first; this guide has already moved them to the top of your plan.")+"</p>";
+  const by={};r.qs.forEach(q=>{const t=q.split(".")[0];by[t]=by[t]||[0,0];by[t][1]++;if(r.ans[q]===Q(q).a)by[t][0]++});
+  const ts=Object.keys(by).sort((a,b)=>by[a][0]/by[a][1]-by[b][0]/by[b][1]);
+  const tb=el("div","card");col.appendChild(tb);
+  tb.innerHTML="<h3 style='margin-bottom:8px'>By topic</h3><table class='rtable'><tr><th>Topic</th><th style='text-align:right'>Score</th><th>Level before → now</th><th></th></tr>"+ts.map(t=>"<tr><td>"+esc(ALL[t].t)+"</td><td class='n'>"+by[t][0]+" / "+by[t][1]+"</td><td><span class='pill "+(r.lv0[t]||"new")+"'>"+LV[r.lv0[t]||"new"]+"</span> → "+pill(t)+"</td><td><button type='button' class='linkish' data-go='"+t+"'>Lesson</button></td></tr>").join("")+"</table>";
+  tb.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go("learn",b.dataset.go));
+  const row=el("div","row");col.appendChild(row);
+  const rv=el("button","btn","Review my answers");rv.type="button";rv.onclick=()=>{r.pos=0;save();render()};row.appendChild(rv);
+  const pl=el("button","btn pri","Back to my plan");pl.type="button";pl.onclick=()=>go("plan");row.appendChild(pl);
+  const ns=el("button","btn","New smart test");ns.type="button";ns.onclick=()=>newRun("smart","Smart test",smartQs(15));row.appendChild(ns);
+}
+
+/* ---------- cheat sheet ---------- */
+function vSheet(){
+  const col=el("div","col");col.style.maxWidth="1080px";main.appendChild(col);
+  col.insertAdjacentHTML("beforeend","<div><div class='eyebrow'>Cheat sheet</div><h1>Every rule on one page</h1><p class='lede' style='margin-top:6px'>Sorted weakest first. Red-bordered cards are your Focus topics and show every trap; strong topics show just one.</p></div>");
+  const g=el("div","sheet");col.appendChild(g);
+  ordered().forEach(t=>{const T=ALL[t],l=lvl(t);const tr=l==="strong"?T.traps.slice(0,1):T.traps;
+    const c=el("div","scard "+(l==="focus"?"focus":""),"<div class='row' style='justify-content:space-between'><h3>"+esc(T.t)+"</h3>"+pill(t)+"</div><div class='r'>"+esc(T.rule)+"</div><div>"+T.f.map(x=>"<code>"+esc(x)+"</code>").join("")+"</div><ul>"+tr.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>");
+    const b=el("button","linkish","Open lesson");b.type="button";b.onclick=()=>go("learn",t);c.appendChild(b);g.appendChild(c)});
+}
+
+render();
+})();
+
+</script>
+
+</body></html>
