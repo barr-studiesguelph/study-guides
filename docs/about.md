@@ -4,7 +4,7 @@ title: About
 
 # About this site
 
-Hi, I'm **Hakan Barr**, a University of Guelph student. I started making study guides for my friends before exams, and they found them useful enough that I built this site so anyone in our courses can use them.
+Hi, I'm **Hakan Barr**, a Commerce student at the University of Guelph. I started making study guides for my friends before exams, and they found them useful enough that I built this site so anyone in our courses can use them.
 
 ## How the study sets are made
 
