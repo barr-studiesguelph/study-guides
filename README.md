@@ -6,10 +6,10 @@ Free, interactive study guides for University of Guelph courses, made by **Hakan
 
 | Course | Study sets |
 |---|---|
-| ECON*1050 Introductory Microeconomics | Midterm Prep, Final Prep (adaptive lessons, interactive graphs, practice exams), One-Graph Microeconomics |
-| CALC1200 Calculus I | Chapters 4–6 and Chapters 7–9 study paths |
-| MGMT 1000 Introduction to Management | Chapters 1–6, Chapters 7–11 and a full-course set (summaries, flashcards, practice tests, case study) |
-| Spanish | ¡Hola! Repaso, Lecciones 1–12 (vocabulary, grammar and culture notes, quizzes, drills) |
+| ECON\*1050 Introductory Microeconomics | Midterm Prep, Final Prep (adaptive lessons, interactive graphs, practice exams), One-Graph Microeconomics |
+| MATH\*1200 Calculus I | Chapters 4–6 and Chapters 7–9 study paths |
+| MGMT\*1000 Introduction to Business | Chapters 1–6, Chapters 7–11 and a full-course set (summaries, flashcards, practice tests, case study) |
+| SPAN\*1100 Introductory Spanish I | ¡Hola! Repaso, Lecciones 1–12 (vocabulary, grammar and culture notes, quizzes, drills) |
 
 Not affiliated with the University of Guelph. The study sets are study aids, not official course material.
 
@@ -26,6 +26,8 @@ Not affiliated with the University of Guelph. The study sets are study aids, not
 2. Add a link back to the subject page at the top of the set, plus a **Reset my progress** link (see an existing set for the pattern), and give it a storage key no other set uses.
 3. Add a row for it to the subject's `index.md`.
 4. Commit. The site republishes in about a minute.
+
+A new subject also needs a line in the `nav` list in `zensical.toml`.
 
 ## Preview locally
 

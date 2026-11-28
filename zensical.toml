@@ -3,16 +3,24 @@
 # ─────────────────────────────────────────────────────────────
 [project]
 site_name = "Study Hub"
-site_description = "Free study guides for ECON*1050, CALC1200, MGMT 1000 and Spanish, made by Hakan Barr."
+site_description = "Free study guides for ECON*1050, MATH*1200, MGMT*1000 and SPAN*1100, made by Hakan Barr."
 site_author = "Hakan Barr"
 site_url = "https://barr-studiesguelph.github.io/study-guides/"
 repo_url = "https://github.com/barr-studiesguelph/study-guides"
 repo_name = "study-guides"
 copyright = '© 2026 Hakan Barr · Not affiliated with the University of Guelph · <a href="https://docs.google.com/forms/d/e/1FAIpQLSeo9opbeghVZQBGIgcvZvCzqKQ3hyMv2AI00okYSayICoDnlw/viewform" target="_blank" rel="noopener">Share feedback</a>'
 
-# No "nav" list here on purpose: the menu builds itself from the
-# folders in docs/. Drop a new .md file into docs/economics/ and it
-# appears under Economics automatically.
+# Top menu. Each subject's page (docs/<subject>/index.md) links to its
+# study sets, so a new study set only needs a row on that page. A new
+# subject needs a line here too.
+nav = [
+  { "Home" = "index.md" },
+  { "About" = "about.md" },
+  { "Economics" = "economics/index.md" },
+  { "Management" = "management/index.md" },
+  { "MATH*1200" = "math-1200/index.md" },
+  { "Spanish" = "spanish/index.md" },
+]
 
 # Math rendering (KaTeX) and small style tweaks
 extra_javascript = [

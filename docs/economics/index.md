@@ -4,7 +4,7 @@ title: Economics
 
 # Economics
 
-## ECON*1050: Introductory Microeconomics
+## ECON\*1050: Introductory Microeconomics
 
 | Study set | What's inside |
 |---|---|

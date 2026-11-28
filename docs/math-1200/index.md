@@ -1,8 +1,8 @@
 ---
-title: CALC1200
+title: MATH*1200
 ---
 
-# CALC1200
+# MATH\*1200: Calculus I
 
 | Study set | What's inside |
 |---|---|

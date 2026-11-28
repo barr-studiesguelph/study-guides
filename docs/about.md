@@ -10,7 +10,7 @@ Hi, I'm **Hakan Barr**, a Commerce student at the University of Guelph. I starte
 
 I make each study set with an AI assistant (Claude), working from my own course notes and study material. Mistakes can still slip through, so treat them as a study aid, not an official source, and check anything important against your lectures and textbook.
 
-This site isn't affiliated with the University of Guelph or any professor, and it isn't official course material. The MGMT 1000 sets are paraphrased from the open textbook *Introduction to Management* (Rodenburg, Conway and Dajka, CC BY 4.0), which each set credits.
+This site isn't affiliated with the University of Guelph or any professor, and it isn't official course material. The MGMT\*1000 sets are paraphrased from the open textbook *Introduction to Management* (Rodenburg, Conway and Dajka, CC BY 4.0), which each set credits.
 
 ## Your privacy
 

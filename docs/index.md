@@ -15,23 +15,23 @@ Free, interactive study guides by **Hakan Barr** for courses I'm taking or have 
 
     ---
 
-    ECON*1050 midterm and final prep with interactive graphs, plus the one-graph guide.
+    ECON\*1050 midterm and final prep with interactive graphs, plus the one-graph guide.
 
     [:octicons-arrow-right-24: Browse economics](economics/index.md)
 
--   :lucide-sigma:{ .lg .middle } **CALC1200**
+-   :lucide-sigma:{ .lg .middle } **MATH\*1200**
 
     ---
 
     Chapters 4–6 and 7–9 study paths: templates, concept checks, practice and exam-level problems.
 
-    [:octicons-arrow-right-24: Browse CALC1200](CALC1200/index.md)
+    [:octicons-arrow-right-24: Browse MATH\*1200](math-1200/index.md)
 
 -   :lucide-briefcase:{ .lg .middle } **Management**
 
     ---
 
-    MGMT 1000 summaries, flashcards, practice tests and case study.
+    MGMT\*1000 summaries, flashcards, practice tests and case study.
 
     [:octicons-arrow-right-24: Browse management](management/index.md)
 
@@ -39,7 +39,7 @@ Free, interactive study guides by **Hakan Barr** for courses I'm taking or have 
 
     ---
 
-    ¡Hola! Lecciones 1–12: vocabulary, grammar, culture, quizzes and drills.
+    SPAN\*1100 ¡Hola! Lecciones 1–12: vocabulary, grammar, culture, quizzes and drills.
 
     [:octicons-arrow-right-24: Browse Spanish](spanish/index.md)
 

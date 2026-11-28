@@ -4,7 +4,7 @@ title: Management
 
 # Management
 
-## MGMT 1000: Introduction to Management
+## MGMT\*1000: Introduction to Business
 
 Each study set has chapter summaries with a key-terms sidebar, flashcards and randomized practice tests.
 
