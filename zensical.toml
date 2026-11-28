@@ -3,7 +3,7 @@
 # ─────────────────────────────────────────────────────────────
 [project]
 site_name = "Study Hub"
-site_description = "Free study guides for ECON*1050, CALC1200 and MGMT 1000, made by Hakan Barr."
+site_description = "Free study guides for ECON*1050, CALC1200, MGMT 1000 and Spanish, made by Hakan Barr."
 site_author = "Hakan Barr"
 site_url = "https://barr-studiesguelph.github.io/study-guides/"
 repo_url = "https://github.com/barr-studiesguelph/study-guides"

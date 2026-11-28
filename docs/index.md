@@ -7,7 +7,7 @@ hide:
 
 # Study Hub
 
-Free, interactive study guides by **Hakan Barr** for courses I've taken. Each study set mixes short explanations with practice questions that explain why an answer is right or wrong, so you can test yourself before the exam.
+Free, interactive study guides by **Hakan Barr** for courses I'm taking or have taken. Each study set mixes short explanations with practice questions that explain why an answer is right or wrong, so you can test yourself before the exam.
 
 <div class="grid cards" markdown>
 
@@ -34,6 +34,14 @@ Free, interactive study guides by **Hakan Barr** for courses I've taken. Each st
     MGMT 1000 summaries, flashcards, practice tests and case study.
 
     [:octicons-arrow-right-24: Browse management](management/index.md)
+
+-   :lucide-languages:{ .lg .middle } **Spanish**
+
+    ---
+
+    ¡Hola! Lecciones 1–12: vocabulary, grammar, culture, quizzes and drills.
+
+    [:octicons-arrow-right-24: Browse Spanish](spanish/index.md)
 
 </div>
 
