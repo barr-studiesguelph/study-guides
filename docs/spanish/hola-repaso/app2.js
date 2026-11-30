@@ -9,7 +9,7 @@ function feedback(el,result,answers,extra=''){
 function drillKeys(check,next,id){document.onkeydown=e=>{if(e.key!=='Enter')return;const inp=document.getElementById(id);if(!inp)return;e.preventDefault();if(inp.dataset.done==='1')next();else check()}}
 
 // ================= NUMBERS =================
-const nm={mode:store.get('nmode','toEs'),range:store.get('nrange','mix'),nouns:store.get('nnouns',false),streak:0};
+const nm={mode:(x=>x==='ord'?'toEs':x)(store.get('nmode','toEs')),range:store.get('nrange','mix'),nouns:store.get('nnouns',false),streak:0};
 const RANGES=[['a','0–40','L1'],['b','40–199','L2'],['c','200–999','L3'],['d','1,000–2,000,000','L3'],['mix','Mixed','all']];
 const MNOUNS=['libros','estudiantes','dólares','hombres','platos'], FNOUNS=['sillas','mesas','personas','mujeres','páginas'];
 const ORDN=[['día','m'],['piso','m'],['año','m'],['semana','f'],['clase','f'],['lección','f']];
@@ -20,7 +20,7 @@ function genNum(){
 }
 function renderNumbers(m){
   m.innerHTML=`<section class="panel"><h2>Números</h2><p class="sub">Type the number in Spanish (or the reverse). Watch <i>un/una</i>, <i>cien/ciento</i>, the feminine hundreds and <i>millón de</i>. Press <kbd>Enter</kbd> to check, then <kbd>Enter</kbd> again for the next one.</p>
-   <div class="row"><div class="seg" id="nMode"><button data-v="toEs" aria-pressed="${nm.mode==='toEs'}">Number → Spanish</button><button data-v="toNum" aria-pressed="${nm.mode==='toNum'}">Spanish → number</button><button data-v="ord" aria-pressed="${nm.mode==='ord'}">Ordinals (L12)</button></div></div>
+   <div class="row"><div class="seg" id="nMode"><button data-v="toEs" aria-pressed="${nm.mode==='toEs'}">Number → Spanish</button><button data-v="toNum" aria-pressed="${nm.mode==='toNum'}">Spanish → number</button></div></div>
    ${nm.mode!=='ord'?`<div class="row" style="margin-top:10px"><div class="seg" id="nRange">${RANGES.map(([k,t,l])=>`<button data-v="${k}" aria-pressed="${nm.range===k}">${t} <span class="muted">${l}</span></button>`).join('')}</div>
    ${nm.mode==='toEs'?`<span class="checks"><label><input type="checkbox" id="nNouns" ${nm.nouns?'checked':''}> with nouns (agreement)</label></span>`:''}</div>`:''}
    <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><span class="muted" id="nLabel"></span><span class="streak" id="nStreak"></span></div>
@@ -126,10 +126,10 @@ function renderClock(m){
 }
 
 // ================= VERBS =================
-const vb={tenses:new Set(store.get('vt',['present'])),vos:store.get('vvos',false),lessonOnly:store.get('vlo',true),streak:0,chart:false};
+const vb={tenses:new Set((a=>a.length?a:['present'])(store.get('vt',['present']).filter(id=>TENSES.some(t=>t.id===id&&t.l<=EXAM)))),vos:store.get('vvos',false),lessonOnly:store.get('vlo',true),streak:0,chart:false};
 function renderVerbs(m){
-  const avail=TENSES;
-  m.innerHTML=`<section class="panel"><h2>Verbos</h2><p class="sub">Conjugate the verb for the person shown. Pick the tenses you need; each is tagged with the lesson that teaches it.</p>
+  const avail=TENSES.filter(t=>t.l<=EXAM);
+  m.innerHTML=`<section class="panel"><h2>Verbos</h2><p class="sub">Conjugate the verb for the person shown. Lecciones 1–6 cover the present tense (regular, stem-changing and irregular <i>yo</i> forms) and the present progressive from Lección 5.</p>
    <div class="drill-grid"><div class="card opts-box">
      <span class="lab">Tenses</span><div class="checks" id="vT">${avail.map(t=>`<label><input type="checkbox" value="${t.id}" ${vb.tenses.has(t.id)?'checked':''}> ${t.name} <span class="muted">L${t.l}</span></label>`).join('')}</div>
      <span class="lab">Options</span><div class="checks"><label><input type="checkbox" id="vVos" ${vb.vos?'checked':''}> include vosotros</label><label><input type="checkbox" id="vLo" ${vb.lessonOnly?'checked':''}> only verbs up to my latest selected lesson</label></div>
@@ -147,7 +147,7 @@ function renderVerbs(m){
   $('#vLo').onchange=e=>{vb.lessonOnly=e.target.checked;store.set('vlo',vb.lessonOnly);next()};
   let cur;
   const NOPROG=['estar','poder','saber'];
-  function pool(){let p=vb.lessonOnly?VERBS.filter(v=>v.l<=Math.max(2,maxL())):VERBS;return p.length?p:VERBS}
+  function pool(){const base=VERBS.filter(v=>v.l<=EXAM);let p=vb.lessonOnly?base.filter(v=>v.l<=Math.max(2,maxL())):base;return p.length?p:base}
   function drawChart(){
     const forms=conjugate(cur.v,cur.t), labels=cur.t==='commands'?CMD_PERSONS:PERSONS;
     $('#vChart').innerHTML=`<table class="vtable">${forms.map((f,i)=>(!vb.vos&&i===(cur.t==='commands'?5:4))?'':`<tr><td>${labels[i]}</td><td>${esc(f)}</td></tr>`).join('')}</table>`;

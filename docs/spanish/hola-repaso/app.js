@@ -1,4 +1,5 @@
-const LESSONS=['En la universidad','Estudiantes y profesores','En casa','Celebraciones','En un restaurante','En el mercado','Un fin de semana','Actividades al aire libre','Ir de compras','La tecnología','¡Buen viaje!','En el hotel'];
+const EXAM=6; // this set covers Lecciones 1–6
+const LESSONS=['En la universidad','Estudiantes y profesores','En casa','Celebraciones','En un restaurante','En el mercado'];
 const HUES=[336,18,42,95,152,176,198,218,244,268,292,4];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -8,10 +9,10 @@ const store={get(k,d){try{const v=localStorage.getItem('hola:'+k);return v==null
 
 // ----- Parse vocabulary -----
 const WORDS=[];
-for(let l=1;l<=12;l++){let cat='';(VOCAB[l]||'').split('\n').forEach(line=>{line=line.trim();if(!line)return;if(line.startsWith('#')){cat=line.slice(1).trim();return}const i=line.indexOf(' = ');if(i<0)return;WORDS.push({l,cat,es:line.slice(0,i),en:line.slice(i+3),id:l+':'+line.slice(0,i)})})}
+for(let l=1;l<=EXAM;l++){let cat='';(VOCAB[l]||'').split('\n').forEach(line=>{line=line.trim();if(!line)return;if(line.startsWith('#')){cat=line.slice(1).trim();return}const i=line.indexOf(' = ');if(i<0)return;WORDS.push({l,cat,es:line.slice(0,i),en:line.slice(i+3),id:l+':'+line.slice(0,i)})})}
 
 // ----- State -----
-const state={sel:new Set(store.get('sel',[1,2,3,4,5,6,7,8,9,10,11,12])),known:new Set(store.get('known',[])),tab:'cards'};
+const state={sel:new Set((s=>s.length?s:[1,2,3,4,5,6])(store.get('sel',[]).filter(l=>l<=EXAM))),known:new Set(store.get('known',[])),tab:'cards'};
 const saveSel=()=>store.set('sel',[...state.sel]);
 const saveKnown=()=>store.set('known',[...state.known]);
 const selWords=()=>WORDS.filter(w=>state.sel.has(w.l));
@@ -24,7 +25,7 @@ function renderFlags(){
   $('#flags').innerHTML=LESSONS.map((t,i)=>`<button class="flag" ${hueStyle(i+1)} data-l="${i+1}" aria-pressed="${state.sel.has(i+1)}" title="Lección ${i+1}: ${esc(t)}"><span class="n">${i+1}</span><span class="t">${esc(t)}</span></button>`).join('');
 }
 $('#flags').addEventListener('click',e=>{const b=e.target.closest('.flag');if(!b)return;const l=+b.dataset.l;state.sel.has(l)?state.sel.delete(l):state.sel.add(l);saveSel();renderFlags();renderStats();render()});
-$('#allL').onclick=()=>{state.sel=new Set([1,2,3,4,5,6,7,8,9,10,11,12]);saveSel();renderFlags();renderStats();render()};
+$('#allL').onclick=()=>{state.sel=new Set([1,2,3,4,5,6]);saveSel();renderFlags();renderStats();render()};
 $('#noneL').onclick=()=>{state.sel=new Set();saveSel();renderFlags();renderStats();render()};
 
 function renderStats(){

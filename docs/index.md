@@ -39,7 +39,7 @@ Free, interactive study guides by **Hakan Barr** for courses I'm taking or have 
 
     ---
 
-    SPAN\*1100 ¡Hola! Lecciones 1–12: vocabulary, grammar, culture, quizzes and drills.
+    SPAN\*1100 ¡Hola! Lecciones 1–6: vocabulary, grammar, culture, quizzes and drills.
 
     [:octicons-arrow-right-24: Browse Spanish](spanish/index.md)
 
