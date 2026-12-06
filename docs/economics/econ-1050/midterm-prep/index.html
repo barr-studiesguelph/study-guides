@@ -1224,8 +1224,50 @@ function vPlan(){
   });
   const foot=el("div","row");col.appendChild(foot);
   const rd=el("button","btn ghost sm","Retake the check-in");rd.type="button";rd.onclick=()=>{S.diag={started:true,pos:0,ans:{},done:false,retaking:true};save();go("start")};foot.appendChild(rd);
+  const ex=el("button","btn ghost sm","Export my results");ex.type="button";ex.onclick=()=>showExport(col);foot.appendChild(ex);
   const rs=el("button","btn ghost sm","Reset all my progress");rs.type="button";let armed=false;rs.onclick=()=>{if(!armed){armed=true;rs.textContent="Tap again to erase everything";rs.style.borderColor="var(--focus)";return}S=fresh();save();go("start")};foot.appendChild(rs);
   foot.appendChild(el("span","muted","Progress is saved in this browser only."));
+}
+
+/* ---------- export my results (Study Hub) ---------- */
+function resultsText(){
+  const L=[],today=new Date().toISOString().slice(0,10);
+  L.push(G.title+": my results (exported "+today+")","");
+  L.push("TOPICS (level · accuracy on my last 6 answers · answers so far)");
+  ordered().forEach(t=>{const a=acc(t),n=(S.hist[t]||[]).length;L.push("- "+ALL[t].t+": "+LV[lvl(t)]+" · "+(a==null?"no answers yet":Math.round(a*100)+"%")+" · "+n+" answered")});
+  const runs=Object.keys(S.runs).map(k=>S.runs[k]).filter(r=>r&&r.qs&&r.ans&&Object.keys(r.ans).length);
+  if(runs.length){L.push("","PRACTICE TESTS");runs.forEach(r=>{const n=Object.keys(r.ans).length;L.push("- "+r.name+": "+runScore(r)+" of "+r.qs.length+" correct"+(n<r.qs.length?" ("+n+" answered"+(r.fin?")":", not finished)"):""))})}
+  const miss=[],add=(qid,v,src)=>{if(v===undefined||v===null)return;let q;try{q=Q(qid)}catch(e){return}if(v===q.a)return;miss.push({q,v,src})};
+  Object.keys(S.diag.ans||{}).forEach(qid=>add(qid,S.diag.ans[qid],"Check-in"));
+  Object.keys(S.chk||{}).forEach(qid=>add(qid,S.chk[qid],"Lesson check"));
+  runs.forEach(r=>r.qs.forEach(qid=>add(qid,r.ans[qid],r.name)));
+  if(miss.length){
+    const shown=miss.slice(-40);
+    L.push("","QUESTIONS I MISSED ("+miss.length+(miss.length>shown.length?", most recent "+shown.length+" shown":"")+")");
+    shown.forEach((m,i)=>{L.push("",(i+1)+". ["+ALL[m.q.t].t+" · "+m.src+"] "+m.q.text);
+      if(m.q.tb)L.push("   Table: "+m.q.tb.map(r=>r.join(" | ")).join(" / "));
+      L.push("   My answer: "+(m.v<0?"I wasn't sure":m.q.opts[m.v]),"   Correct answer: "+m.q.opts[m.q.a])});
+  }
+  L.push("","Please make me practice drills for "+G.title.replace(/ (Final|Midterm) Prep$/,"")+" that focus on my Focus and Review topics and the kinds of questions I missed. Explain why each answer is right.");
+  return L.join("\n");
+}
+function showExport(host){
+  let box=document.getElementById("exportBox");if(box){box.remove();return}
+  const txt=resultsText();
+  box=el("div","card");box.id="exportBox";box.style.cssText="display:flex;flex-direction:column;gap:10px";
+  box.appendChild(el("h3",null,"Your results"));
+  box.appendChild(el("p","muted","Copy this into a new Claude chat to get practice drills for what you need most. It's made from the results saved in this browser, and nothing is sent anywhere."));
+  const ta=el("textarea");ta.readOnly=true;ta.value=txt;ta.rows=12;ta.setAttribute("aria-label","Your results as text");
+  ta.style.cssText="width:100%;font:13px/1.45 var(--f-mono);padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical";
+  box.appendChild(ta);
+  const row=el("div","row");box.appendChild(row);
+  const cp=el("button","btn pri sm","Copy to clipboard");cp.type="button";
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(txt);cp.textContent="Copied ✓"}catch(e){ta.focus();ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}cp.textContent=ok?"Copied ✓":"Select the text above and copy it"}};
+  row.appendChild(cp);
+  const dl=el("button","btn ghost sm","Download as a text file");dl.type="button";
+  dl.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download=G.title.replace(/[^A-Za-z0-9]+/g,"-")+"-results.txt";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+  row.appendChild(dl);
+  host.appendChild(box);box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
 /* ---------- lessons ---------- */

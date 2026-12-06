@@ -12,4 +12,6 @@ title: Economics
 | [**Final Prep**](econ-1050/final-prep/index.html) | Everything for the final: the second half plus midterm review, with the same adaptive lessons and practice exams |
 | [**One-Graph Microeconomics**](econ-1050/one-graph/index.html) | How every midterm topic connects back to one supply-and-demand graph, with a policy lab you can drag: ceilings, floors, quotas, taxes and trade |
 
+Want extra practice on your weak spots? On the *My plan* tab of the Midterm or Final Prep, use **Export my results** to copy your results, then paste them into a new Claude chat and ask for drills.
+
 Your progress saves only in your own browser, so nobody else can see it or change it. On a shared computer, use **Reset all my progress** on the *My plan* tab of the Midterm or Final Prep when you're done.
