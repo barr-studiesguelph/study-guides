@@ -1,0 +1,470 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ECON*1050 Market Graphs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, clear and exact
+   IDEA a textbook figure you can operate: one plate, curves in textbook inks, areas shaded on demand
+   PICTURE the live graph, large, with points, guides and shaded areas switched on from chips beneath it
+   COLOUR white paper, near-black ink, demand-side blue, cost-side red, area tints (CS blue, PS green, DWL red hatch, revenue amber)
+   TYPE Archivo 800 display + Source Sans 3 text
+   LAYOUT laptop: market tabs across the top, graph left with chips under it, reading guide right; phone: tabs scroll, graph, chips, guide */
+:root{color-scheme:light dark;--paper:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#eceef2);--soft:light-dark(#5a606c,#a4aab6);--line:light-dark(#dcdfe6,#2b2f37);--card:light-dark(#ffffff,#171a1f);--tint:light-dark(#f3f4f7,#1d2026);--dem:light-dark(#1d5fd1,#74a6ff);--sup:light-dark(#cf3f17,#ff7d55);--atc:light-dark(#7a3dc0,#b893ff);--avc:light-dark(#9a6a06,#e3b44b);--cs:light-dark(#2d6ee6,#5f92ff);--ps:light-dark(#178f50,#3fd086);--dwl:light-dark(#e03535,#ff6b6b);--rev:light-dark(#d99a00,#f2c13d);--hi:light-dark(#f0b400,#f5c542)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{padding-block:22px 8px}
+h1{font:800 clamp(30px,4.2vw,44px)/1.05 Archivo,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{color:var(--soft);margin:6px 0 0;max-width:62ch}
+nav{padding-block:10px 12px;border-bottom:1px solid var(--line)}
+.groups{display:grid;gap:8px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>span{font-size:14px;font-weight:700;color:var(--soft);width:9.5em;flex:none}
+.tab{flex:none;font:600 15px "Source Sans 3",sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 13px;cursor:pointer;min-height:36px;white-space:nowrap}
+.tab:hover{border-color:var(--ink)}
+.tab[aria-current=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tab:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--dem);outline-offset:2px}
+main{padding-block:18px 56px}
+.grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 360px}.side{position:sticky;top:16px;align-self:start}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+.fhead h2{font:800 clamp(24px,2.8vw,30px)/1.1 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+.fhead p{margin:4px 0 0;color:var(--soft)}
+.fig{position:relative;height:clamp(330px,46vw,520px);margin-top:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.ax{stroke:var(--ink);stroke-width:1.6}
+.guide{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 4;opacity:.55;fill:none}
+.axt{font:600 14px "Source Sans 3",sans-serif;fill:var(--soft)}
+.tick{font:400 13px "Source Sans 3",sans-serif;fill:var(--soft)}
+.vlab{font:700 13px "Source Sans 3",sans-serif;fill:var(--ink)}
+.clab{font:700 14px "Source Sans 3",sans-serif}
+.atag{font:800 14px Archivo,sans-serif}
+.ptag{font:600 13px "Source Sans 3",sans-serif;fill:var(--ink)}
+.seglab{font:700 13px "Source Sans 3",sans-serif}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:12px 0 2px;padding:12px 14px;background:var(--tint);border-radius:12px}
+.ctl label{font-weight:700;white-space:nowrap}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums;min-width:8.5em}
+.ctl input[type=range]{flex:1 1 180px;accent-color:var(--ink);height:28px}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;padding:7px 16px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.elhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 10px}
+.elhead h3{font:800 18px Archivo,sans-serif;margin:0 auto 0 0}
+.btn{font:600 14px "Source Sans 3",sans-serif;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:36px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;font:600 15px "Source Sans 3",sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer;min-height:40px;text-align:left}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 13%,var(--card))}
+.sw{flex:none;width:14px;height:14px;border-radius:4px;background:var(--c);display:inline-block}
+.sw.pt{border-radius:50%;width:12px;height:12px}
+.sw.seg{height:4px;border-radius:2px;width:16px}
+.sw.txt{background:none;border:2px solid var(--c)}
+.chip[aria-pressed=false] .sw{opacity:.45}
+.read{display:grid;gap:10px;margin-top:14px}
+.ri{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--tint)}
+.ri .sw{margin-top:5px}
+.ri b{font-weight:700}
+.ri .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:6px;color:var(--soft)}
+.ri p{margin:2px 0 0;font-size:15px}
+.empty{color:var(--soft);font-size:15px;margin:12px 0 0}
+.side h3{font:800 18px Archivo,sans-serif;margin:0 0 8px}
+.side h3+*{margin-top:0}
+.status{margin:0 0 14px;padding:10px 12px;border-left:4px solid var(--ink);background:var(--tint);font-weight:600}
+.rules{margin:0 0 18px;padding-left:20px}
+.rules li{margin-bottom:7px}
+.nums{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:18px}
+.nums td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.nums td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;padding-left:12px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--soft)}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:18px;height:3px;border-radius:2px;background:var(--c)}
+.mx{overflow-x:auto;margin:4px 0 8px}
+.mx table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.mx th,.mx td{border:1px solid var(--line);padding:6px 9px;text-align:center}
+.mx th{background:var(--tint)}
+.mx td.ne{outline:2.5px solid var(--dwl);outline-offset:-3px;font-weight:700}
+.note{font-size:15px;margin:6px 0 18px}
+@media(max-width:700px){.grp{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}.grp>span{width:auto;margin-right:4px}.tab{scroll-snap-align:start}}
+</style>
+
+<header class="band"><div class="wrap">
+  <p style="margin:0 0 10px;font-size:14px"><a href="../../" style="color:var(--soft)">&larr; Hakan Barr’s Study Hub · Economics</a></p>
+  <h1>Market Graphs</h1>
+  <p class="sub">Every market from ECON*1050 on one graph. Pick a market, then switch on the points and areas you want to see. All numbers are worked out from the curves shown.</p>
+</div></header>
+
+<nav class="band" aria-label="Markets"><div class="wrap groups" id="tabs"></div></nav>
+
+<main class="band"><div class="wrap grid">
+  <section class="card">
+    <div class="fhead"><h2 id="mname"></h2><p id="mwhat"></p></div>
+    <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Market graph"></svg></div>
+    <div id="ctl"></div>
+    <div class="elhead"><h3>Show on the graph</h3><button class="btn" id="all">Show all</button><button class="btn" id="none">Clear</button></div>
+    <div class="chips" id="chips"></div>
+    <div class="read" id="read"></div>
+  </section>
+  <aside class="card side">
+    <div id="status"></div>
+    <h3>How to read it</h3>
+    <ul class="rules" id="rules"></ul>
+    <h3>Key numbers</h3>
+    <table class="nums" id="nums"></table>
+    <div id="extra"></div>
+    <div class="key"><span style="--c:var(--dem)"><i></i>Demand side: D, MR, MB, MRP</span><span style="--c:var(--sup)"><i></i>Cost side: S, MC, MCL</span><span style="--c:var(--atc)"><i></i>ATC</span><span style="--c:var(--avc)"><i></i>AVC</span></div>
+  </aside>
+</div></main>
+
+<script>
+{
+const svg=document.getElementById("svg"),fig=document.getElementById("fig");
+const lin=(a,b)=>q=>a+b*q;
+const S=(f,a,b,n=120)=>{const p=[];for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;p.push([x,f(x)])}return p};
+const R=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+const btw=(f,g,a,b)=>[...S(f,a,b,60),...S(g,a,b,60).reverse()];
+const f1=v=>{const n=Math.abs(v),r=Math.round(n);const s=Math.abs(n-r)<0.05?r.toLocaleString("en-US"):n.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1});return (v<-0.04?"−":"")+s};
+const $=v=>(v<-0.04?"−$":"$")+f1(Math.abs(v));
+const C=(label,f,a,b,fam,lx,o={})=>({label,pts:S(f,a,b),fam,lp:o.lp||[lx,f(lx)],dash:o.dash??fam==="mr",anchor:o.anchor,w:o.w});
+const Pt=(id,name,pt,tag,val,desc,o={})=>({id,name,kind:"pt",col:"ink",pt,tag,val,desc,...o});
+const Ar=(id,name,col,poly,val,desc,o={})=>({id,name,kind:"area",col,poly,val,desc,...o});
+const Sg=(id,name,col,segs,val,desc,o={})=>({id,name,kind:"seg",col,segs,val,desc,...o});
+const Tx=(id,name,col,val,desc,o={})=>({id,name,kind:"text",col,val,desc,...o});
+const Cv=(id,name,col,curves,val,desc,o={})=>({id,name,kind:"curve",col,curves,val,desc,...o});
+const H=(y,a,b,label,lx,o={})=>C(label,()=>y,a,b,o.fam||"ink",lx,{dash:true,...o});
+const D100=lin(100,-1),S20=lin(20,1);
+
+const M=[
+{key:"market",grp:"Market structures",name:"Competitive market",what:"The benchmark: many buyers and sellers, and no one sets the price.",
+build(){return{xr:[0,100],yr:[0,100],xl:"Quantity",yl:"Price ($)",
+curves:[C("D",D100,0,100,"dem",92),C("S",S20,0,80,"sup",74)],
+els:[Pt("eq","Equilibrium",[40,60],"E","Q = 40, P = $60","Demand meets supply. The last unit is worth exactly what it costs to make (MB = MC).",{on:1}),
+Ar("cs","Consumer surplus","cs",[[0,100],[0,60],[40,60]],"$800","Under demand, above the price, out to 40: ½ × 40 × (100 − 60).",{tag:"CS",on:1}),
+Ar("ps","Producer surplus","ps",[[0,20],[0,60],[40,60]],"$800","Above supply, below the price: ½ × 40 × (60 − 20).",{tag:"PS",on:1})],
+rules:["Equilibrium is where demand (marginal benefit) meets supply (marginal cost).","There total surplus, CS + PS, is as large as it can be, so there's no deadweight loss.","Every other graph is judged against this one: less output than this means a deadweight loss."],
+nums:[["Equilibrium","40 at $60"],["Consumer surplus","$800"],["Producer surplus","$800"],["Total surplus","$1,600"]]}}},
+
+{key:"firm",grp:"Market structures",name:"Perfectly competitive firm",what:"One price-taking firm in the short run. Drag the market price and watch its choice.",
+ctl:{type:"range",label:"Market price",min:3.5,max:18,step:.5,value:14,fmt:v=>"$"+f1(v)},
+build(P){
+const AVC=q=>10-2*q+.2*q*q,ATC=q=>AVC(q)+20/q,MC=q=>10-4*q+.6*q*q;
+let qb=6,pb=1e9;for(let q=4;q<9;q+=.001){const a=ATC(q);if(a<pb){pb=a;qb=q}}
+const shut=P<5,q=shut?0:(4+Math.sqrt(16-2.4*(10-P)))/1.2,prof=shut?-20:(P-ATC(q))*q;
+const status=shut?"Price is below min AVC ($5): shut down. The loss is the $20 fixed cost.":Math.abs(prof)<1?"Price equals min ATC: zero economic profit. This is long-run equilibrium.":prof>0?"Price is above min ATC: economic profit. In the long run, firms enter and the price falls.":`Price is between min AVC ($5) and min ATC (${$(pb)}): a loss, but keep producing, since it covers variable cost.`;
+return{xr:[0,12],yr:[0,20],xl:"Output (units)",yl:"Price and cost ($)",status,
+curves:[C("MC",MC,.6,9.4,"sup",8.2),C("ATC",ATC,1.3,12,"atc",11.3),C("AVC",AVC,.3,12,"avc",11.3),C("P = MR = D",()=>P,0,12,"ink",.2,{dash:false,w:2})],
+els:[shut?Tx("opt","Shut down","ink","0 units","Price is below the lowest AVC, so every unit loses money even before fixed costs.",{on:1}):Pt("opt","Profit-maximizing output (P = MC)",[q,P],"P = MC",f1(q)+" units","Keep producing while the next unit sells for more than it costs; stop where MC rises to the price.",{on:1,pos:"nw"}),
+shut?Tx("prof","Economic loss","loss","−$20","Shut down, the firm still pays its $20 fixed cost. Producing would lose more.",{on:1}):Ar("prof",prof>=0?"Economic profit":"Economic loss",prof>=0?"ps":"dwl",R(0,q,ATC(q),P),$(prof),`(P − ATC) × q = (${f1(P)} − ${f1(ATC(q))}) × ${f1(q)}.`,{on:1,tag:Math.abs(prof)<1?"":prof>0?"profit":"loss"}),
+Pt("shut","Shutdown point (min AVC)",[5,5],"min AVC","$5","Below this price, the firm produces nothing in the short run.",{pos:"se"}),
+Pt("be","Break-even point (min ATC)",[qb,pb],"min ATC",$(pb),"At this price economic profit is zero. MC crosses ATC here, at its lowest point.",{pos:"e"}),
+Cv("sup","Short-run supply curve","hi",[{pts:S(MC,5,9.4),fam:"hi"},{pts:[[0,0],[0,5]],fam:"hi"}],"MC above $5","The firm's supply is its MC curve above min AVC. Below $5 it supplies nothing."),
+Ar("tr","Total revenue (P × q)","cs",R(0,q,0,P),$(P*q),"Price times output. Compare with TVC: shut down if TR < TVC.",{tag:"TR"}),
+Ar("tvc","Total variable cost (AVC × q)","rev",R(0,q,0,shut?0:AVC(q)),$(shut?0:AVC(q)*q),"If TR is below this, shut down. Same rule as P < AVC.",{tag:"TVC"})],
+rules:["Output: where P = MC. The firm's demand, MR and AR are all the flat price line.","Profit or loss: compare P with ATC at that output. Area = (P − ATC) × q.","Shut down only if P < min AVC. Break even at min ATC."],
+nums:[["Price",$(P)],["Output",f1(q)+" units"],["ATC at that output",shut?"—":$(ATC(q))],["AVC at that output",shut?"—":$(AVC(q))],["Economic profit",$(prof)]]}}},
+
+{key:"monopoly",grp:"Market structures",name:"Monopoly",what:"One seller facing the whole market demand curve.",
+build(){const MR=lin(100,-2),MC=lin(10,1),ATC=q=>800/q+10+q/2;
+return{xr:[0,100],yr:[0,100],xl:"Quantity",yl:"Price ($)",
+curves:[C("D",D100,0,100,"dem",92),C("MR",MR,0,50,"mr",44),C("MC",MC,0,90,"sup",84)],
+els:[Pt("q","Output: MR = MC",[30,40],"MR = MC","30 units","Quantity is set where the extra revenue from one more unit equals its extra cost.",{on:1,pos:"se"}),
+Pt("p","Price: up to demand",[30,70],"monopoly price","$70","Read the price straight up on the demand curve, not off MC.",{on:1,pos:"ne"}),
+Ar("cs","Consumer surplus","cs",[[0,100],[0,70],[30,70]],"$450","½ × 30 × (100 − 70).",{tag:"CS"}),
+Ar("ps","Producer surplus","ps",[[0,70],[30,70],[30,40],[0,10]],"$1,350","Between the price and MC out to 30: (70 − 40) × 30 + ½ × 30 × (40 − 10).",{tag:"PS"}),
+Ar("dwl","Deadweight loss","dwl",[[30,70],[45,55],[30,40]],"$225","Units 30 to 45 are worth more than they cost but don't get made: ½ × (70 − 40) × 15.",{tag:"DWL"}),
+Pt("comp","Competitive equilibrium (P = MC)",[45,55],"competition","45 at $55","Where demand meets MC: what a competitive industry with these costs would do.",{pos:"ne"}),
+Ar("profit","Profit (with ATC)","ps",R(0,30,ATC(30),70),"$550","Add the ATC curve: profit = (P − ATC) × Q = (70 − 51.7) × 30.",{tag:"profit",extra:[C("ATC",ATC,9,100,"atc",96)]})],
+rules:["Quantity: where MR = MC (30).","Price: go straight up to demand ($70), not to MC ($40).","MR lies below demand: selling one more means cutting the price on every unit.","Compared with competition (45 at $55): less output, higher price, and a deadweight loss."],
+nums:[["Output","30"],["Price","$70"],["MC at that output","$40"],["Competitive outcome","45 at $55"],["Consumer surplus","$450"],["Producer surplus","$1,350"],["Deadweight loss","$225"]]}}},
+
+{key:"discrimination",grp:"Market structures",name:"Perfect price discrimination",what:"A monopoly that charges every buyer the most they'll pay.",
+build(){return{xr:[0,100],yr:[0,100],xl:"Quantity",yl:"Price ($)",
+curves:[C("D = MR",D100,0,100,"dem",86),C("MC",lin(10,1),0,90,"sup",84)],
+els:[Pt("q","Output: demand = MC",[45,55],"D = MC","45 units","Each extra unit sells at its own price, so the firm sells every unit worth more than its cost.",{on:1,pos:"ne"}),
+Ar("firm","Firm's surplus (all of it)","ps",[[0,100],[45,55],[0,10]],"$2,025","The whole area between demand and MC: ½ × 45 × (100 − 10).",{on:1,tag:"firm"}),
+Tx("cs","Consumer surplus","cs","$0","Everyone pays their maximum, so buyers keep nothing."),
+Tx("dwl","Deadweight loss","dwl","$0","Output is the efficient 45 units, the same as competition."),
+Pt("single","Single-price monopoly, for comparison",[30,70],"single price","30 at $70","With one price, MR falls below demand and output drops to 30.",{pos:"ne",extra:[C("MR (single price)",lin(100,-2),0,50,"mr",44)]})],
+rules:["MR is the demand curve: a lower price on one unit doesn't lower the others.","Output: where demand = MC, the efficient quantity. No deadweight loss.","All surplus goes to the firm; consumer surplus is zero."],
+nums:[["Output","45"],["Firm's surplus","$2,025"],["Consumer surplus","$0"],["Deadweight loss","$0"],["Single-price output","30"]]}}},
+
+{key:"natural-monopoly",grp:"Market structures",name:"Natural monopoly and regulation",what:"Huge fixed costs make ATC fall over the whole market, so one firm is cheapest.",
+build(){const ATC=q=>20+600/q,qa=(80+Math.sqrt(6400-2400))/2,pa=100-qa;
+return{xr:[0,100],yr:[0,100],xl:"Quantity",yl:"Price ($)",
+curves:[C("D",D100,0,100,"dem",90),C("MR",lin(100,-2),0,50,"mr",44),C("ATC",ATC,6.5,100,"atc",12),C("MC",()=>20,0,100,"sup",94,{lp:[94,20]})],
+els:[Pt("un","Unregulated: MR = MC",[40,60],"unregulated","40 at $60","Left alone, it acts like any monopoly.",{on:1,pos:"ne"}),
+Ar("unprof","Unregulated profit","ps",R(0,40,35,60),"$1,000","(60 − 35) × 40.",{tag:"profit"}),
+Ar("undwl","Unregulated deadweight loss","dwl",[[40,60],[80,20],[40,20]],"$800","½ × (60 − 20) × (80 − 40).",{tag:"DWL"}),
+Pt("mcp","Marginal cost pricing (P = MC)",[80,20],"P = MC","80 at $20","Efficient output: total surplus is as big as it gets.",{pos:"ne"}),
+Ar("mcloss","Loss under MC pricing","dwl",R(0,80,20,27.5),"−$600","P ($20) is below ATC ($27.5), so the firm loses money and needs a subsidy.",{tag:"loss"}),
+Pt("acp","Average cost pricing (P = ATC)",[qa,pa],"P = ATC",f1(qa)+" at "+$(pa),"The firm breaks even: zero economic profit.",{pos:"ne"}),
+Ar("acdwl","Deadweight loss under AC pricing","dwl",[[qa,pa],[80,20],[qa,20]],$(.5*(pa-20)*(80-qa)),"A small triangle: output stops a little short of 80.",{tag:""})],
+rules:["Unregulated: MR = MC. Profit, and a big deadweight loss.","Marginal cost pricing (P = MC): efficient, but P < ATC, so a loss (needs a subsidy).","Average cost pricing (P = ATC): breaks even, small deadweight loss.","Output: unregulated < AC pricing < MC pricing."],
+nums:[["Unregulated","40 at $60"],["AC pricing",f1(qa)+" at "+$(pa)],["MC pricing","80 at $20"],["Loss under MC pricing","−$600"]]}}},
+
+{key:"monopolistic-competition",grp:"Market structures",name:"Monopolistic competition",what:"Many firms selling slightly different products, with free entry.",
+ctl:{type:"seg",options:["Short run","Long run"],value:0},
+build(v){const MC=lin(10,1),ATC=q=>450/q+10+q/2,lr=v===1;
+const a=lr?17.3205+ATC(17.3205):70,q=lr?17.3205:20,p=a-q,mc=MC(q),atc=ATC(q),prof=(p-atc)*q;
+const D=lin(a,-1),MR=lin(a,-2);
+return{xr:[0,60],yr:[0,80],xl:"Quantity",yl:"Price ($)",status:lr?"Long run: demand has shifted left until it just touches ATC. Zero profit.":"Short run: P > ATC, so economic profit. Switch to Long run to see entry.",
+curves:[C("D",D,0,60,"dem",54),C("MR",MR,0,a/2,"mr",a/2-4),C("MC",MC,0,60,"sup",56),C("ATC",ATC,7,60,"atc",57,{lp:[57,ATC(57)+1]})],
+els:[Pt("q","Output: MR = MC",[q,mc],"MR = MC",f1(q)+" units","Same rule as a monopoly: quantity where MR = MC.",{on:1,pos:"se"}),
+Pt("p",lr?"Price: demand touches ATC":"Price: up to demand",[q,p],lr?"P = ATC":"price",$(p),lr?"Demand is tangent to ATC here, so P = ATC and profit is zero.":"Price from the demand curve above the MR = MC point.",{on:1,pos:"ne"}),
+lr?Tx("prof","Economic profit","ps","$0","New firms entered until profit was competed away."):Ar("prof","Economic profit","ps",R(0,q,atc,p),$(prof),`(P − ATC) × Q = (${f1(p)} − ${f1(atc)}) × ${f1(q)}. This attracts new firms.`,{tag:"profit"}),
+Sg("markup","Markup (P − MC)","rev",[{a:[q,mc],b:[q,p],lab:"markup",side:"l"}],$(p-mc),"Price stays above MC because demand slopes down, even in the long run."),
+Pt("minatc","Minimum ATC",[30,40],"min ATC","30 units at $40","The output a perfectly competitive firm would produce in the long run.",{pos:"se"}),
+Sg("excess","Excess capacity",
+"dwl",[{a:[q,2],b:[30,2],lab:"excess capacity",side:"u"}],f1(30-q)+" units","The gap between the output at min ATC (30) and what the firm makes ("+f1(q)+").",{on:lr?1:0})],
+rules:lr?["Entry shifted demand left until it's tangent to ATC: P = ATC, zero profit.","MR = MC still sets output, so P > MC: a markup.","Output is below the min-ATC level: excess capacity.","Consumers get variety in return, which partly offsets this."]:["Like a monopoly: quantity where MR = MC, price from demand.","P > ATC means economic profit.","Profit attracts new firms, which take customers and shift this firm's demand left."],
+nums:[["Output",f1(q)],["Price",$(p)],["ATC",$(atc)],["MC",$(mc)],["Economic profit",$(lr?0:prof)],["Excess capacity",f1(30-q)+" units"]]}}},
+
+{key:"oligopoly",grp:"Market structures",name:"Oligopoly and cartels",what:"A few large firms, each affected by what the others do.",
+build(){return{xr:[0,100],yr:[0,100],xl:"Industry quantity",yl:"Price ($)",
+curves:[C("D",D100,0,100,"dem",90),C("MR",lin(100,-2),0,50,"mr",44),C("MC",()=>20,0,100,"sup",94,{lp:[94,20]})],
+els:[Pt("cartel","Cartel outcome (acts as a monopoly)",[40,60],"cartel","40 at $60","Colluding firms set industry MR = MC and split the output.",{on:1,pos:"ne"}),
+Pt("comp","Competitive outcome (P = MC)",[80,20],"competition","80 at $20","If the firms compete hard, the price is driven down to MC.",{on:1,pos:"ne"}),
+Cv("range","Where oligopoly can land","hi",[{pts:S(D100,40,80),fam:"hi"}],"between","Real oligopolies end up somewhere on this stretch, depending on how well cooperation holds."),
+Ar("profit","Cartel profit","ps",R(0,40,20,60),"$1,600","(60 − 20) × 40, shared among the members.",{tag:"profit"}),
+Sg("cheat","Incentive to cheat (P − MC)","rev",[{a:[40,20],b:[40,60],lab:"$40 per extra unit",side:"r"}],"$40 a unit","At the cartel price, each firm earns $40 on every extra unit it secretly sells. That's why cartels break down."),
+Ar("dwl","Deadweight loss (cartel)","dwl",[[40,60],[80,20],[40,20]],"$800","Same as a monopoly: ½ × 40 × 40.",{tag:"DWL"})],
+rules:["A cartel acts like one monopoly: industry MR = MC.","If firms compete hard, the outcome moves toward P = MC.","Real oligopolies land in between.","The cartel price is far above MC, so each firm wants to sell more: the prisoners' dilemma below."],
+nums:[["Cartel","40 at $60"],["Competition","80 at $20"],["Cartel profit","$1,600"],["Gain from cheating","$40 a unit"]],
+extra:`<h3>Cheating game (A's profit, B's profit)</h3><div class="mx"><table><tr><th></th><th>B complies</th><th>B cheats</th></tr><tr><th>A complies</th><td>(800, 800)</td><td>(500, 1,000)</td></tr><tr><th>A cheats</th><td>(1,000, 500)</td><td class="ne">(600, 600)</td></tr></table></div><p class="note">Cheating pays more whatever the other firm does (1,000 > 800 and 600 > 500), so it's a dominant strategy. Both cheat, the Nash equilibrium, even though both complying pays more.</p>`}}},
+
+{key:"labour",grp:"Labour markets",name:"Competitive labour market and unions",what:"Many employers and many workers. Labour demand is MRP: the revenue each extra worker brings in.",
+ctl:{type:"range",label:"Union wage",min:20,max:32,step:.5,value:25,fmt:v=>v<=20?"none (market wage)":"$"+f1(v)},
+build(u){const Sl=lin(5,.25),MRP=lin(35,-.25),un=u>20,W=un?u:20,L=un?140-4*u:60,Ls=4*u-20;
+return{xr:[0,120],yr:[0,40],xl:"Workers",yl:"Wage ($ per hour)",status:un?`At $${f1(u)}, firms hire ${f1(L)} but ${f1(Ls)} want work: ${f1(Ls-L)} unemployed.`:"Drag the union wage above $20 to see what a union does.",
+curves:[C("S",Sl,0,120,"sup",112),C("D = MRP",MRP,0,120,"dem",104),...(un?[H(u,0,120,"union wage",1,{lp:[1,u]})]:[])],
+els:[Pt("eq","Competitive equilibrium",[60,20],"E","60 at $20","MRP meets supply. Each firm hires until MRP = wage.",{on:1,pos:"ne"}),
+...(un?[Pt("emp","Employment at the union wage",[L,u],"hired",f1(L)+" workers","Firms move up their MRP curve and hire fewer.",{on:1,pos:"nw"}),
+Sg("unemp","Unemployment","dwl",[{a:[L,u],b:[Ls,u],lab:f1(Ls-L)+" unemployed",side:"u"}],f1(Ls-L)+" workers",`At $${f1(u)}, ${f1(Ls)} want to work but only ${f1(L)} are hired.`,{on:1}),
+Ar("dwl","Deadweight loss","dwl",[[L,u],[60,20],[L,Sl(L)]],$(.5*(u-Sl(L))*(60-L)),"Workers who'd be worth more than their supply price but aren't hired.",{tag:"DWL"})]:[]),
+Ar("ws","Workers' surplus","ps",[[0,W],[L,W],[L,Sl(L)],[0,5]],$(L*W-(5*L+.125*L*L)),"Above the supply curve, below the wage.",{tag:"workers"}),
+Ar("fs","Firms' surplus","cs",[[0,35],[L,MRP(L)],[L,W],[0,W]],$((35*L-.125*L*L)-L*W),"Below MRP, above the wage.",{tag:"firms"})],
+rules:["Equilibrium: MRP (demand) meets supply. 60 workers at $20.","A firm hires until MRP = wage.","A union wage above $20 acts like a price floor: fewer hired, more want jobs, unemployment."],
+nums:[["Wage",$(W)],["Employment",f1(L)],["Want to work",f1(un?Ls:60)],["Unemployment",f1(un?Ls-L:0)]]}}},
+
+{key:"monopsony",grp:"Labour markets",name:"Monopsony and minimum wage",what:"A single employer, like the mill in a one-company town.",
+ctl:{type:"range",label:"Minimum wage",min:15,max:30,step:1,value:15,fmt:v=>v<=15?"none":"$"+v},
+build(m){const Sl=lin(5,.25),MCL=lin(5,.5),MRP=lin(35,-.25),mw=m>15;
+let L=40,W=15,Ls=40;if(mw){Ls=4*m-20;if(m<=20){L=Ls;W=m}else{L=140-4*m;W=m}}
+const dwl=L<60?.5*(MRP(L)-Sl(L))*(60-L):0;
+const status=!mw?"Drag the minimum wage up. Between $15 and $20 it raises both the wage and employment.":m<=20?`At $${m}, MCL is flat at $${m} up to ${f1(L)} workers, so the firm hires ${f1(L)}: more workers and a higher wage.`:`At $${m}, the firm hires only ${f1(L)} (where MRP = $${m}), and ${f1(Ls-L)} people who want work can't find it.`;
+const mcl=mw?[[0,m],[Ls,m],[Ls,MCL(Ls)],...S(MCL,Ls,80,40)]:null;
+return{xr:[0,120],yr:[0,45],xl:"Workers",yl:"Wage ($ per hour)",status,
+curves:[C("S",Sl,0,120,"sup",112),C("MCL",MCL,0,80,"sup",72,{dash:true}),C("MRP",MRP,0,120,"dem",110)],
+els:[Pt("hire","Hiring: MRP = MCL",[40,25],"MRP = MCL","40 workers","The cost of one more worker (MCL) equals the revenue they bring (MRP).",{on:!mw,pos:"ne"}),
+Pt("wage","Wage: down to supply",[40,15],"wage","$15","The firm pays the lowest wage that attracts 40 workers, read off the supply curve.",{on:!mw,pos:"se"}),
+Sg("gap","Gap between MRP and wage","rev",[{a:[40,15],b:[40,25],lab:"$10",side:"l"}],"$10 an hour","Each worker brings in $25 but is paid $15."),
+Pt("comp","Competitive outcome",[60,20],"competition","60 at $20","MRP meets supply: more workers and a higher wage than the monopsony.",{pos:"ne"}),
+Ar("dwl0","Deadweight loss (monopsony)","dwl",[[40,25],[60,20],[40,15]],"$100","½ × (25 − 15) × (60 − 40).",{tag:"DWL"}),
+...(mw?[Cv("mw","Minimum wage line and new MCL","hi",[{pts:mcl,fam:"hi"},{...H(m,0,120,"min wage",1,{lp:[1,m]})}],"$"+m,"Up to "+f1(Ls)+" workers the firm pays $"+m+" no matter what, so MCL is flat there.",{on:1}),
+Pt("mwout","Outcome with the minimum wage",[L,W],"with min wage",f1(L)+" at $"+m,m<=20?"More workers and a higher wage than without it.":"Above $20 it acts like a normal price floor: employment falls.",{on:1,pos:m>20?"se":"ne"}),
+...(m>20?[Sg("unemp","Unemployment","dwl",[{a:[L,m],b:[Ls,m],lab:f1(Ls-L)+" unemployed",side:"u"}],f1(Ls-L)+" workers","Want work at $"+m+" but aren't hired.",{on:1})]:[]),
+Tx("dwl1","Deadweight loss with the minimum wage","dwl",$(dwl),"Compare with $100 under plain monopsony.")]:[])],
+rules:["Hiring one more means raising everyone's wage, so MCL lies above supply (the mirror of MR below demand).","Quantity: where MRP = MCL (40).","Wage: go down to supply ($15), not to MCL or MRP ($25).","Compared with competition (60 at $20): fewer workers, lower wage."],
+nums:[["Workers hired",f1(L)],["Wage",$(W)],["Competitive outcome","60 at $20"],["Deadweight loss",$(dwl)]]}}},
+
+{key:"negative-externality",grp:"Market failures",name:"Negative externality",what:"Making the good imposes a cost on people outside the market, like pollution.",
+build(){return{xr:[0,100],yr:[0,100],xl:"Quantity",yl:"Price ($)",
+curves:[C("MB",D100,0,100,"dem",90),C("MPC",S20,0,80,"sup",74),C("MSC",lin(40,1),0,60,"sup",52,{w:3})],
+els:[Pt("mkt","Market outcome: MB = MPC",[40,60],"market","40 at $60","Firms only count their own costs.",{on:1,pos:"se"}),
+Pt("eff","Efficient outcome: MB = MSC",[30,70],"efficient","30 at $70","Counting everyone's costs, only 30 units are worth making.",{on:1,pos:"nw"}),
+Sg("ext","External cost (MSC − MPC)","rev",[{a:[15,35],b:[15,55],lab:"$20",side:"r"}],"$20 a unit","The cost each unit dumps on others. MSC = MPC + external cost."),
+Ar("dwl","Deadweight loss","dwl",[[30,70],[40,80],[40,60]],"$100","Units 30 to 40 cost society more than they're worth: ½ × (80 − 60) × 10.",{on:1,tag:"DWL",tagAt:[37,70]}),
+Sg("tax","Pigovian tax ($20)","rev",[{a:[30,50],b:[30,70],lab:"tax $20",side:"l"}],"$20 a unit","A tax equal to the external cost makes firms face MSC, so they choose 30 on their own."),
+Ar("rev","Tax revenue","rev",R(0,30,50,70),"$600","$20 × 30 units.",{tag:"revenue",tagAt:[10,53]})],
+rules:["MSC = MPC + external cost, so MSC sits above MPC.","Market: firms use private cost, MB = MPC (40).","Efficient: MB = MSC (30). The market overproduces.","Fix: a Pigovian tax equal to the external cost ($20)."],
+nums:[["Market","40 at $60"],["Efficient","30 at $70"],["External cost","$20 a unit"],["Deadweight loss","$100"],["Pigovian tax","$20"]]}}},
+
+{key:"positive-externality",grp:"Market failures",name:"Positive externality",what:"Using the good benefits people outside the market, like vaccines or education.",
+build(){const MPB=lin(50,-1),MSB=lin(70,-1),MC=lin(10,1);
+return{xr:[0,70],yr:[0,80],xl:"Quantity",yl:"Price ($)",
+curves:[C("MPB",MPB,0,50,"dem",44),C("MSB",MSB,0,70,"dem",63,{w:3}),C("MC",MC,0,70,"sup",62)],
+els:[Pt("mkt","Market outcome: MPB = MC",[20,30],"market","20 at $30","Buyers only count their own benefit.",{on:1,pos:"se"}),
+Pt("eff","Efficient outcome: MSB = MC",[30,40],"efficient","30 at $40","Counting the benefit to others, 30 units are worth making.",{on:1,pos:"ne"}),
+Sg("ext","External benefit (MSB − MPB)","rev",[{a:[8,42],b:[8,62],lab:"$20",side:"r"}],"$20 a unit","MSB = MPB + external benefit."),
+Ar("dwl","Deadweight loss","dwl",[[20,50],[30,40],[20,30]],"$100","Units 20 to 30 are worth more than they cost but aren't made: ½ × (50 − 30) × 10.",{on:1,tag:"DWL",tagAt:[23,40]}),
+Sg("sub","Subsidy ($20)","ps",[{a:[30,20],b:[30,40],lab:"subsidy $20",side:"r"}],"$20 a unit","A subsidy equal to the external benefit closes the gap between MSB and MPB at the efficient quantity.")],
+rules:["MSB = MPB + external benefit, so MSB sits above MPB.","Market: MPB = MC (20).","Efficient: MSB = MC (30). The market underproduces.","Fix: a subsidy equal to the external benefit ($20)."],
+nums:[["Market","20 at $30"],["Efficient","30 at $40"],["External benefit","$20 a unit"],["Deadweight loss","$100"],["Subsidy","$20"]]}}},
+
+{key:"public-good",grp:"Market failures",name:"Public good",what:"Non-rival and non-excludable, like a park or national defence. Two people, A and B.",
+build(){const A=lin(40,-1),B=lin(60,-1),SM=q=>q<=40?100-2*q:60-q;
+return{xr:[0,70],yr:[0,100],xl:"Quantity",yl:"Marginal benefit, cost ($)",
+curves:[C("MB of A",A,0,40,"dem",24,{dash:true,w:1.8}),C("MB of B",B,0,60,"dem",50,{dash:true,w:1.8}),C("ΣMB (A + B)",SM,0,60,"dem",12,{w:3}),C("MC",()=>40,0,70,"sup",64,{lp:[64,40]})],
+els:[Pt("eff","Efficient: ΣMB = MC",[30,40],"ΣMB = MC","30 units","Everyone gets every unit, so society's benefit is the sum of everyone's MB.",{on:1,pos:"ne"}),
+Sg("sum","Vertical sum at Q = 10","cs",[{a:[10,0],b:[10,30],lab:"A: $30",side:"r",col:"cs"},{a:[10,30],b:[10,80],lab:"B: $50",side:"r",col:"ps"}],"$30 + $50 = $80","At each quantity, stack A's and B's MB on top of each other. Private goods add sideways instead."),
+Pt("alone","What B buys alone (A free rides)",[20,40],"B alone","20 units","B buys up to B's own MB = MC. A enjoys it without paying.",{pos:"nw"}),
+Ar("dwl","Deadweight loss from underprovision","dwl",[[20,60],[30,40],[20,40]],"$100","½ × (60 − 40) × (30 − 20).",{tag:"DWL",tagAt:[23,46]})],
+rules:["Everyone uses the same quantity, so add MBs vertically to get ΣMB.","Efficient: ΣMB = MC (30).","Privately, A free rides and B buys only 20. Too little is provided.","That's why governments usually provide public goods."],
+nums:[["Efficient quantity","30"],["B alone","20"],["Deadweight loss","$100"]]}}},
+
+{key:"tax",grp:"Government and trade",name:"Tax on a good",what:"A per-unit tax on sellers. Drag the tax.",
+ctl:{type:"range",label:"Tax per unit",min:0,max:40,step:1,value:15,fmt:v=>"$"+v},
+build(t){const Sp=lin(10,.5),q=(90-t)/1.5,pb=100-q,ps=pb-t;
+return{xr:[0,100],yr:[0,100],xl:"Quantity",yl:"Price ($)",
+curves:[C("D",D100,0,100,"dem",92),C("S",Sp,0,100,"sup",92),...(t>0?[C("S + tax",lin(10+t,.5),0,100,"sup",80,{dash:true})]:[])],
+els:[Pt("pb","Buyers pay",[q,pb],"buyers pay",$(pb),"Where S + tax meets demand.",{on:1,pos:"ne"}),
+Pt("ps","Sellers keep",[q,ps],"sellers keep",$(ps),"Buyers' price minus the tax.",{on:1,pos:"se"}),
+Pt("eq","No-tax equilibrium",[60,40],"no tax","60 at $40","Where the market was before the tax.",{pos:"e"}),
+Ar("rev","Tax revenue","rev",R(0,q,ps,pb),$(t*q),`$${t} × ${f1(q)} units.`,{on:1,tag:"revenue"}),
+Ar("dwl","Deadweight loss","dwl",[[q,pb],[60,40],[q,ps]],$(.5*t*(60-q)),`½ × tax × drop in quantity = ½ × ${t} × ${f1(60-q)}.`,{on:1,tag:"",tagAt:[q+3,40]}),
+Ar("cs","Consumer surplus","cs",[[0,100],[0,pb],[q,pb]],$(.5*q*(100-pb)),"Under demand, above what buyers pay.",{tag:"CS"}),
+Ar("ps2","Producer surplus","ps",[[0,10],[0,ps],[q,ps]],$(.5*q*(ps-10)),"Above supply, below what sellers keep.",{tag:"PS"})],
+rules:["The tax shifts supply up by the tax amount.","Buyers pay where S + tax meets D; sellers keep that minus the tax.","The less elastic side pays more. Supply is flatter here, so buyers carry most of it.","DWL = ½ × tax × drop in quantity."],
+nums:[["Quantity",f1(q)],["Buyers pay",$(pb)],["Sellers keep",$(ps)],["Buyers' share",$(pb-40)],["Sellers' share",$(40-ps)],["Tax revenue",$(t*q)],["Deadweight loss",$(.5*t*(60-q))]]}}},
+
+{key:"price-ceiling",grp:"Government and trade",name:"Price ceiling",what:"A legal maximum price, like rent control. Drag it.",
+ctl:{type:"range",label:"Ceiling",min:25,max:75,step:1,value:40,fmt:v=>"$"+v+(v>=60?" (not binding)":"")},
+build(c){const bind=c<60,qs=bind?c-20:40,qd=bind?100-c:40,p=bind?c:60;
+return{xr:[0,100],yr:[0,100],xl:"Quantity",yl:"Price ($)",status:bind?`Binding: sellers supply ${qs}, buyers want ${qd}. Shortage of ${qd-qs}.`:"Not binding: the ceiling is above the $60 equilibrium, so nothing changes.",
+curves:[C("D",D100,0,100,"dem",92),C("S",S20,0,80,"sup",74),H(c,0,100,"ceiling",1,{lp:[1,c]})],
+els:[Pt("eq","Equilibrium (no ceiling)",[40,60],"E","40 at $60","Where the market would settle.",{pos:"ne"}),
+...(bind?[Pt("tr","Quantity traded",[qs,c],"traded",qs+" units","The short side wins: only what sellers supply gets sold.",{on:1,pos:"nw"}),
+Sg("short","Shortage","dwl",[{a:[qs,c],b:[qd,c],lab:"shortage "+(qd-qs),side:"d"}],(qd-qs)+" units","Buyers want "+qd+" at $"+c+", but only "+qs+" are offered.",{on:1}),
+Ar("dwl","Deadweight loss","dwl",[[qs,100-qs],[40,60],[qs,c]],$(.5*(100-qs-c)*(40-qs)),`½ × (${100-qs} − ${c}) × (40 − ${qs}).`,{on:1,tag:"DWL",tagAt:[qs+6,60]})]:[]),
+Ar("cs","Consumer surplus","cs",[[0,100],[qs,100-qs],[qs,p],[0,p]],$((100-p+100-qs-p)/2*qs),"Under demand, above the price, out to the quantity traded.",{tag:"CS"}),
+Ar("ps","Producer surplus","ps",[[0,20],[0,p],[qs,p]],$(.5*qs*(p-20)),"Above supply, below the price.",{tag:"PS"})],
+rules:["It only matters below equilibrium ($60).","Below it: quantity supplied falls, quantity demanded rises: a shortage.","Quantity traded is the smaller one, quantity supplied.","DWL: the units between traded and equilibrium quantity."],
+nums:[["Quantity supplied",f1(qs)],["Quantity demanded",f1(qd)],["Shortage",f1(qd-qs)],["Deadweight loss",$(bind?.5*(100-qs-c)*(40-qs):0)]]}}},
+
+{key:"price-floor",grp:"Government and trade",name:"Price floor",what:"A legal minimum price, like a minimum wage in a competitive market. Drag it.",
+ctl:{type:"range",label:"Floor",min:45,max:95,step:1,value:80,fmt:v=>"$"+v+(v<=60?" (not binding)":"")},
+build(f){const bind=f>60,qd=bind?100-f:40,qs=bind?f-20:40,p=bind?f:60;
+return{xr:[0,100],yr:[0,100],xl:"Quantity",yl:"Price ($)",status:bind?`Binding: buyers want ${qd}, sellers offer ${qs}. Surplus of ${qs-qd}.`:"Not binding: the floor is below the $60 equilibrium, so nothing changes.",
+curves:[C("D",D100,0,100,"dem",92),C("S",S20,0,80,"sup",74),H(f,0,100,"floor",1,{lp:[1,f]})],
+els:[Pt("eq","Equilibrium (no floor)",[40,60],"E","40 at $60","Where the market would settle.",{pos:"e"}),
+...(bind?[Pt("tr","Quantity traded",[qd,f],"traded",qd+" units","Sellers can't sell what buyers won't buy, so quantity demanded is traded.",{on:1,pos:"nw"}),
+Sg("surp","Surplus (unsold)","dwl",[{a:[qd,f],b:[qs,f],lab:"surplus "+(qs-qd),side:"u"}],(qs-qd)+" units","Sellers offer "+qs+" at $"+f+", but buyers take only "+qd+".",{on:1}),
+Ar("dwl","Deadweight loss","dwl",[[qd,f],[40,60],[qd,20+qd]],$(.5*(f-20-qd)*(40-qd)),`½ × (${f} − ${20+qd}) × (40 − ${qd}).`,{on:1,tag:"DWL",tagAt:[qd+6,60]})]:[]),
+Ar("cs","Consumer surplus","cs",[[0,100],[0,p],[qd,p]],$(.5*qd*(100-p)),"Under demand, above the price.",{tag:"CS"}),
+Ar("ps","Producer surplus","ps",[[0,20],[0,p],[qd,p],[qd,20+qd]],$((p-20+p-20-qd)/2*qd),"Above supply, below the price, out to the quantity traded.",{tag:"PS"})],
+rules:["It only matters above equilibrium ($60).","Above it: buyers want less, sellers offer more: a surplus.","Quantity traded is quantity demanded.","DWL: the triangle from traded quantity to equilibrium."],
+nums:[["Quantity demanded",f1(qd)],["Quantity supplied",f1(qs)],["Surplus",f1(qs-qd)],["Deadweight loss",$(bind?.5*(f-20-qd)*(40-qd):0)]]}}},
+
+{key:"trade",grp:"Government and trade",name:"International trade",what:"A country opens to trade at the world price. Drag the world price.",
+ctl:{type:"range",label:"World price",min:22,max:92,step:1,value:30,fmt:v=>"$"+v},
+build(w){const qd=100-w,qs=w-20,imp=w<60,exp=w>60,gain=.5*Math.abs(w-60)*Math.abs(qd-qs);
+return{xr:[0,100],yr:[0,100],xl:"Quantity",yl:"Price ($)",status:imp?`World price below $60: the country imports ${qd-qs}.`:exp?`World price above $60: the country exports ${qs-qd}.`:"World price equals the domestic price: no trade.",
+curves:[C("D",D100,0,100,"dem",92),C("S",S20,0,80,"sup",74),H(w,0,100,"world price",1,{lp:[1,w]})],
+els:[Pt("eq","No-trade equilibrium",[40,60],"no trade","40 at $60","Where the country sat before trade.",{on:1,pos:"ne"}),
+Sg("flow",imp?"Imports":exp?"Exports":"Trade","rev",[{a:[Math.min(qd,qs),w],b:[Math.max(qd,qs),w],lab:imp?"imports "+(qd-qs):exp?"exports "+(qs-qd):"",side:"d"}],f1(Math.abs(qd-qs))+" units",imp?"Domestic buyers want "+qd+", domestic firms make "+qs+": the gap is imported.":"Domestic firms make "+qs+", buyers take "+qd+": the rest is exported.",{on:1}),
+Ar("gain","Gain from trade","ps",imp?[[qs,w],[40,60],[qd,w]]:[[qd,w],[40,60],[qs,w]],$(gain),"The country's net gain: winners gain more than losers lose.",{on:1,tag:"gain",tagAt:[40,imp?w+(60-w)/3:w-(w-60)/3]}),
+Ar("cs","Consumer surplus","cs",[[0,100],[0,w],[qd,w]],$(.5*qd*qd),imp?"Buyers gain from the lower price.":"Buyers lose from the higher price.",{tag:"CS"}),
+Ar("ps","Producer surplus","ps",[[0,20],[0,w],[qs,w]],$(.5*qs*qs),exp?"Producers gain from the higher price.":"Producers lose from the lower price.",{tag:"PS"})],
+rules:["The domestic price becomes the world price.","Below $60: the country imports. Consumers gain more than producers lose.","Above $60: it exports. Producers gain more than consumers lose.","Either way the country gains overall: the triangle."],
+nums:[["Domestic demand",f1(qd)],["Domestic supply",f1(qs)],[imp?"Imports":"Exports",f1(Math.abs(qd-qs))],["Gain from trade",$(gain)]]}}},
+
+{key:"tariff",grp:"Government and trade",name:"Tariff",what:"A tax on imports. The world price is $30. Drag the tariff.",
+ctl:{type:"range",label:"Tariff",min:0,max:30,step:1,value:10,fmt:v=>"$"+v},
+build(t){const p=30+t,qs=p-20,qd=100-p;
+return{xr:[0,100],yr:[0,100],xl:"Quantity",yl:"Price ($)",
+curves:[C("D",D100,0,100,"dem",92),C("S",S20,0,80,"sup",74),H(30,0,100,"world price",1,{lp:[1,30]}),...(t>0?[H(p,0,100,"world + tariff",1,{lp:[1,p]})]:[])],
+els:[Sg("imp0","Imports before the tariff","ink",[{a:[10,30],b:[70,30],lab:"imports 60",side:"d"}],"60 units","At $30, buyers want 70 and home firms make 10."),
+Sg("imp1","Imports with the tariff","rev",[{a:[qs,p],b:[qd,p],lab:"imports "+(qd-qs),side:"u"}],(qd-qs)+" units",`At $${p}, buyers want ${qd} and home firms make ${qs}.`,{on:1}),
+Ar("rev","Tariff revenue","rev",R(qs,qd,30,p),$(t*(qd-qs)),`$${t} × ${qd-qs} imports.`,{on:1,tag:"revenue"}),
+Ar("dwl1","Deadweight loss: extra home production","dwl",[[10,30],[qs,p],[qs,30]],$(.5*t*t),"Home firms make units that cost more than the world price.",{on:1,tag:""}),
+Ar("dwl2","Deadweight loss: lost purchases","dwl",[[qd,p],[70,30],[qd,30]],$(.5*t*t),"Buyers give up units worth more than the world price.",{on:1,tag:""}),
+Ar("cs","Consumer surplus","cs",[[0,100],[0,p],[qd,p]],$(.5*qd*qd),"Falls because the price rose.",{tag:"CS"}),
+Ar("ps","Producer surplus","ps",[[0,20],[0,p],[qs,p]],$(.5*qs*qs),"Rises: home firms sell more at a higher price.",{tag:"PS",tagAt:[3,24]})],
+rules:["The domestic price rises by the tariff.","Home firms make more, buyers buy less, so imports shrink from both sides.","The government collects tariff × imports.","Two deadweight loss triangles."],
+nums:[["Domestic price",$(p)],["Home production",f1(qs)],["Imports",f1(qd-qs)],["Tariff revenue",$(t*(qd-qs))],["Deadweight loss",$(t*t)]]}}}
+];
+
+const col=k=>({cs:"var(--cs)",ps:"var(--ps)",dwl:"var(--dwl)",rev:"var(--rev)",ink:"var(--ink)",hi:"var(--hi)",dem:"var(--dem)",sup:"var(--sup)"}[k]||"var(--ink)");
+const famc=f=>({dem:"var(--dem)",mr:"var(--dem)",sup:"var(--sup)",atc:"var(--atc)",avc:"var(--avc)",ink:"var(--ink)",hi:"var(--hi)"}[f]||"var(--ink)");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={m:M[0],v:null,on:new Set(),seen:new Set(),g:null};
+
+function tabs(){const groups=[...new Set(M.map(m=>m.grp))];
+document.getElementById("tabs").innerHTML=groups.map(g=>`<div class="grp"><span>${g}</span>${M.filter(m=>m.grp===g).map(m=>`<button class="tab" data-k="${m.key}" aria-current="${m===st.m}">${m.name}</button>`).join("")}</div>`).join("")}
+
+function build(){st.g=st.m.build(st.v);st.g.els.forEach(e=>{if(!st.seen.has(e.id)){st.seen.add(e.id);if(e.on)st.on.add(e.id)}else if(e.on&&e.forceOn)st.on.add(e.id)})}
+
+function select(k){st.m=M.find(m=>m.key===k)||M[0];st.v=st.m.ctl?st.m.ctl.value:null;st.on=new Set();st.seen=new Set();build();
+try{history.replaceState(null,"","#"+st.m.key)}catch(e){}
+tabs();renderCtl();render()}
+
+function renderCtl(){const c=st.m.ctl,el=document.getElementById("ctl");if(!c){el.innerHTML="";return}
+if(c.type==="range"){el.innerHTML=`<div class="ctl"><label for="rng">${c.label}</label><input type="range" id="rng" min="${c.min}" max="${c.max}" step="${c.step}" value="${st.v}"><output id="rout">${c.fmt(st.v)}</output></div>`;
+document.getElementById("rng").addEventListener("input",e=>{st.v=+e.target.value;document.getElementById("rout").textContent=c.fmt(st.v);build();render()})}
+else{el.innerHTML=`<div class="ctl"><div class="seg" role="group" aria-label="Time period">${c.options.map((o,i)=>`<button data-s="${i}" aria-pressed="${st.v===i}">${o}</button>`).join("")}</div></div>`;
+el.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{st.v=+b.dataset.s;st.seen=new Set();st.on=new Set();build();renderCtl();render()}))}}
+
+function swc(e){return e.kind==="pt"?"sw pt":e.kind==="seg"?"sw seg":e.kind==="text"?"sw txt":"sw"}
+function swcol(e){return e.kind==="pt"?"var(--ink)":e.kind==="seg"?col(e.segs[0].col||e.col):col(e.col)}
+
+function render(){const g=st.g;
+document.getElementById("mname").textContent=st.m.name;document.getElementById("mwhat").textContent=st.m.what;
+document.getElementById("chips").innerHTML=g.els.map(e=>`<button class="chip" data-e="${e.id}" aria-pressed="${st.on.has(e.id)}" style="--c:${swcol(e)}"><i class="${swc(e)}"></i>${esc(e.name)}</button>`).join("");
+const act=g.els.filter(e=>st.on.has(e.id));
+document.getElementById("read").innerHTML=act.length?act.map(e=>`<div class="ri" style="--c:${swcol(e)}"><i class="${swc(e)}"></i><div><b>${esc(e.name)}</b><span class="v">${esc(e.val||"")}</span><p>${esc(e.desc||"")}</p></div></div>`).join(""):`<p class="empty">Nothing switched on. Tap a button above to add it to the graph.</p>`;
+document.getElementById("status").innerHTML=g.status?`<p class="status">${esc(g.status)}</p>`:"";
+document.getElementById("rules").innerHTML=g.rules.map(r=>`<li>${esc(r)}</li>`).join("");
+document.getElementById("nums").innerHTML=g.nums.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("");
+document.getElementById("extra").innerHTML=g.extra||"";
+svg.setAttribute("aria-label",st.m.name+" graph");
+draw()}
+
+function ns(r){const s=r/5,p=10**Math.floor(Math.log10(s)),n=s/p;return(n<1.5?1:n<3?2:n<7?5:10)*p}
+const cen=p=>{let x=0,y=0;p.forEach(q=>{x+=q[0];y+=q[1]});return[x/p.length,y/p.length]};
+
+function draw(){const W=fig.clientWidth,Hh=fig.clientHeight;if(!W||!Hh||!st.g)return;
+const g=st.g,act=g.els.filter(e=>st.on.has(e.id));
+const m={l:W<480?44:54,r:W<560?66:104,t:26,b:46},pw=Math.max(10,W-m.l-m.r),ph=Math.max(10,Hh-m.t-m.b);
+const[x0,x1]=g.xr,[y0,y1]=g.yr;
+const X=x=>m.l+(x-x0)/(x1-x0)*pw,Y=y=>m.t+ph-(y-y0)/(y1-y0)*ph;
+const path=pts=>pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("");
+const o=[],lab=[];
+o.push(`<defs><clipPath id="clip"><rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}"/></clipPath><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--dwl)" stroke-width="2" stroke-opacity=".5"/></pattern></defs>`);
+o.push(`<g clip-path="url(#clip)">`);
+act.filter(e=>e.kind==="area").forEach(e=>{const c=col(e.col),d=path(e.poly)+"Z";
+o.push(`<path d="${d}" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-opacity=".55" stroke-width="1"/>`);
+if(e.col==="dwl")o.push(`<path d="${d}" fill="url(#hatch)"/>`);
+if(e.tag){const[cx,cy]=e.tagAt||cen(e.poly);lab.push(`<text x="${X(cx).toFixed(1)}" y="${(Y(cy)+5).toFixed(1)}" text-anchor="middle" class="atag" fill="${c}">${esc(e.tag)}</text>`)}});
+o.push(`</g>`);
+const pts=act.filter(e=>e.kind==="pt");
+pts.forEach(e=>{if(e.g===false)return;const px=X(e.pt[0]),py=Y(e.pt[1]);o.push(`<path d="M${px.toFixed(1)} ${py.toFixed(1)}V${Y(y0).toFixed(1)}M${px.toFixed(1)} ${py.toFixed(1)}H${X(x0).toFixed(1)}" class="guide"/>`)});
+const curves=[...act.filter(e=>e.kind==="curve").flatMap(e=>e.curves),...g.curves,...act.flatMap(e=>e.extra||[])];
+o.push(`<g clip-path="url(#clip)">`);
+curves.forEach(c=>{if(c.fam==="hi")o.push(`<path d="${path(c.pts)}" fill="none" stroke="var(--hi)" stroke-width="10" stroke-opacity=".5" stroke-linecap="round" stroke-linejoin="round"/>`);
+else o.push(`<path d="${path(c.pts)}" fill="none" stroke="${famc(c.fam)}" stroke-width="${c.w||2.5}" ${c.dash?'stroke-dasharray="8 6"':""} stroke-linejoin="round" stroke-linecap="round"/>`)});
+o.push(`</g>`);
+o.push(`<path d="M${m.l} ${m.t-8}V${m.t+ph}H${m.l+pw+8}" fill="none" class="ax"/>`);
+o.push(`<text x="${m.l}" y="${m.t-12}" class="axt">${esc(g.yl)}</text><text x="${m.l+pw}" y="${Hh-8}" text-anchor="end" class="axt">${esc(g.xl)}</text>`);
+curves.forEach(c=>{if(!c.label||c.fam==="hi")return;const lx=X(c.lp[0]),ly=Y(c.lp[1]);lab.push(`<text x="${(lx+6).toFixed(1)}" y="${(ly-8).toFixed(1)}" text-anchor="${c.anchor||"start"}" class="clab" fill="${famc(c.fam)}">${esc(c.label)}</text>`)});
+act.filter(e=>e.kind==="seg").forEach(e=>e.segs.forEach(s=>{const c=col(s.col||e.col),ax=X(s.a[0]),ay=Y(s.a[1]),bx=X(s.b[0]),by=Y(s.b[1]),v=Math.abs(ax-bx)<1;
+o.push(`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`);
+o.push(v?`<path d="M${ax-6} ${ay}h12M${bx-6} ${by}h12" stroke="${c}" stroke-width="2.5"/>`:`<path d="M${ax} ${ay-6}v12M${bx} ${by-6}v12" stroke="${c}" stroke-width="2.5"/>`);
+if(s.lab){if(v){const l=s.side==="l";lab.push(`<text x="${(ax+(l?-10:10)).toFixed(1)}" y="${((ay+by)/2+5).toFixed(1)}" text-anchor="${l?"end":"start"}" class="seglab" fill="${c}">${esc(s.lab)}</text>`)}
+else lab.push(`<text x="${((ax+bx)/2).toFixed(1)}" y="${(ay+(s.side==="d"?20:-10)).toFixed(1)}" text-anchor="middle" class="seglab" fill="${c}">${esc(s.lab)}</text>`)}}));
+const off={ne:[9,-9,"start"],nw:[-9,-9,"end"],se:[9,19,"start"],sw:[-9,19,"end"],e:[10,5,"start"],w:[-10,5,"end"]};
+pts.forEach(e=>{const px=X(e.pt[0]),py=Y(e.pt[1]);o.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>`);
+if(e.tag){const[dx,dy,an]=off[e.pos||"ne"];lab.push(`<text x="${(px+dx).toFixed(1)}" y="${(py+dy).toFixed(1)}" text-anchor="${an}" class="ptag">${esc(e.tag)}</text>`)}});
+const ys=[],xs=[];
+pts.forEach(e=>{if(e.g===false)return;const xx=X(e.pt[0]),yy=Y(e.pt[1]);
+if(!ys.some(u=>Math.abs(u-yy)<15)){ys.push(yy);lab.push(`<text x="${m.l-8}" y="${(yy+4).toFixed(1)}" text-anchor="end" class="vlab">${f1(e.pt[1])}</text>`)}
+if(!xs.some(u=>Math.abs(u-xx)<30)){xs.push(xx);lab.push(`<text x="${xx.toFixed(1)}" y="${(m.t+ph+18).toFixed(1)}" text-anchor="middle" class="vlab">${f1(e.pt[0])}</text>`)}});
+const sy=ns(y1-y0),sx=ns(x1-x0);
+for(let v=y0;v<=y1+1e-9;v+=sy){const yy=Y(v);if(ys.some(u=>Math.abs(u-yy)<15))continue;o.push(`<line x1="${m.l-4}" x2="${m.l}" y1="${yy}" y2="${yy}" class="ax"/><text x="${m.l-8}" y="${yy+4}" text-anchor="end" class="tick">${f1(v)}</text>`)}
+for(let v=x0+sx;v<=x1+1e-9;v+=sx){const xx=X(v);if(xs.some(u=>Math.abs(u-xx)<30))continue;o.push(`<line y1="${m.t+ph}" y2="${m.t+ph+4}" x1="${xx}" x2="${xx}" class="ax"/><text x="${xx}" y="${m.t+ph+18}" text-anchor="middle" class="tick">${f1(v)}</text>`)}
+svg.innerHTML=o.join("")+lab.join("")}
+
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)select(b.dataset.k)});
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("[data-e]");if(!b)return;const id=b.dataset.e;st.on.has(id)?st.on.delete(id):st.on.add(id);render()});
+document.getElementById("all").addEventListener("click",()=>{st.g.els.forEach(e=>st.on.add(e.id));render()});
+document.getElementById("none").addEventListener("click",()=>{st.on.clear();render()});
+window.addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(k&&k!==st.m.key&&M.some(m=>m.key===k))select(k)});
+const ro=new ResizeObserver(draw);ro.observe(fig);
+const start=location.hash.slice(1);select(M.some(m=>m.key===start)?start:"market");
+}
+</script>
+
+</body></html>
