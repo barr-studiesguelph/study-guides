@@ -23,7 +23,7 @@ Free, interactive study guides by **Hakan Barr** for courses I'm taking or have 
 
     ---
 
-    Chapters 4–6 and 7–9 study paths, plus a full-course Final Review with a diagnostic test and study plan.
+    Chapters 4–6 and 7–9 study paths, plus a full-course Final Review with lessons and two practice exams.
 
     [:octicons-arrow-right-24: Browse MATH\*1200](math-1200/index.md)
 
