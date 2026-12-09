@@ -7,7 +7,7 @@ Free, interactive study guides for University of Guelph courses, made by **Hakan
 | Course | Study sets |
 |---|---|
 | ECON\*1050 Introductory Microeconomics | Midterm Prep, Final Prep (adaptive lessons, interactive graphs, practice exams), Market Graphs, One-Graph Microeconomics |
-| MATH\*1200 Calculus I | Chapters 4–6 and Chapters 7–9 study paths |
+| MATH\*1200 Calculus I | Chapters 4–6 and Chapters 7–9 study paths, plus a full-course Final Review |
 | MGMT\*1000 Introduction to Business | Chapters 1–6, Chapters 7–11 and a full-course set (summaries, flashcards, practice tests, case study) |
 | SPAN\*1100 Introductory Spanish I | ¡Hola! Repaso, Lecciones 1–6 (vocabulary, grammar and culture notes, quizzes, drills) |
 

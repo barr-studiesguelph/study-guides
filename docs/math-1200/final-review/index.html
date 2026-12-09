@@ -1,0 +1,394 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>MATH*1200 Final Review</title>
+<meta name="claude:search" content="A final-exam study planner for MATH*1200 (Calculus I). Take a 26-question diagnostic test, one question per skill from functions and limits through derivatives and integration, then get a study plan of the skills you missed, spread across the days until your exam. Work each skill with worked practice problems revealed one step at a time; a colour-coded skill map tracks what is solid. Looks like an index card on green engineering graph paper.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool
+   IDEA a diagnostic sheet and a study plan pinned on green engineering graph paper
+   PICTURE the live skill map: 26 skill cells by chapter, red to green as you master them; the test/practice card on graph paper
+   COLOUR engineering-pad green ground, deep green ink, red margin-line accent for "needs work"
+   TYPE STIX Two Text (math-textbook serif) for questions + Inter for controls
+   LAYOUT laptop: title row with score, tabs, stage left + skill map right; phone: title, tabs, stage, map */
+:root{color-scheme:light dark;--bg:light-dark(#eef4e6,#101712);--paper:light-dark(#fdfefb,#19231c);--ink:light-dark(#13231a,#e3eee1);--mute:light-dark(#4b5e50,#9db1a1);--grid:light-dark(#d4e4c9,#1f2d23);--line:light-dark(#bdd2b1,#2e4234);--green:light-dark(#2d6a43,#7fc79a);--greenbg:light-dark(#dcebd2,#1f3326);--red:light-dark(#c4361d,#ff7c5e);--redbg:light-dark(#f8e1da,#3a221c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+header{padding-block:28px 10px}
+.hrow{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+h1{font:600 clamp(32px,4.6vw,48px)/1.05 "STIX Two Text",Georgia,serif;letter-spacing:-.02em;margin:0}
+.sub{color:var(--mute);margin:6px 0 0;font-size:15px}
+.big{display:flex;align-items:baseline;gap:10px}
+.big b{font:600 clamp(40px,6vw,60px)/1 "STIX Two Text",Georgia,serif;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+.big span{color:var(--mute);font-size:14px;max-width:12em;line-height:1.3}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;padding-block:10px 14px}
+.seg{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:var(--ink);font:500 15px Inter,sans-serif;padding:9px 14px;border-radius:7px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--green);color:var(--paper)}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px Inter,sans-serif;border-radius:9px;padding:10px 16px;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--green)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.btn.pri{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn.got{background:var(--greenbg);border-color:var(--green);color:var(--green)}
+.btn.again{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.btn.sm{min-height:38px;padding:7px 12px;font-size:14px}
+.link{background:none;border:0;color:var(--green);font:500 14px Inter,sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline}
+main{padding-bottom:48px}
+.layout{display:grid;gap:20px}
+@media(min-width:900px){.layout{grid-template-columns:minmax(0,1fr) 320px;align-items:start}}
+.stage{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,32px);min-height:480px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.card{width:100%;max-width:740px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:6px;box-shadow:0 2px 0 var(--line);padding:clamp(18px,3vw,30px) clamp(18px,3.5vw,38px);display:flex;flex-direction:column;gap:14px}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:13px;color:var(--mute)}
+.q{font:400 clamp(21px,2.6vw,25px)/1.4 "STIX Two Text",Georgia,serif;margin:0;overflow-wrap:anywhere}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:baseline;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:11px 14px;cursor:pointer;font:400 18px/1.4 "STIX Two Text",Georgia,serif;min-height:48px}
+.opt:hover{border-color:var(--green)}
+.opt[aria-pressed=true]{border-color:var(--green);background:var(--greenbg);box-shadow:inset 3px 0 0 var(--green)}
+.opt b{font:600 14px Inter,sans-serif;color:var(--mute);flex:none;width:1.2em}
+.opt.ns{font:500 15px Inter,sans-serif;color:var(--mute)}
+.bar{height:6px;background:var(--grid);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;width:100%;max-width:740px}
+.steps{margin:0;padding-left:1.4em;font:400 18px/1.5 "STIX Two Text",Georgia,serif;display:grid;gap:8px}
+.steps li{overflow-wrap:anywhere}
+.steps li::marker{color:var(--green);font-weight:600}
+.final{background:var(--greenbg);border-radius:6px;padding:10px 14px;font:600 19px/1.4 "STIX Two Text",Georgia,serif;overflow-wrap:anywhere}
+.final small,.how small{display:block;font:600 12px Inter,sans-serif;color:var(--green);margin-bottom:3px}
+.how{width:100%;max-width:740px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:15px}
+.hint{font-size:15px;color:var(--mute);border-top:1px dotted var(--line);padding-top:12px}
+.dots{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.dots button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 12px Inter,sans-serif;cursor:pointer;padding:0}
+.dots button.g{background:var(--green);border-color:var(--green);color:var(--paper)}
+.dots button.r{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.dots button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.wide{width:100%;max-width:820px;display:grid;gap:16px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px clamp(14px,2.5vw,22px)}
+.box h2,.box h3{font:600 22px/1.2 "STIX Two Text",Georgia,serif;margin:0 0 6px}
+.box h3{font-size:19px;margin-top:4px}
+.sum{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
+.sum b{font:600 30px/1 "STIX Two Text",Georgia,serif;color:var(--green)}
+.sum b.r{color:var(--red)}
+.date{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px;margin-top:10px}
+.date input{font:16px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:42px}
+.day{font:600 14px Inter,sans-serif;color:var(--mute);margin:14px 0 6px}
+.day:first-child{margin-top:4px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-top:1px solid var(--grid);padding-block:10px}
+.row .nm{font-weight:500}
+.row .sub2{grid-column:2;font-size:13px;color:var(--mute)}
+.row .btn{grid-row:1/3;grid-column:3}
+.chip{font:600 12px Inter,sans-serif;border-radius:999px;padding:3px 9px;white-space:nowrap;grid-row:1/3}
+.chip.need{background:var(--redbg);color:var(--red)}
+.chip.prac{background:var(--paper);color:var(--green);border:1px solid var(--green)}
+.chip.solid{background:var(--green);color:var(--paper)}
+.chip.untested{background:var(--grid);color:var(--mute)}
+details summary{cursor:pointer;font-weight:500;padding-block:4px}
+.rev{display:grid;gap:12px;margin-top:10px;font-size:15px}
+.rev div{border-top:1px solid var(--grid);padding-top:10px}
+.rev .ok{color:var(--green);font-weight:600}.rev .no{color:var(--red);font-weight:600}
+.rev p{margin:2px 0}
+.empty{max-width:520px;text-align:center;margin:auto;font-size:16px}
+.empty h2{font:600 26px/1.2 "STIX Two Text",Georgia,serif;margin:0 0 8px}
+.side{display:grid;gap:20px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.panel h2{font:600 19px/1.2 "STIX Two Text",Georgia,serif;margin:0 0 10px}
+.map{display:grid;gap:6px}
+.mrow{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:8px;align-items:start}
+.mrow>span{font:600 12px Inter,sans-serif;color:var(--mute);padding-top:6px}
+.cells{display:flex;flex-wrap:wrap;gap:4px}
+.cell{border:1px solid var(--line);background:var(--bg);color:var(--mute);font:500 12px/1.2 Inter,sans-serif;border-radius:5px;padding:5px 7px;cursor:pointer;text-align:left}
+.cell.need{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.cell.prac{background:var(--paper);border-color:var(--green);color:var(--green)}
+.cell.solid{background:var(--green);border-color:var(--green);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
+.ex{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 10px;font-size:14px}
+.ex dt{font-weight:600;color:var(--mute)}
+.ex dd{margin:0}
+.must{margin:0;padding-left:1.1em;font-size:14px;display:grid;gap:7px}
+.sheet section{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px clamp(14px,2.5vw,22px)}
+.sheet h3{font:600 21px/1.2 "STIX Two Text",Georgia,serif;margin:0 0 8px}
+.sheet dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 18px}
+.sheet dt{font-weight:600;font-size:14px;border-top:1px solid var(--grid);padding-top:8px}
+.sheet dd{margin:0;font-size:15px;border-top:1px solid var(--grid);padding-top:8px}
+@media(max-width:600px){.sheet dl{grid-template-columns:minmax(0,1fr)}.sheet dd{border-top:0;padding-top:0}.stage{padding:10px;min-height:420px}.seg button{padding:9px 10px}.row{grid-template-columns:minmax(0,1fr) auto}.row .chip{grid-row:auto;justify-self:start}.row .sub2{grid-column:1}.row .btn{grid-row:1/4;grid-column:2}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{transform:translateY(4px);opacity:.6}to{transform:none;opacity:1}}}
+</style>
+
+<header class="band"><div class="in">
+  <div class="hrow">
+    <div>
+      <p style="margin:0 0 10px;font-size:14px"><a href="../" style="color:var(--mute)">&larr; Hakan Barr’s Study Hub · MATH*1200</a></p>
+      <h1>Final Review</h1>
+      <p class="sub">MATH*1200 · Calculus I · Chapters 1–12: a diagnostic test, a study plan and worked practice</p>
+    </div>
+    <div class="big"><b id="hb">26</b><span id="hl">questions in the diagnostic, about 30 minutes</span></div>
+  </div>
+</div></header>
+
+<div class="band"><div class="in tabs">
+  <div class="seg" role="group" aria-label="View">
+    <button data-v="test">1 · Diagnostic test</button>
+    <button data-v="plan">2 · My plan</button>
+    <button data-v="sheet">Cheat sheet</button>
+  </div>
+</div></div>
+
+<main class="band"><div class="in layout">
+  <div class="stage" id="stage"></div>
+  <aside class="side">
+    <div class="panel">
+      <h2>Skill map</h2>
+      <div class="map" id="map"></div>
+      <div class="legend"><span><i style="background:var(--grid)"></i>Not tested</span><span><i style="background:var(--redbg);border-color:var(--red)"></i>Needs work</span><span><i style="background:var(--paper);border-color:var(--green)"></i>Practising</span><span><i style="background:var(--green);border-color:var(--green)"></i>Solid</span></div>
+    </div>
+    <div class="panel">
+      <h2>Habits that earn marks</h2>
+      <ul class="must">
+        <li>Limits that blow up: write +∞ or −∞, not DNE, when both sides agree.</li>
+        <li>Write “just plug in” gives … first, then name the form.</li>
+        <li>Theorems: check every hypothesis, then “By the … Theorem, …”.</li>
+        <li>δ–ε: work backwards; end with “Choosing any δ ∈ (0, …] ensures …”. Use min.</li>
+        <li>log(x) is base 10; always radians; √(x²) = |x|. No trig identities to memorize.</li>
+        <li>Indefinite integrals always get + C, C ∈ ℝ.</li>
+        <li>Optimization on [a, b]: critical points and both endpoints.</li>
+        <li>Related rates: differentiate first, then freeze the action. Units.</li>
+      </ul>
+      <button class="link" id="reset">Reset everything</button>
+    </div>
+  </aside>
+</div></main>
+
+<script>
+{
+const NAMES=['','Review of functions','Inequalities','Limits & continuity','Formal definition of a limit','Continuity theorems','Derivatives','Implicit diff. & related rates','Derivative theory','Applications of differentiation','Riemann sums & definite integrals','Antiderivatives & indefinite integrals','Applications of integration'];
+// skill: id, ch, name, short, how, diagnostic question, options (first is correct), explanation, practice [question, steps, answer]
+const SK=[
+{id:'1a',ch:1,name:'Log & exponential equations',sh:'Logs',how:'State the log domain first (“Domain of logs ⟹ x > 1”). Combine with log rules, exponentiate both sides, solve, then check answers against the domain. Log rules need positive inputs, so watch for lost negative solutions.',
+ q:'Solve log₂(x) + log₂(x²) = 6.',o:['x = 4','x = ±4','x = 2','x = 8'],ex:'Domain of logs ⟹ x > 0. log₂(x³) = 6 ⟹ x³ = 64 ⟹ x = 4.',
+ pr:[['Find all x satisfying log(x) − 1 = log(x − 1).',['Domain of logs ⟹ x > 1.','log(x) − log(x − 1) = 1 ⟹ log(x/(x − 1)) = 1.','Exponentiate (base 10): x/(x − 1) = 10.','x = 10x − 10 ⟹ 9x = 10. Check: 10/9 > 1 ✓.'],'x = 10/9'],
+     ['Solve log₂(x⁴) + log₂(x²) = 6.',['Domain of logs ⟹ x ≠ 0, so keep negative answers.','Product rule: log₂(x⁶) = 6.','Exponentiate: x⁶ = 2⁶ = 64.','Sixth root: |x| = 2. (Using 6 log₂(x) = 6 would lose x = −2.)'],'x = ±2']]},
+{id:'1b',ch:1,name:'Trig values & equations',sh:'Trig',how:'Special triangle for the reference angle, CAST for the quadrants, then general solutions “+ 2kπ, k ∈ ℤ”. For sin(5θ), solve for 5θ first, then divide. Always radians.',
+ q:'All solutions of tan(θ) = −1/√3?',o:['θ = 5π/6 + 2kπ, θ = −π/6 + 2kπ','θ = π/6 + 2kπ, θ = 7π/6 + 2kπ','θ = 2π/3 + 2kπ, θ = −π/3 + 2kπ','θ = 5π/6 + 2kπ only'],ex:'tan < 0 in “S” and “C”; reference angle π/6 from the special triangle.',
+ pr:[['Find all θ with sin(5θ) = √3/2.',['sin(5θ) > 0 in quadrants “A” and “S”.','Special triangle: opp/hyp = √3/2 ⟹ reference angle π/3.','5θ = π/3 + 2kπ or 5θ = 2π/3 + 2kπ.','Divide by 5.'],'θ = π/15 + (2/5)kπ, θ = 2π/15 + (2/5)kπ, k ∈ ℤ'],
+     ['Evaluate sec(−π/3) and sin(11π/6).',['−π/3 is clockwise into Q4: adjacent 1, hypotenuse 2 ⟹ sec = hyp/adj = 2.','11π/6 is in Q4: opposite −1, hypotenuse 2 ⟹ sin = −1/2.','A negative angle doesn’t make the ratio negative; the quadrant does.'],'sec(−π/3) = 2, sin(11π/6) = −1/2']]},
+{id:'2a',ch:2,name:'Number line & case method',sh:'Number line',how:'Move everything to one side, common denominator, factor, “Roots for number line”, sign chart. Or cases: ① assume a sign ② solve ③ assumption ∩ result ④ union. Watch ≤ vs < at the roots.',
+ q:'Solve 3x² − 13x > −10.',o:['x ∈ (−∞, 1) ∪ (10/3, ∞)','x ∈ (1, 10/3)','x ∈ [1, 10/3]','x ∈ (−∞, −10/3) ∪ (−1, ∞)'],ex:'(3x − 10)(x − 1) > 0; roots 1 and 10/3; positive outside them.',
+ pr:[['Find all x such that (3 − x)/(x − 1) < 10.',['Zero on one side: (3 − x)/(x − 1) − 10 < 0.','Common denominator: (13 − 11x)/(x − 1) < 0.','Roots for number line: x = 13/11 and x = 1.','Sign chart: negative outside the roots.'],'x ∈ (−∞, 1) ∪ (13/11, ∞)'],
+     ['Find all x such that x ≤ 2x + 3 ≤ 4.',['Can’t isolate x in one go, so split into two inequalities.','Case 1: x ≤ 2x + 3 ⟹ x ≥ −3.','Case 2: 2x + 3 ≤ 4 ⟹ x ≤ 1/2.','Both must hold: take the intersection.'],'x ∈ [−3, 1/2]']]},
+{id:'2b',ch:2,name:'Absolute value inequalities',sh:'|abs|',how:'If x can be isolated, use |a| ≤ b ⟺ −b ≤ a ≤ b. Otherwise cases on “stuff ≥ 0” vs “stuff < 0”. For |A| > |B| both sides are non-negative, so square both sides.',
+ q:'Solve |8 − 5x| ≤ 3.',o:['x ∈ [1, 11/5]','x ∈ (−∞, 1] ∪ [11/5, ∞)','x ∈ [1, 8/5]','x ∈ [−11/5, −1]'],ex:'−3 ≤ 8 − 5x ≤ 3 ⟹ −11 ≤ −5x ≤ −5 ⟹ 11/5 ≥ x ≥ 1.',
+ pr:[['Find all x such that |8 − 5x| ≤ 3x.',['Case 1: 8 − 5x ≥ 0 (x ≤ 8/5). Then 8 − 5x ≤ 3x ⟹ x ≥ 1. Assumption ∩ result: [1, 8/5].','Case 2: 8 − 5x < 0 (x > 8/5). Then −(8 − 5x) ≤ 3x ⟹ x ≤ 4. Assumption ∩ result: (8/5, 4].','Union of the cases.'],'x ∈ [1, 4]'],
+     ['Find all x such that |3x + 2| > |3 − 4x|.',['Both sides are non-negative, so square safely: (3x + 2)² > (3 − 4x)².','Expand: 9x² + 12x + 4 > 9 − 24x + 16x² ⟹ 0 > 7x² − 36x + 5.','Factor: 0 > (7x − 1)(x − 5). Roots 1/7 and 5.','Negative between the roots.'],'x ∈ (1/7, 5)']]},
+{id:'3a',ch:3,name:'One-sided & infinite limits',sh:'1/0 limits',how:'“Just plug in” gives “non-zero/0” ⟹ not finite. Check each side by signs (“+ / small −” = −∞). Same sign both sides ⟹ ±∞; different ⟹ DNE. Write ±∞ instead of DNE when both sides agree.',
+ q:'Evaluate lim x→2⁻ (1 − x)/(x − 2).',o:['+∞','−∞','DNE','−1'],ex:'“Just plug in” gives “−1/0”. From the left, x − 2 is small negative: “− / small −” = +∞.',
+ pr:[['Evaluate lim x→1 e⁻ˣ/ln(x), or say ±∞ / DNE.',['“Just plug in” gives “e⁻¹/0”: not finite, so check one-sided limits.','x → 1⁻: ln x is small negative ⟹ “+ / small −” = −∞.','x → 1⁺: ln x is small positive ⟹ “+ / small +” = +∞.','The sides disagree.'],'DNE'],
+     ['Evaluate lim x→1 1/(x − 1)².',['“Just plug in” gives “1/0”: not finite.','x → 1⁻: (x − 1)² is small positive ⟹ +∞.','x → 1⁺: also small positive ⟹ +∞.','Both sides agree, so the informative answer is +∞, not DNE.'],'+∞']]},
+{id:'3b',ch:3,name:'“0/0” limits & the sine limit',sh:'0/0 limits',how:'“0/0” is a battle: factor and cancel, multiply by the conjugate, or common denominator. You need a cancellation. Sine: lim sin(θ)/θ = 1 only when the argument matches the denominator, so multiply by 1 strategically.',
+ q:'Evaluate lim x→0 sin(3x)/sin(2x).',o:['3/2','2/3','1','0'],ex:'Multiply by (2x/2x)(3x/3x): (3/2)·[sin(3x)/(3x)]·[2x/sin(2x)] → (3/2)(1)(1).',
+ pr:[['Evaluate lim x→4 (√(x + 5) − 3)/(x − 4).',['“Just plug in” gives “0/0”, so do more work.','Multiply by the conjugate (√(x + 5) + 3)/(√(x + 5) + 3).','Numerator becomes x + 5 − 9 = x − 4. Cancel x − 4.','lim x→4 1/(√(x + 5) + 3) = 1/(3 + 3).'],'1/6'],
+     ['Evaluate lim θ→0 10θ/tan(3θ).',['Rewrite tan(3θ) = sin(3θ)/cos(3θ): lim 10θ·cos(3θ)/sin(3θ).','Need 3θ on top: multiply by 3/3 ⟹ (10/3) lim 3θ/sin(3θ) · lim cos(3θ).','Fundamental Sine Limit gives 1; cos(0) = 1.'],'10/3'],
+     ['Evaluate lim x→2 (1/(x − 4) + 1/2)/(x − 2).',['“Just plug in” gives “0/0”.','Common denominator on top: (2 + (x − 4))/(2(x − 4)) = (x − 2)/(2(x − 4)).','Divide by (x − 2): cancel ⟹ lim 1/(2(x − 4)).','Plug in x = 2.'],'−1/4']]},
+{id:'3c',ch:3,name:'Limits at ±∞',sh:'Limits at ∞',how:'Divide top and bottom by the highest power in the denominator; c/xᵖ → 0. For “∞ − ∞” with a root, multiply by the conjugate first. As x → ∞, x = √(x²); as x → −∞, x = −√(x²).',
+ q:'Evaluate lim x→−∞ (3 − 2x³)/(1 + x + x²).',o:['+∞','−∞','−2','0'],ex:'Divide by x²: (3/x² − 2x)/(1/x² + 1/x + 1) → “0 − 2(−∞)”/1 = +∞.',
+ pr:[['Evaluate lim x→∞ √(x² − x + 1) − x.',['“Just plug in”: “∞ − ∞”. Multiply by the conjugate over itself.','= lim (1 − x)/(√(x² − x + 1) + x).','Divide by x. Since x > 0, x = √(x²): √(x² − x + 1)/x = √(1 − 1/x + 1/x²).','= (0 − 1)/(√1 + 1).'],'−1/2'],
+     ['Evaluate lim x→∞ (2x² + 3x + 1)/(x² + 10x − 100).',['“Just plug in” gives “∞/∞”.','Divide top and bottom by x² (highest power in the denominator).','(2 + 3/x + 1/x²)/(1 + 10/x − 100/x²) → (2 + 0 + 0)/(1 + 0 − 0).'],'2']]},
+{id:'3d',ch:3,name:'Continuity & the Squeeze Theorem',sh:'Continuity',how:'Continuous at a: ① f(a) defined ② limit exists ③ limit = f(a). Discontinuities: removable, jump, essential. Squeeze: bound f between two functions with the same limit, take limits across, “by the Squeeze Theorem”.',
+ q:'Both one-sided limits of f at x = a equal 4, but f(a) = 1. What is happening at x = a?',o:['A removable discontinuity','A jump discontinuity','An essential discontinuity','f is continuous at a'],ex:'The limit exists but isn’t f(a): removable.',
+ pr:[['For what x is f(x) = ln|x| / ((x − 2)(cos(x) − 1)) continuous?',['Can’t divide by zero: x − 2 ≠ 0 ⟹ x ≠ 2.','cos(x) − 1 ≠ 0 ⟹ x ≠ 2kπ, k ∈ ℤ.','ln|x| isn’t defined at x = 0.'],'{x ∈ ℝ : x ≠ 0, 2, 2kπ, k ∈ ℤ}'],
+     ['Evaluate lim x→0⁺ x sin(1/x).',['−1 ≤ sin(1/x) ≤ 1.','Multiply by x (x → 0⁺ so x > 0, bounds don’t flip): −x ≤ x sin(1/x) ≤ x.','Take limits across: 0 ≤ lim x sin(1/x) ≤ 0.'],'0, by the Squeeze Theorem']]},
+{id:'4a',ch:4,name:'δ–ε proofs: linear & bounded',sh:'δ–ε basic',how:'Write the δ–ε statement, then work backwards from |f(x) − L| < ε to |x − a| < stuff(ε) with ⟺. A bounded factor like |sin(1/x)| gets a “taller person” (≤ 1) and a backward-only ⟸. End: “Choosing any δ ∈ (0, …] ensures …”.',
+ q:'Proving lim x→3 (2 − x/3) = 1, which δ choice is correct?',o:['δ ∈ (0, 3ε]','δ ∈ (0, ε/3]','δ ∈ (0, ε]','δ ∈ (0, 1/3]'],ex:'|(2 − x/3) − 1| = (1/3)|x − 3| < ε ⟺ |x − 3| < 3ε.',
+ pr:[['Prove lim x→2 (3x + 1) = 7.',['For every ε > 0 we can find δ > 0 such that if 0 < |x − 2| < δ then |(3x + 1) − 7| < ε.','|(3x + 1) − 7| < ε ⟺ |3x − 6| < ε ⟺ 3|x − 2| < ε.','⟺ |x − 2| < ε/3.'],'Choosing any δ ∈ (0, ε/3] ensures |(3x + 1) − 7| < ε.'],
+     ['Prove lim x→0 x sin(1/x) = 0.',['|x sin(1/x) − 0| < ε ⟺ |x||sin(1/x)| < ε.','|sin(1/x)| ≤ 1 (taller person), so ⟸ |x|(1) < ε. Backward arrow only.','⟺ |x| < ε.'],'Choosing δ ∈ (0, ε] ensures |x sin(1/x) − 0| < ε.']]},
+{id:'4b',ch:4,name:'δ–ε proofs: constraints & other limits',sh:'δ–ε min',how:'Unbounded factor: assume |x − a| < 1 (small enough to avoid any discontinuity), “create what we hate”, take the taller person, then δ ∈ (0, min{1, …}]. Infinite limits use N; limits at ∞ use M.',
+ q:'Proving lim x→3 x² = 9 while assuming x is within 2 units of 3. Which δ works?',o:['δ ∈ (0, min{2, ε/8}]','δ ∈ (0, max{2, ε/8}]','δ ∈ (0, min{2, ε/7}]','δ ∈ (0, ε/8]'],ex:'|x − 3| < 2 ⟹ 4 < |x + 3| < 8: taller person 8. Both conditions must hold ⟹ min.',
+ pr:[['Prove lim x→3 x² = 9.',['|x² − 9| < ε ⟺ |x + 3||x − 3| < ε.','Assume |x − 3| < 1 ⟹ 5 < x + 3 < 7 ⟹ 5 < |x + 3| < 7. Taller person: 7.','⟸ 7|x − 3| < ε ⟺ |x − 3| < ε/7.'],'Choosing any δ ∈ (0, min{1, ε/7}] ensures |x² − 9| < ε.'],
+     ['Prove lim x→7 2/(x − 3) = 1/2.',['|2/(x − 3) − 1/2| = (1/2)·(1/|x − 3|)·|x − 7|.','Discontinuity at 3 is 4 units away, so assume |x − 7| < 1 ⟹ 3 < x − 3 < 5 ⟹ 1/5 < 1/|x − 3| < 1/3.','⟸ (1/2)(1/3)|x − 7| < ε ⟺ |x − 7| < 6ε.'],'Choosing any δ ∈ (0, min{1, 6ε}] works.'],
+     ['Prove lim x→0 1/x² = ∞.',['For every N > 0 find δ > 0 such that if 0 < |x| < δ then 1/x² > N.','1/x² > N ⟺ x² < 1/N ⟺ |x| < 1/√N.'],'Choosing δ ∈ (0, 1/√N] ensures 1/x² > N.']]},
+{id:'5',ch:5,name:'IVT & EVT',sh:'IVT / EVT',how:'Check every hypothesis (continuous on [a, b], f(a) ≠ f(b), k between them), then “By the Intermediate Value Theorem, there exists c ∈ (a, b) with f(c) = k”. It shows existence only. EVT needs a closed interval.',
+ q:'g(x) = x⁵ + x + 1, with g(−1) = −1 and g(0) = 1. What does the Intermediate Value Theorem let you conclude?',o:['There is at least one c ∈ (−1, 0) with g(c) = 0','g has exactly one root in (−1, 0)','There is a c ∈ (−1, 0) with g′(c) = 0','g has a maximum at some c ∈ (−1, 0)'],ex:'IVT gives at least one c reaching the height k = 0; nothing about uniqueness or derivatives.',
+ pr:[['Show eˣ + x = 4 at some point between x = 0 and x = 3.',['Let f(x) = eˣ + x. f(0) = 1, f(3) = e³ + 3 ≈ 23.1.','k = 4 is between these two heights.','f is continuous on [0, 3] (sum of continuous functions).'],'By the IVT, there is c ∈ (0, 3) with f(c) = 4.'],
+     ['Prove g(x) = x⁵ + x + 1 has a root between −1 and 0.',['g(−1) = −1 and g(0) = 1, so g(−1) ≠ g(0) and k = 0 is between them.','g is a polynomial, so continuous everywhere.'],'By the IVT, there is c ∈ (−1, 0) with g(c) = 0.']]},
+{id:'6a',ch:6,name:'First principles & differentiability',sh:'First principles',how:'f′(x) = lim h→0 (f(x + h) − f(x))/h: note “0/0”, expand, factor h, cancel, plug in. Differentiable ⟹ continuous, not the reverse. Corners, cusps and discontinuities have no derivative.',
+ q:'f(x) = |x| at x = 0 is…',o:['continuous but not differentiable (a corner)','differentiable but not continuous','both continuous and differentiable','neither continuous nor differentiable'],ex:'Left derivative −1, right derivative 1. Differentiable ⟹ continuous, so option 2 is impossible.',
+ pr:[['From first principles, find f′(x) for f(x) = x².',['lim h→0 ((x + h)² − x²)/h; “just plug in” gives “0/0”.','Expand: (2xh + h²)/h = h(2x + h)/h.','Cancel h: lim (2x + h).'],'f′(x) = 2x'],
+     ['From first principles, find f′(5) for f(x) = 1/x.',['f′(5) = lim x→5 (1/x − 1/5)/(x − 5).','Common denominator: ((5 − x)/(5x)) · 1/(x − 5).','5 − x = −(x − 5); cancel: lim −1/(5x).'],'f′(5) = −1/25']]},
+{id:'6b',ch:6,name:'Derivative rules & chain rule',sh:'Rules & chain',how:'Name the structure first (“product rule containing a 2-layer chain”). Peel the onion from the outside, leaving inner layers untouched, and multiply as you go. Quotient rule: (g f′ − f g′)/g². Trig starting with “c” has a minus.',
+ q:'Differentiate f(θ) = sec²(θ²).',o:['4θ sec²(θ²) tan(θ²)','2 sec(θ²) tan(θ²)','2θ sec²(θ²) tan(θ²)','4θ sec(θ²) tan²(θ²)'],ex:'3 layers (square, secant, quadratic): 2sec(θ²) · sec(θ²)tan(θ²) · 2θ.',
+ pr:[['Differentiate g(x) = x cot(4x³) + ln(5x + 1).',['Product rule with a 2-layer chain (cotangent, cubic), plus a 2-layer chain (log, linear).','(cot(4x³))(1) + x(−csc²(4x³)·12x²) + (1/(5x + 1))·5.'],'g′(x) = cot(4x³) − 12x³csc²(4x³) + 5/(5x + 1)'],
+     ['Differentiate f(x) = x³/(e^(3x+2) + 1).',['Quotient rule containing a 2-layer chain (exponential, linear).','Bottom·(top)′ − top·(bottom)′: (e^(3x+2) + 1)(3x²) − x³(3e^(3x+2)).','Divide by (e^(3x+2) + 1)².'],'f′(x) = [3x²(e^(3x+2) + 1) − 3x³e^(3x+2)] / (e^(3x+2) + 1)²']]},
+{id:'7a',ch:7,name:'Implicit & logarithmic differentiation',sh:'Implicit & log',how:'Implicit: differentiate both sides, chain rule on every y-term (dy/dx), collect, factor, solve. Second derivative: substitute dy/dx back. Log diff: ln|y| = …, bring down exponents, differentiate, multiply by y.',
+ q:'Find dy/dx for y = sinˣ(x) (with sin x > 0).',o:['sinˣ(x)[x cot(x) + ln|sin(x)|]','x sinˣ⁻¹(x) cos(x)','sinˣ(x) ln|sin(x)|','x cot(x) + ln|sin(x)|'],ex:'ln|y| = x ln|sin x| ⟹ y′/y = x·cos x/sin x + ln|sin x|, then multiply by y.',
+ pr:[['Find dy/dx if x³ + xy + y² = 1.',['Differentiate w.r.t. x: 3x² + x·dy/dx + y + 2y·dy/dx = 0.','Collect: x·dy/dx + 2y·dy/dx = −y − 3x².','Factor: dy/dx(x + 2y) = −y − 3x².'],'dy/dx = (−y − 3x²)/(x + 2y)'],
+     ['Find dy/dx if y = xˣ (x > 0).',['ln|y| = ln|xˣ| = x ln|x|.','Differentiate: (1/y)·dy/dx = x(1/x) + ln|x|.','Solve and substitute y.'],'dy/dx = xˣ(1 + ln x)'],
+     ['Find d²y/dx² if x³ + x = y².',['3x² + 1 = 2y·dy/dx ⟹ dy/dx = (3x² + 1)/(2y).','Quotient rule: d²y/dx² = [(2y)(6x) − (3x² + 1)(2·dy/dx)]/(2y)².','Substitute dy/dx and simplify.'],'d²y/dx² = 3x/y − (3x² + 1)²/(4y³)']]},
+{id:'7b',ch:7,name:'Related rates',sh:'Related rates',how:'Known / Want table and a picture. Write an equation linking the quantities (Pythagoras, SOHCAHTOA, similar triangles). Differentiate w.r.t. t, then freeze the action and plug in. Sign and units on the answer.',
+ q:'A 13 m ladder slides down a wall at 1 m/s. How fast does the foot move when the top is 12 m up?',o:['12/5 m/s','5/12 m/s','13/5 m/s','1 m/s'],ex:'x² + y² = 169, y = 12 ⟹ x = 5. 2(5)x′ + 2(12)(−1) = 0 ⟹ x′ = 12/5.',
+ pr:[['A 10 m ladder’s top slides down at 0.5 m/s. How fast is the foot moving when the top is 8 m high?',['Known: x² + y² = 100, dy/dt = −1/2 m/s. Want dx/dt when y = 8.','Differentiate: 2x·dx/dt + 2y·dy/dt = 0.','Freeze the action: y = 8 ⟹ x = 6.','12·dx/dt − 8 = 0.'],'dx/dt = 2/3 m/s'],
+     ['A ground spotlight is 10 m from a wall. A 1.8 m person walks from the light toward the wall at 2.5 m/s. How fast is the shadow on the wall changing when they are halfway?',['Similar triangles: y/1.8 = 10/x ⟹ y = 18x⁻¹.','dy/dt = −18x⁻²·dx/dt.','Freeze the action: x = 5, dx/dt = 5/2 ⟹ dy/dt = −(18/25)(5/2).'],'dy/dt = −9/5 m/s (the shadow shrinks at 9/5 m/s)']]},
+{id:'8a',ch:8,name:'Fermat, Rolle & the MVT',sh:'Rolle / MVT',how:'Verify each hypothesis as a question with a reason (“continuous on [a, b]? yes, polynomial”), then name the theorem. Rolle needs f(a) = f(b) ⟹ f′(c) = 0. MVT: f′(c) = (f(b) − f(a))/(b − a). Find c if you can.',
+ q:'Why can’t the Mean Value Theorem be applied to f(x) = x^(2/3) on [−1, 8]?',o:['f is not differentiable at x = 0','f is not continuous on [−1, 8]','f(−1) ≠ f(8)','It can be applied'],ex:'f′(x) = (2/3)x^(−1/3) doesn’t exist at 0, which is inside (−1, 8). The MVT doesn’t need f(a) = f(b).',
+ pr:[['Verify Rolle’s Theorem for f(x) = 3(x − 1)² + 1 on [−2, 4] and find c.',['Continuous on [−2, 4]? Yes, polynomial. Differentiable on (−2, 4)? Yes, polynomial.','f(−2) = 28 = f(4)? Yes.','f′(x) = 6(x − 1) set = 0 ⟹ x = 1 ∈ (−2, 4).'],'c = 1'],
+     ['Verify the MVT for y = x^(1/3) on [1, 8] and find c.',['Continuous on [1, 8]: odd root function. Differentiable on (1, 8): f′ = (1/3)x^(−2/3) only fails at 0.','Secant slope: (2 − 1)/(8 − 1) = 1/7.','(1/3)c^(−2/3) = 1/7 ⟹ c^(2/3) = 7/3 ⟹ c = ±(7/3)^(3/2); only + is in (1, 8).'],'c = (7/3)^(3/2) ≈ 3.56']]},
+{id:'8b',ch:8,name:'Critical points, tests & concavity',sh:'Extrema & concavity',how:'Critical points: HT (f′ = 0) and VT (f′ DNE, f exists). Classify with the first derivative test (sign change) or second derivative test. Inflection: f″ = 0 or DNE, f exists, and f″ changes sign.',
+ q:'f(x) = x³ − 3x² has critical points at x = 0 and x = 2. Classify them.',o:['Local max at 0, local min at 2','Local min at 0, local max at 2','Both local minima','Neither; both are inflection points'],ex:'f″(x) = 6x − 6: f″(0) = −6 < 0 (max), f″(2) = 6 > 0 (min).',
+ pr:[['Find and classify the critical points of f(x) = 3x⁴ − 4x³ − 12x² − 6.',['f′(x) = 12x³ − 12x² − 24x. VT: never (polynomial).','HT: 12x(x − 2)(x + 1) = 0 ⟹ x = −1, 0, 2.','f″(x) = 36x² − 24x − 24: f″(−1) = 36, f″(0) = −24, f″(2) = 72.'],'Local min at x = −1 and x = 2; local max at x = 0'],
+     ['Where is f(x) = x³ − 3x² concave up/down? Points of inflection?',['f″(x) = 6x − 6, a polynomial, so it always exists.','f″ = 0 ⟹ x = 1, and f″ changes sign there.','f(1) = −2.'],'Concave down on (−∞, 1), up on (1, ∞); POI at (1, −2)']]},
+{id:'9a',ch:9,name:'Curve sketching & asymptotes',sh:'Curve sketch',how:'Intercepts; VA (division by 0); HA (limits at ±∞); oblique asymptote by long division when deg top > deg bottom. Then first- and second-derivative analysis and a sign table with the four shapes.',
+ q:'Asymptotes of f(x) = x⁴/(x² − 1)?',o:['VA x = ±1, oblique y = x² + 1','VA x = ±1, HA y = 1','VA x = 1 only, slant y = x','HA y = 0 only'],ex:'Long division: x² + 1 + 1/(x² − 1); the remainder term → 0.',
+ pr:[['f(x) = (x² − 1)/(x² − 4), f′(x) = −6x/((x − 2)²(x + 2)²): intercepts, asymptotes, increasing/decreasing.',['x-int: (±1, 0). y-int: (0, 1/4).','VA: x = ±2. HA: divide by x² ⟹ y = 1.','HT: −6x = 0 ⟹ (0, 1/4). VT: none (f undefined at ±2).','f′ > 0 for x < 0, f′ < 0 for x > 0 (skipping ±2).'],'Increasing on (−∞, −2) ∪ (−2, 0), decreasing on (0, 2) ∪ (2, ∞); local max (0, 1/4)'],
+     ['Find any slant or oblique asymptote of f(x) = x⁴/(x² − 1).',['Long division: x⁴ ÷ (x² − 1) = x² + 1 remainder 1.','So f(x) = x² + 1 + 1/(x² − 1).','lim x→±∞ 1/(x² − 1) = 0.'],'Oblique asymptote along y = x² + 1']]},
+{id:'9b',ch:9,name:'Optimization',sh:'Optimization',how:'Interior: HT and VT. Endpoints: evaluate them. Compare every candidate. Word problems: picture, constraint solved for one variable, substitute, differentiate, note restrictions (r > 0), answer with units.',
+ q:'Global maximum of f(x) = x³ − 3x on [0, 3]?',o:['18, at x = 3','−2, at x = 1','2, at x = −1','0, at x = 0'],ex:'f′ = 3x² − 3 = 0 ⟹ x = 1 (x = −1 is outside). f(0) = 0, f(1) = −2, f(3) = 18.',
+ pr:[['Maximize and minimize f(x) = x⁴ − 2x³ + 3x² − 4x + 1 on [−2, 3].',['Interior: f′ = 4x³ − 6x² + 6x − 4. No VT.','x = 1 is a root; long division: f′ = 2(x − 1)(2x² − x + 2), quadratic has no real roots. f(1) = −1.','Endpoints: f(−2) = 53, f(3) = 43.'],'Global min −1 at x = 1; global max 53 at x = −2'],
+     ['A closed cylinder holds 2000 cm³. Sides cost 2¢/cm², base 5¢/cm², lid 10¢/cm². Minimize cost.',['C = 15πr² + 4πrh and 2000 = πr²h ⟹ h = 2000/(πr²).','C = 15πr² + 8000/r. dC/dr = 30πr − 8000/r². r > 0 so no VT.','HT: r³ = 8000/(30π) ⟹ r ≈ 4.395 cm, h ≈ 32.961 cm.'],'r ≈ 4.395 cm, h ≈ 32.96 cm; cost ≈ 2730¢ ($27.30)']]},
+{id:'9c',ch:9,name:'Linear approximation',sh:'Lin. approx.',how:'Pick an easy nearby a*, then L(x) = f′(a*)(x − a*) + f(a*) and f(a) ≈ L(a). Compare to a calculator if asked.',
+ q:'Linear approximation of √4.1 using a* = 4?',o:['2.025','2.05','2.0125','2.1'],ex:'L(x) = (1/4)(x − 4) + 2 ⟹ L(4.1) = 2 + 0.025.',
+ pr:[['Estimate √65.',['f(x) = √x, easy value a* = 64, f(64) = 8.','f′(x) = 1/(2√x) ⟹ f′(64) = 1/16.','L(x) = (1/16)(x − 64) + 8.'],'√65 ≈ 129/16 = 8.0625'],
+     ['Estimate sin(3).',['f(x) = sin x, easy value a* = π, f(π) = 0.','f′(π) = cos(π) = −1.','L(x) = −(x − π) = π − x.'],'sin(3) ≈ π − 3 ≈ 0.14159 (true value 0.14112)']]},
+{id:'10a',ch:10,name:'Riemann sums & signed area',sh:'Riemann',how:'List n, [a, b], Δx = (b − a)/n, the subintervals and the evaluation points, then add f(xₖ*)Δx. Definite integrals are signed area: above the axis minus below.',
+ q:'Right-endpoint Riemann sum for f(x) = x² on [0, 2] with n = 2?',o:['5','1','2.5','8/3'],ex:'Δx = 1, right endpoints 1 and 2: (1 + 4)(1) = 5. (8/3 is the exact integral.)',
+ pr:[['Estimate the area under y = sin(x/2) on [0, 2π] with n = 4 right endpoints.',['Δx = (2π − 0)/4 = π/2.','Right endpoints: π/2, π, 3π/2, 2π.','(π/2)[sin(π/4) + sin(π/2) + sin(3π/4) + sin(π)] = (π/2)(1/√2 + 1 + 1/√2 + 0).'],'(π/2)(√2 + 1) ≈ 3.7922'],
+     ['Evaluate ∫₋₁² 3x dx using triangle areas.',['Above the axis (0 to 2): base 2, height 6 ⟹ A₁ = 6.','Below (−1 to 0): base 1, height 3 ⟹ A₂ = 3/2.','Signed area = A₁ − A₂.'],'9/2']]},
+{id:'10b',ch:10,name:'Fundamental Theorem of Calculus',sh:'FTC',how:'FTC I: A(x) = ∫ₐˣ f(t) dt has A′(x) = f(x), the integrand with x plugged in. FTC II: ∫ₐᵇ f(x) dx = F(b) − F(a) for any antiderivative F.',
+ q:'d/dx ∫₁ˣ cos(t²) dt = ?',o:['cos(x²)','sin(x²)','2x cos(x²)','cos(x²) − cos(1)'],ex:'FTC I: the integrand with x plugged in.',
+ pr:[['Let A(x) = ∫₁ˣ 3t dt. Find A(x) using shapes, then A′(x).',['Rectangle (x − 1)(3) plus triangle (x − 1)(3x − 3)/2.','Simplify: A(x) = (3/2)(x² − 1).','Differentiate.'],'A′(x) = 3x, matching FTC I'],
+     ['Evaluate ∫₁⁴ (3x² + 5) dx.',['Antiderivative F(x) = x³ + 5x.','F(4) = 64 + 20 = 84, F(1) = 6.','FTC II: F(4) − F(1).'],'78']]},
+{id:'11a',ch:11,name:'Basic antiderivatives',sh:'Basic ∫',how:'Rewrite roots and fractions as powers, split fractions over a single-term denominator, expand products. Reverse power rule: add one, divide by the new power. ∫1/x dx = ln|x|. Always + C.',
+ q:'∫ (2s³ − 5s⁴)/(3s²) ds = ?',o:['s²/3 − 5s³/9 + C','s²/3 − 5s³/9','2s/3 − 10s²/3 + C','(s⁴/2 − s⁵)/s³ + C'],ex:'Simplify first: (2/3)s − (5/3)s², then reverse power rule. Never drop + C.',
+ pr:[['Find ∫ (1/x + 1/x²)(3 + 2x²) dx.',['Expand: 3/x + 2x + 3x⁻² + 2.','Integrate term by term: 3 ln|x| + x² + 3x⁻¹/(−1) + 2x.'],'3 ln|x| + x² − 3/x + 2x + C'],
+     ['Find ∫ (5eˣ − 6/x + sec²(x)) dx.',['Split over the sum and float constants out.','5∫eˣ dx − 6∫1/x dx + ∫sec²x dx.'],'5eˣ − 6 ln|x| + tan(x) + C']]},
+{id:'11b',ch:11,name:'Chain rule in reverse & substitution',sh:'Substitution',how:'Chain rule in reverse: ① core u ② its derivative u′ ③ outer layer f′; integrate only f′ and fix constants with a correction factor. Substitution: “Let u = … Then du/dx = …”, remove leftover x, apply COV, back-substitute.',
+ q:'∫ 7x/(4x² + 9) dx = ?',o:['(7/8) ln|4x² + 9| + C','7 ln|4x² + 9| + C','(7/8) ln|x| + C','7x ln|4x² + 9| + C'],ex:'u = 4x² + 9, u′ = 8x: (7/8)∫8x/(4x² + 9) dx.',
+ pr:[['Find ∫ x(3x² + 2)⁵ dx.',['Core u = 3x² + 2, u′ = 6x; only x appears, so multiply by 6/6.','(1/6)∫6x(3x² + 2)⁵ dx; outer layer u⁵ ⟹ u⁶/6.'],'(3x² + 2)⁶/36 + C'],
+     ['Find ∫ sin(x) e^(5cos x) dx by substitution.',['Let u = 5cos x. Then du/dx = −5 sin x ⟹ −(1/5)du/dx = sin x.','∫(−(1/5)du/dx)eᵘ dx = (COV) −(1/5)∫eᵘ du.'],'−(1/5)e^(5cos x) + C'],
+     ['Find ∫ x/(5x + 7)³ dx.',['Let u = 5x + 7. Then (1/5)du/dx = 1.','Leftover x: x = (u − 7)/5 ⟹ integrand (1/25)(du/dx)(u − 7)/u³.','COV: (1/25)∫(u⁻² − 7u⁻³) du = (1/25)(−u⁻¹ + (7/2)u⁻²) + C.','Substitute u back.'],'−1/(25(5x + 7)) + 7/(50(5x + 7)²) + C'],
+     ['Find ∫ (2x + 5)∛(3x + 1) dx.',['Let u = 3x + 1 ⟹ (1/3)du/dx = 1, and x = (u − 1)/3 so 2x + 5 = (2u + 13)/3.','COV: (1/9)∫(2u^(4/3) + 13u^(1/3)) du.','= (1/9)[2u^(7/3)/(7/3) + 13u^(4/3)/(4/3)] + C.'],'(2/21)(3x + 1)^(7/3) + (13/12)(3x + 1)^(4/3) + C']]},
+{id:'12a',ch:12,name:'Area between curves',sh:'Area',how:'Sketch, find intersections. Vertical rectangles: height = Top − Bottom, width dx. Horizontal: width = Right − Left, height dy, curves rewritten as x = g(y). Split where the curves switch roles.',
+ q:'Area between y = x and y = x² for 0 ≤ x ≤ 1?',o:['1/6','1/2','5/6','−1/6'],ex:'Top − Bottom = x − x²: [x²/2 − x³/3] from 0 to 1 = 1/6.',
+ pr:[['Find the area bounded by y = 2x + 2 and y = x² − 2x − 3.',['Intersections: x² − 4x − 5 = 0 ⟹ x = −1, 5.','Height = Top − Bottom = 4x − x² + 5; width dx.','[2x² − x³/3 + 5x] from x = −1 to x = 5 = 100/3 − (−8/3).'],'36'],
+     ['Find the area bounded by y² = x + 4 and y = x/2 + 1/2.',['Horizontal rectangles: x = y² − 4 and x = 2y − 1.','Width = Right − Left = 2y − y² + 3; bounds y = −1 to 3.','[y² − y³/3 + 3y] from −1 to 3 = 9 − (−5/3).'],'32/3'],
+     ['Area bounded by y = −x, y = √x and y = 2 − x² for 0 ≤ x ≤ 2.',['Top curve changes at x = 1, so split.','A₁ = ∫₀¹ (√x + x) dx = 2/3 + 1/2.','A₂ = ∫₁² (2 − x² + x) dx = (4 − 8/3 + 2) − (2 − 1/3 + 1/2).'],'7/3']]},
+{id:'12b',ch:12,name:'Accumulation & average value',sh:'Accum. & avg.',how:'Integrals add up totals. Integrate the rate, then use an initial condition for C (or a definite integral over the time interval). Average value = (1/(b − a))∫ₐᵇ f(x) dx.',
+ q:'Average value of f(x) = x² on [0, 3]?',o:['3','9','1','27'],ex:'(1/3)∫₀³ x² dx = (1/3)(9) = 3.',
+ pr:[['A tap fills a can at r(t) = 4 − 0.3t L/min, starting empty. How much water after 15 seconds?',['R(t) = ∫(4 − 0.3t) dt = 4t − 0.15t² + C.','Empty at the start: R(0) = 0 ⟹ C = 0.','15 s = 1/4 min: R(1/4) = 1 − 0.15/16.'],'317/320 ≈ 0.990625 L'],
+     ['v(t) = 2kt + 90/(t + 10) m/s, a(20) = 0.5 m/s², p(0) = 0. Find p(30).',['a(t) = v′(t) = 2k − 90/(t + 10)² ⟹ 2k − 1/10 = 1/2 ⟹ k = 3/10.','p(t) = ∫((3/5)t + 90/(t + 10)) dt = (3/10)t² + 90 ln|t + 10| + C.','p(0) = 0 ⟹ C = −90 ln(10).','p(30) = 270 + 90 ln(40) − 90 ln(10).'],'270 + 90 ln 4 ≈ 394.8 m'],
+     ['Average value of f(x) = x² on [0, 1].',['AV = (1/(1 − 0))∫₀¹ x² dx.','= [x³/3] from 0 to 1.'],'1/3']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='calc1-final-plan';
+let D={ans:{},done:false,pm:{},exam:'',tq:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.ans)D=Object.assign(D,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const S={view:D.done?'plan':'test',cur:null,pi:0,step:0};
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+const byId=Object.fromEntries(SK.map(s=>[s.id,s]));
+// stable option order per skill so the right answer isn't always first
+const perm=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%2147483647;let s=h||7;const a=[0,1,2,3];for(let i=3;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const got=s=>s.pr.filter((_,i)=>D.pm[s.id+':'+i]==='got').length;
+const again=s=>s.pr.filter((_,i)=>D.pm[s.id+':'+i]==='again').length;
+function status(s){
+  const g=got(s),n=s.pr.length;
+  if(g===n)return 'solid';
+  if(!(s.id in D.ans))return 'untested';
+  if(D.ans[s.id]===0&&again(s)===0)return 'solid';
+  return g>0?'prac':'need';
+}
+const LBL={solid:'Solid',prac:'Practising',need:'Needs work',untested:'Not tested'};
+const todayMid=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const parseD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const fmt=d=>d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+
+function renderTest(){
+  const i=Math.min(D.tq,SK.length-1),s=SK[i],a=D.ans[s.id],answered=Object.keys(D.ans).length;
+  const p=perm(s.id);
+  stage.innerHTML='<div class="card"><div class="meta"><span>Question '+(i+1)+' of '+SK.length+' · Ch '+s.ch+' · '+esc(NAMES[s.ch])+'</span><span>'+answered+' answered</span></div><div class="bar"><i style="width:'+(100*answered/SK.length)+'%"></i></div><p class="q">'+esc(s.q)+'</p><div class="opts">'+
+    p.map((oi,k)=>'<button class="opt" data-k="pick" data-o="'+oi+'" aria-pressed="'+(a===oi)+'"><b>'+'ABCD'[k]+'</b><span>'+esc(s.o[oi])+'</span></button>').join('')+
+    '<button class="opt ns" data-k="pick" data-o="-1" aria-pressed="'+(a===-1)+'">I’m not sure / skip</button></div><p class="hint" style="margin:0">Work it on paper with no notes. You won’t see the answers until you finish, so this measures what you can do on your own.</p></div>'+
+    '<div class="acts"><button class="btn" data-k="tprev"'+(i?'':' disabled')+'>← Back</button>'+(i<SK.length-1?'<button class="btn pri" data-k="tnext">Next →</button>':'')+'<button class="btn'+(i===SK.length-1?' pri':'')+'" data-k="finish">Finish & build my plan</button></div>';
+}
+function rowHTML(s){
+  const st=status(s),n=s.pr.length,g=got(s);
+  const diag=!(s.id in D.ans)?'not in test':D.ans[s.id]===0?'test: correct':D.ans[s.id]===-1?'test: skipped':'test: missed';
+  return '<div class="row"><span class="chip '+st+'">'+LBL[st]+'</span><span class="nm">'+esc(s.name)+'</span><span class="sub2">Ch '+s.ch+' · '+diag+' · '+g+'/'+n+' problems done</span><button class="btn sm'+(st==='solid'?'':' pri')+'" data-k="open" data-id="'+s.id+'">'+(st==='solid'?'Review':g?'Continue':'Start')+'</button></div>';
+}
+function renderPlan(){
+  if(!D.done){stage.innerHTML='<div class="empty"><h2>Take the diagnostic first</h2><p>26 questions, one per skill across all 12 chapters. Your plan is built from what you miss or skip and spread across the days before your final.</p><p><button class="btn pri" data-k="go-test">'+(Object.keys(D.ans).length?'Continue the test':'Start the test')+'</button></p></div>';return}
+  const correct=SK.filter(s=>D.ans[s.id]===0).length;
+  // interleave Ch 10–12 with earlier chapters so they aren't left to the last day
+  const todo=SK.filter(s=>['need','prac','untested'].includes(status(s)));
+  const qa=todo.filter(s=>s.ch<10),qb=todo.filter(s=>s.ch>=10),work=[];
+  while(qa.length||qb.length){if(qa.length)work.push(qa.shift());if(qb.length)work.push(qb.shift())}
+  const solid=SK.filter(s=>status(s)==='solid');
+  const ex=parseD(D.exam),t0=todayMid();
+  let days=ex?Math.round((ex-t0)/864e5):null;
+  let list='';
+  if(!work.length)list='<p><b>Every skill is solid.</b> Skim the cheat sheet and redo a few problems from your weakest chapters the night before.</p>';
+  else if(days!==null&&days<=0)list='<p class="day">'+(days===0?'Exam day':'Exam date has passed')+'</p>'+work.map(rowHTML).join('');
+  else if(days){
+    const per=Math.ceil(work.length/days);let cur=-1;
+    work.forEach((s,i)=>{const d=Math.floor(i/per);if(d!==cur){cur=d;const dt=new Date(t0);dt.setDate(dt.getDate()+d);list+='<p class="day">'+(d===0?'Today':d===1?'Tomorrow':fmt(dt))+'</p>'}list+=rowHTML(s)});
+  }else list='<p class="day">Up next</p>'+work.map(rowHTML).join('');
+  const rev=SK.map(s=>{const a=D.ans[s.id];const mine=a===undefined?'not answered':a===-1?'skipped':s.o[a];return '<div><p><b>Ch '+s.ch+'.</b> '+esc(s.q)+'</p><p>Yours: <span class="'+(a===0?'ok':'no')+'">'+esc(mine)+'</span>'+(a===0?'':' · Correct: <b>'+esc(s.o[0])+'</b>')+'</p><p style="color:var(--mute)">'+esc(s.ex)+'</p></div>'}).join('');
+  stage.innerHTML='<div class="wide"><div class="box"><h2>Your plan</h2><div class="sum"><span><b>'+correct+'/'+SK.length+'</b> right on your own</span><span><b class="r">'+work.length+'</b> skills to work on</span><span><b>'+solid.length+'</b> solid</span></div>'+
+    '<label class="date" for="exam">Final exam date <input type="date" id="exam" value="'+esc(D.exam)+'"> <span style="color:var(--mute)">'+(days>0?days+' day'+(days===1?'':'s')+' to go: the skills below are split across them.':'Add it to spread the work across days.')+'</span></label></div>'+
+    '<div class="box">'+list+'</div>'+
+    (solid.length?'<div class="box"><details><summary>Already solid ('+solid.length+')</summary>'+solid.map(rowHTML).join('')+'</details></div>':'')+
+    '<div class="box"><details><summary>Review your test answers</summary><div class="rev">'+rev+'</div></details><button class="link" data-k="retake">Retake the diagnostic</button></div></div>';
+}
+function renderSkill(){
+  const s=byId[S.cur];if(!s){S.view='plan';return render()}
+  const st=status(s),pr=s.pr[S.pi],n=pr[1].length,done=S.step>n,k=s.id+':'+S.pi;
+  const dots=s.pr.map((_,i)=>{const m=D.pm[s.id+':'+i];return '<button data-k="pi" data-i="'+i+'" class="'+(m==='got'?'g':m==='again'?'r':'')+(i===S.pi?' cur':'')+'" aria-label="Problem '+(i+1)+'">'+(i+1)+'</button>'}).join('');
+  let body='<div class="meta"><span>Ch '+s.ch+' · '+esc(s.name)+' · problem '+(S.pi+1)+' of '+s.pr.length+'</span><span>'+(D.pm[k]==='got'?'Got it':D.pm[k]==='again'?'Not yet':'New')+'</span></div><p class="q">'+esc(pr[0])+'</p>';
+  if(S.step>0)body+='<ol class="steps">'+pr[1].slice(0,Math.min(S.step,n)).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';
+  if(done)body+='<div class="final"><small>Answer</small>'+esc(pr[2])+'</div>';
+  else if(!S.step)body+='<p class="hint" style="margin:0">Do it on paper first, then reveal one step at a time and compare.</p>';
+  const nxt=SK.find(x=>x.id!==s.id&&['need','prac','untested'].includes(status(x)));
+  const acts=done?'<button class="btn again" data-k="mark" data-m="again">Not yet</button><button class="btn got" data-k="mark" data-m="got">Got it</button>':'<button class="btn" data-k="all">Show all</button><button class="btn pri" data-k="step">'+(S.step<n?'Next step ('+(S.step+1)+'/'+n+')':'Show answer')+'</button>';
+  stage.innerHTML='<div class="how" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center"><button class="link" data-k="go-plan">← Back to plan</button><span class="chip '+st+'">'+LBL[st]+'</span></div><div class="how"><small>How to do it</small>'+esc(s.how)+'</div><div class="card">'+body+'</div><div class="acts"><div class="dots">'+dots+'</div><div style="display:flex;gap:10px;flex-wrap:wrap">'+acts+'</div></div>'+
+    (st==='solid'&&nxt?'<div class="acts" style="justify-content:center"><p style="margin:0">This skill is solid. </p><button class="btn pri" data-k="open" data-id="'+nxt.id+'">Next in plan: '+esc(nxt.name)+' →</button></div>':'');
+}
+function renderSheet(){
+  stage.innerHTML='<div class="wide sheet">'+NAMES.slice(1).map((nm,i)=>'<section><h3>Ch '+(i+1)+' · '+esc(nm)+'</h3><dl>'+SK.filter(s=>s.ch===i+1).map(s=>'<dt>'+esc(s.name)+'</dt><dd>'+esc(s.how)+'</dd>').join('')+'</dl></section>').join('')+'</div>';
+}
+function renderSide(){
+  $('map').innerHTML=NAMES.slice(1).map((_,i)=>'<div class="mrow"><span>Ch '+(i+1)+'</span><div class="cells">'+SK.filter(s=>s.ch===i+1).map(s=>'<button class="cell '+status(s)+'" data-k="open" data-id="'+s.id+'" title="'+esc(s.name+' · '+LBL[status(s)])+'">'+esc(s.sh)+'</button>').join('')+'</div></div>').join('');
+  const solid=SK.filter(s=>status(s)==='solid').length;
+  if(D.done){$('hb').textContent=solid+'/'+SK.length;$('hl').textContent='skills solid. Each turns green as you finish its problems.'}
+  else{const a=Object.keys(D.ans).length;$('hb').textContent=a?a+'/'+SK.length:'26';$('hl').textContent=a?'diagnostic questions answered':'questions in the diagnostic, about 30 minutes'}
+  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',S.view===b.dataset.v||(S.view==='skill'&&b.dataset.v==='plan')));
+}
+function render(){({test:renderTest,plan:renderPlan,skill:renderSkill,sheet:renderSheet})[S.view]();renderSide()}
+function openSkill(id){const s=byId[id];if(!s)return;S.view='skill';S.cur=id;const i=s.pr.findIndex((_,k)=>D.pm[id+':'+k]!=='got');S.pi=i<0?0:i;S.step=0}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-k],[data-v]');if(!b)return;
+  if(b.dataset.v){S.view=b.dataset.v;return render()}
+  const k=b.dataset.k,s=SK[Math.min(D.tq,SK.length-1)];
+  if(k==='pick'){D.ans[s.id]=+b.dataset.o;if(D.tq<SK.length-1)D.tq++;save()}
+  else if(k==='tprev')D.tq=Math.max(0,D.tq-1);
+  else if(k==='tnext')D.tq=Math.min(SK.length-1,D.tq+1);
+  else if(k==='finish'){const left=SK.length-Object.keys(D.ans).length;if(left&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=left+' unanswered will count as skipped. Click again to finish';return}SK.forEach(x=>{if(!(x.id in D.ans))D.ans[x.id]=-1});D.done=true;save();S.view='plan';scrollTo(0,0)}
+  else if(k==='go-test')S.view='test';
+  else if(k==='go-plan')S.view='plan';
+  else if(k==='open'){openSkill(b.dataset.id);stage.scrollIntoView({block:'start',behavior:'smooth'})}
+  else if(k==='pi'){S.pi=+b.dataset.i;S.step=0}
+  else if(k==='step')S.step++;
+  else if(k==='all'){S.step=byId[S.cur].pr[S.pi][1].length+1}
+  else if(k==='mark'){const sk=byId[S.cur];D.pm[sk.id+':'+S.pi]=b.dataset.m;save();const nx=sk.pr.findIndex((_,i)=>i>S.pi&&D.pm[sk.id+':'+i]!=='got');const nx2=nx<0?sk.pr.findIndex((_,i)=>D.pm[sk.id+':'+i]!=='got'):nx;if(nx2>=0&&nx2!==S.pi)S.pi=nx2;S.step=0}
+  else if(k==='retake'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Click again: clears your test answers (practice progress is kept)';return}D.ans={};D.done=false;D.tq=0;save();S.view='test'}
+  render();
+});
+stage.addEventListener('change',e=>{if(e.target.id==='exam'){D.exam=e.target.value;save();render()}});
+$('reset').addEventListener('click',e=>{if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='Click again to clear the test, plan and all progress';return}D={ans:{},done:false,pm:{},exam:'',tq:0};save();S.view='test';e.target.dataset.sure='';e.target.textContent='Reset everything';render()});
+const start=h=>{if(h&&h.view){S.view=h.view;S.cur=h.cur;S.pi=h.pi||0}render()};
+window.claude?.hot?.snapshot?.(()=>({view:S.view,cur:S.cur,pi:S.pi}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+</body></html>
